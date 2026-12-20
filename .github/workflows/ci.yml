@@ -1,0 +1,32 @@
+# Analyze + test the engine and the app on every PR and push to main.
+name: CI
+
+on:
+  pull_request:
+    paths-ignore: ['**.md', 'docs/**']
+  push:
+    paths-ignore: ['**.md', 'docs/**']
+    branches: [main]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  engine:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: packages/hisaab_engine
+    steps:
+      - uses: actions/checkout@v5
+      - uses: dart-lang/setup-dart@v1
+      - run: dart pub get
+      - run: dart analyze --fatal-infos
+      - run: dart test
+
+  app:
+    uses: pankajganhotra/tvc-core/.github/workflows/flutter-ci.yml@main
+    with:
+      working-directory: app
+    secrets: inherit
