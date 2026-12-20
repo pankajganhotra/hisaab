@@ -34,4 +34,9 @@ void main() {
     expect(s.level, SpendLevel.red);
     expect(s.safeToday, 0);
   });
+  test('a short plan is not reported as overspending', () {
+    final low = IncomeSource(id: 'salary', name: 'Salary', kind: IncomeKind.salary, variable: false, expected: 3000000, expectedDay: 1, effectiveFrom: DateTime(2026, 1, 1));
+    expect(at(1, 0, p: workedPlan(income: [low])).overspent, 0);
+    expect(at(1, 100000, p: workedPlan(income: [low])).overspent, 100000);
+  });
 }

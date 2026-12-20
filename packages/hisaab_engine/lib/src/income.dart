@@ -33,13 +33,13 @@ class IncomeSource {
   });
 }
 
-/// Income the cycle can count on. Fixed: latest version effective by cycle end.
+/// Income the cycle can count on. Fixed: the version in effect on the cycle's payday (a hike starts next cycle).
 /// Variable: lowest of the last 3 actuals (oldest first in [pastActuals]); none → 0.
 Paise expectedIncome(List<IncomeSource> sources, PayCycle cycle,
     {Map<String, List<Paise>> pastActuals = const {}}) {
   final current = <String, IncomeSource>{};
   for (final s in sources) {
-    if (daysBetween(s.effectiveFrom, cycle.end) < 0) continue;
+    if (daysBetween(s.effectiveFrom, cycle.start) < 0) continue;
     final prev = current[s.id];
     if (prev == null || s.effectiveFrom.isAfter(prev.effectiveFrom)) current[s.id] = s;
   }

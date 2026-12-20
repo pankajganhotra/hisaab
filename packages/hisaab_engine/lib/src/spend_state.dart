@@ -29,7 +29,9 @@ SpendState spendState({
   final left = cycle.daysLeft(today);
   final elapsed = cycle.days - left + 1;
   final remaining = allowance - spent;
-  final overspent = remaining < 0 ? -remaining : 0;
+  // A short plan (negative allowance) is a shortfall, not overspending: count only real spend past zero.
+  final over = spent - (allowance > 0 ? allowance : 0);
+  final overspent = over > 0 ? over : 0;
   final headroom = liquidSavings - emergencyFloor - overspent;
 
   final SpendLevel level;

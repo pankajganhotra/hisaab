@@ -40,8 +40,12 @@ MonthPlan planCycle({
   Map<String, List<Paise>> pastActuals = const {},
 }) {
   final inc = expectedIncome(income, cycle, pastActuals: pastActuals);
-  final due = duesIn(cycle, commitments.where((c) => !c.isYearly).toList())
-      .fold<Paise>(0, (s, d) => s + d.commitment.amount);
+  // Commitments(month): each monthly commitment once per cycle, even when a moved payday
+  // puts zero or two of its calendar dates inside this cycle.
+  final withDue = duesIn(cycle, commitments.where((c) => !c.isYearly).toList()).map((d) => d.commitment).toSet();
+  final due = commitments
+      .where((c) => !c.isYearly && (withDue.contains(c) || (c.activeOn(cycle.start) && c.activeOn(cycle.end))))
+      .fold<Paise>(0, (s, c) => s + c.amount);
   final aside = commitments
       .where((c) => c.isYearly && (c.activeOn(cycle.start) || c.activeOn(cycle.end)))
       .fold<Paise>(0, (s, c) => s + monthlySetAside(c));

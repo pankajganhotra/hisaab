@@ -35,4 +35,9 @@ void main() {
   test('salary breakdown net = gross - deductions', () {
     expect(SalaryBreakdown(gross: 10000000, pf: 180000, professionalTax: 20000, tds: 800000, other: 0).net, 9000000);
   });
+  test('a hike effective mid-cycle starts with the next cycle', () {
+    final old = src('s', expected: 8000000);
+    final hike = src('s', expected: 9000000, from: DateTime(2027, 2, 1));
+    expect(expectedIncome([old, hike], c), 8000000);
+  });
 }
