@@ -1,5 +1,6 @@
 library;
 
+export 'src/commitments.dart';
 export 'src/dates.dart';
 export 'src/income.dart';
 export 'src/money.dart';
