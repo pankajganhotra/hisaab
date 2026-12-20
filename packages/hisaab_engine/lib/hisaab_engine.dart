@@ -6,4 +6,5 @@ export 'src/income.dart';
 export 'src/money.dart';
 export 'src/pay_cycle.dart';
 export 'src/plan.dart';
+export 'src/salary_split.dart';
 export 'src/spend_state.dart';
