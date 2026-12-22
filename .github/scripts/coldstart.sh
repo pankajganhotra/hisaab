@@ -3,7 +3,8 @@
 set -euo pipefail
 APK=$1; BASE=${2:-}; PKG=in.co.thevibecoder.hisaab
 measure() { # $1 = apk; sets $median
-  adb install -r "$1" >/dev/null
+  adb uninstall "$PKG" >/dev/null 2>&1 || true
+  adb install "$1" >/dev/null
 adb logcat -c
   times=()
   for i in 1 2 3 4 5; do
