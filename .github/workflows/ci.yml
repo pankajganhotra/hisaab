@@ -25,6 +25,18 @@ jobs:
       - run: dart analyze --fatal-infos
       - run: dart test
 
+  portfolio:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: packages/hisaab_portfolio
+    steps:
+      - uses: actions/checkout@v5
+      - uses: dart-lang/setup-dart@v1
+      - run: dart pub get
+      - run: dart analyze --fatal-infos
+      - run: dart test
+
   app:
     uses: pankajganhotra/tvc-core/.github/workflows/flutter-ci.yml@main
     with:

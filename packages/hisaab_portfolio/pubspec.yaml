@@ -1,0 +1,12 @@
+name: hisaab_portfolio
+description: Pure Dart portfolio engine for Hisaab (CAS import, AMFI NAV, XIRR, allocation, overlap, net worth history). Money in paise.
+publish_to: none
+version: 0.1.0
+environment:
+  sdk: ^3.14.0
+dependencies:
+  hisaab_engine:
+    path: ../hisaab_engine
+dev_dependencies:
+  lints: ^6.0.0
+  test: ^1.26.0
