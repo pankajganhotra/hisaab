@@ -1,0 +1,134 @@
+import 'package:drift/drift.dart' show driftRuntimeOptions;
+import 'package:drift/native.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:hisaab/db/database.dart';
+import 'package:hisaab/db/repo.dart';
+import 'package:hisaab/ui/home_screen.dart';
+import 'package:hisaab/ui/lock_gate.dart';
+import 'package:local_auth/local_auth.dart';
+import 'package:local_auth_platform_interface/local_auth_platform_interface.dart'
+    show AuthMessages;
+import 'package:material_ui/material_ui.dart';
+
+class _FakeAuth extends LocalAuthentication {
+  _FakeAuth(this.result);
+  final bool result;
+  int calls = 0;
+  @override
+  Future<bool> isDeviceSupported() async => true;
+  @override
+  Future<bool> authenticate({
+    required String localizedReason,
+    Iterable<AuthMessages> authMessages = const [],
+    bool biometricOnly = false,
+    bool sensitiveTransaction = true,
+    bool persistAcrossBackgrounding = false,
+  }) async {
+    calls++;
+    return result;
+  }
+}
+
+void main() {
+  driftRuntimeOptions.dontWarnAboutMultipleDatabases = true;
+  final today = DateTime(2026, 12, 22);
+
+  testWidgets('home shows net worth, own/owe and class bars from stored data', (
+    t,
+  ) async {
+    final db = HisaabDb(NativeDatabase.memory());
+    final repo = HisaabRepo(db);
+    await t.runAsync(() async {
+      await repo.addAsset(kind: AddKind.mf, name: 'Fund', value: 1500000);
+      await repo.addAsset(kind: AddKind.gold, name: 'Gold', value: 500000);
+      await repo.addLoan(name: 'Car', outstanding: 400000);
+    });
+    await t.binding.setSurfaceSize(const Size(390, 844));
+    await t.pumpWidget(
+      MaterialApp(
+        home: HomeScreen(repo: repo, today: today),
+      ),
+    );
+    await t.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 200)),
+    );
+    await t.pump();
+    String txt(String k) => t.widget<Text>(find.byKey(Key(k))).data!;
+    expect(txt('netWorth'), '₹16,000');
+    expect(txt('own'), '₹20,000');
+    expect(txt('owe'), '₹4,000');
+    expect(find.text('Mutual funds'), findsOneWidget);
+    expect(
+      find.text('Your trend appears after your second month.'),
+      findsOneWidget,
+    );
+    await t.runAsync(db.close);
+  });
+
+  testWidgets('add sheet saves an asset and a loan, and the number updates', (
+    t,
+  ) async {
+    final db = HisaabDb(NativeDatabase.memory());
+    final repo = HisaabRepo(db);
+    await t.binding.setSurfaceSize(const Size(390, 844));
+    await t.pumpWidget(
+      MaterialApp(
+        home: HomeScreen(repo: repo, today: today),
+      ),
+    );
+    await t.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 100)),
+    );
+    await t.pump();
+
+    await t.tap(find.text('Add'));
+    await t.pumpAndSettle();
+    await t.tap(find.text('PPF'));
+    await t.pumpAndSettle();
+    await t.enterText(find.byKey(const Key('value')), '2,50,000');
+    await t.tap(find.byKey(const Key('save')));
+    await t.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 200)),
+    );
+    await t.pumpAndSettle();
+    expect(t.widget<Text>(find.byKey(const Key('netWorth'))).data, '₹2,50,000');
+
+    await t.tap(find.text('Add'));
+    await t.pumpAndSettle();
+    await t.tap(find.byKey(const Key('addLoan')));
+    await t.pumpAndSettle();
+    await t.enterText(find.byKey(const Key('value')), '50000');
+    await t.tap(find.byKey(const Key('save')));
+    await t.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 200)),
+    );
+    await t.pumpAndSettle();
+    expect(t.widget<Text>(find.byKey(const Key('netWorth'))).data, '₹2,00,000');
+    expect(t.widget<Text>(find.byKey(const Key('owe'))).data, '₹50,000');
+    await t.runAsync(db.close);
+  });
+
+  testWidgets('lock gate hides content until auth succeeds', (t) async {
+    final denied = _FakeAuth(false);
+    await t.pumpWidget(
+      MaterialApp(
+        home: LockGate(auth: denied, child: const Text('secret')),
+      ),
+    );
+    await t.pump();
+    expect(find.text('secret'), findsNothing);
+    expect(find.text('Hisaab is locked'), findsOneWidget);
+
+    await t.pumpWidget(
+      MaterialApp(
+        home: LockGate(
+          key: const Key('ok'),
+          auth: _FakeAuth(true),
+          child: const Text('secret'),
+        ),
+      ),
+    );
+    await t.pump();
+    expect(find.text('secret'), findsOneWidget);
+  });
+}

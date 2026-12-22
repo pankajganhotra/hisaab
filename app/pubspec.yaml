@@ -37,7 +37,12 @@ dependencies:
   hisaab_engine:
     path: ../packages/hisaab_engine
   cupertino_icons: ^1.0.8
-
+  drift: ^2.36.0
+  sqlite3: ^3.9.3
+  flutter_secure_storage: ^11.2.0
+  local_auth: ^3.0.4
+  path_provider: ^2.1.7
+  path: ^1.9.1
 dev_dependencies:
   flutter_test:
     sdk: flutter
@@ -48,6 +53,9 @@ dev_dependencies:
   # package. See that file for information about deactivating specific lint
   # rules and activating additional ones.
   flutter_lints: ^6.0.0
+  drift_dev: ^2.36.0
+  build_runner: ^2.17.2
+  local_auth_platform_interface: ^1.1.0
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec
@@ -90,3 +98,9 @@ flutter:
   #
   # For details regarding fonts from package dependencies,
   # see https://flutter.dev/to/font-from-package
+
+# sqlite3 v3 ships SQLCipher through build hooks; sqlcipher_flutter_libs is a no-op since 0.7.
+hooks:
+  user_defines:
+    sqlite3:
+      source: sqlcipher
