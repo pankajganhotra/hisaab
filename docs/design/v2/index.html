@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hisaab v2 screens (TVC-150)</title>
+<title>Hisaab v2 screens (TVC-150, TVC-144)</title>
 <meta name="description" content="Hisaab v2 mockups at 390 dp: net worth home, CAS import, portfolio check and plan, with the token sheet for Flutter.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,14 +15,14 @@
   --chalk:#F4F5F2; --ink:#161A21; --neel:#3A3DB0; --gain:#17703F; --loss:#B3261E; --due:#8A5200;
   /* tints of the named colours */
   --paper:#FFFFFF; --slate:#545A64; --rule:#DCDED9; --neel-wash:#E9E9F7; --due-wash:#FBF1E1; --loss-wash:#FBE9E7;
-  --on-neel:#FFFFFF;
-  /* dark values */ --chalk-d:#101317;--ink-d:#ECEDEF;--neel-d:#ABAEFF;--gain-d:#62C98E;--loss-d:#FF8A7F;--due-d:#F2B45C;--paper-d:#181C22;--slate-d:#A3A9B3;--rule-d:#2B3038;--neel-wash-d:#23264A;--due-wash-d:#2E2414;--loss-wash-d:#3A1D1B;--on-neel-d:#101317;
+  --on-neel:#FFFFFF; --scrim:rgba(22,26,33,.45);
+  /* dark values */ --chalk-d:#101317;--ink-d:#ECEDEF;--neel-d:#ABAEFF;--gain-d:#62C98E;--loss-d:#FF8A7F;--due-d:#F2B45C;--paper-d:#181C22;--slate-d:#A3A9B3;--rule-d:#2B3038;--neel-wash-d:#23264A;--due-wash-d:#2E2414;--loss-wash-d:#3A1D1B;--on-neel-d:#101317;--scrim-d:rgba(0,0,0,.6);
   /* presentation canvas (not app tokens) */ --canvas:#D9DBD6;--canvas-ink:#161A21;--canvas-mute:#3E434B;--sheet:#FCFCFB;--sheet-rule:#DCDED9;--shade-1:rgba(0,0,0,.08);--shade-2:rgba(20,24,30,.12);--fab-shade:rgba(58,61,176,.28);
   --f-display:"Fraunces",Georgia,serif; --f-ui:"Inter",system-ui,sans-serif;
   --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px; --gutter:20px;
   --r-sm:10px;--r-md:16px;--r-lg:24px;--r-sheet:32px;
 }
-.dark{--chalk:var(--chalk-d);--ink:var(--ink-d);--neel:var(--neel-d);--gain:var(--gain-d);--loss:var(--loss-d);--due:var(--due-d);--paper:var(--paper-d);--slate:var(--slate-d);--rule:var(--rule-d);--neel-wash:var(--neel-wash-d);--due-wash:var(--due-wash-d);--loss-wash:var(--loss-wash-d);--on-neel:var(--on-neel-d);}
+.dark{--chalk:var(--chalk-d);--ink:var(--ink-d);--neel:var(--neel-d);--gain:var(--gain-d);--loss:var(--loss-d);--due:var(--due-d);--paper:var(--paper-d);--slate:var(--slate-d);--rule:var(--rule-d);--neel-wash:var(--neel-wash-d);--due-wash:var(--due-wash-d);--loss-wash:var(--loss-wash-d);--on-neel:var(--on-neel-d);--scrim:var(--scrim-d);}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{overflow-x:clip}
 body{font-family:var(--f-ui);background:var(--canvas);color:var(--canvas-ink);font-size:16px;line-height:1.5}
@@ -166,6 +166,45 @@ ol.how li::before{content:counter(n);font-family:var(--f-display);font-size:22px
 .sum .tot{border-bottom:none;font-weight:600}
 .sum .tot .num{font-weight:600}
 
+/* holdings, detail, goals (TVC-144) */
+.filters{padding-top:8px}
+.chip.ghost{border-style:dashed;color:var(--slate);background:transparent}
+.gainline{display:inline-flex;align-items:center;gap:2px}
+.gainline svg{width:16px;height:16px}
+.dtitle{font-family:var(--f-display);font-size:28px;line-height:34px;font-weight:500;letter-spacing:-.01em;margin-top:4px}
+.goal .meta{display:flex;justify-content:space-between;gap:12px;margin-top:8px}
+.bar.thick{height:10px;border-radius:5px}
+.bar.thick i{border-radius:5px}
+.bar .mark{position:relative}
+.sentence{font-size:18px;line-height:1.6;margin-top:16px}
+.sentence b{font-weight:600}
+
+/* add sheet */
+[id^="add"]{height:844px;min-height:0}
+.phone[id^="add"]{height:844px}
+.scrim{position:absolute;inset:0;background:var(--scrim);z-index:2}
+.sheet{position:absolute;left:0;right:0;bottom:0;z-index:3;background:var(--paper);border-radius:var(--r-sheet) var(--r-sheet) 0 0;padding:8px var(--gutter) 24px}
+.handle{width:36px;height:4px;border-radius:2px;background:var(--rule);margin:4px auto 16px}
+.sheet h2{font-family:var(--f-display);font-size:28px;font-weight:500}
+.bigrow{display:flex;gap:16px;align-items:center;margin-top:16px;padding:16px;border-radius:var(--r-md);background:var(--neel-wash);color:var(--ink)}
+.bigrow .ico{width:48px;height:48px;border-radius:14px;background:var(--neel);color:var(--on-neel);display:grid;place-items:center;flex:none}
+.r .lead-ico{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--chalk);color:var(--ink);flex:none}
+
+/* onboarding */
+.wordmark{font-family:var(--f-display);font-size:64px;line-height:72px;font-weight:600;letter-spacing:-.02em;font-variation-settings:"opsz" 48;margin-top:72px}
+.wordmark + .dbl{width:200px}
+.promise{display:grid;grid-template-columns:40px 1fr;gap:12px;padding:16px 0;border-top:1px solid var(--rule)}
+.promise:last-child{border-bottom:1px solid var(--rule)}
+.promise svg{color:var(--neel)}
+.radio{display:flex;align-items:center;gap:16px;min-height:72px;padding:12px 16px;border:1px solid var(--rule);border-radius:var(--r-md);background:var(--paper);margin-top:12px}
+.radio.on{border:2px solid var(--neel);padding:11px 15px}
+.radio .dotr{width:22px;height:22px;border-radius:50%;border:2px solid var(--slate);flex:none;margin-left:auto}
+.radio.on .dotr{border:7px solid var(--neel)}
+.zero .total{color:var(--slate)}
+.zero .dbl{border-color:var(--rule)}
+.err-ico{width:64px;height:64px;border-radius:50%;background:var(--due-wash);color:var(--due);display:grid;place-items:center;margin-top:24px}
+.err-ico.l{background:var(--loss-wash);color:var(--loss)}
+
 /* token sheet */
 .tokens{background:var(--sheet);margin:48px;padding:40px;border-radius:24px;max-width:1200px}
 .tokens h2{font-family:var(--f-display);font-size:32px;font-weight:500;margin-bottom:8px}
@@ -209,7 +248,14 @@ code{font-family:ui-monospace,Menlo,monospace;font-size:15px}
   <symbol id="phone" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></symbol>
   <symbol id="wifi" viewBox="0 0 24 24"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M12 19.5h.01"/></symbol>
   <symbol id="batt" viewBox="0 0 24 24"><rect x="3" y="8" width="16" height="8" rx="2"/><path d="M21 11v2"/><rect x="5" y="10" width="10" height="4" fill="currentColor" stroke="none"/></symbol>
-  <symbol id="mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
+  <symbol id="search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+  <symbol id="target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".6" fill="currentColor"/></symbol>
+  <symbol id="finger" viewBox="0 0 24 24"><path d="M7.5 19.5c1.2-2 1.8-4.4 1.8-7a2.7 2.7 0 0 1 5.4 0c0 1.5-.1 3-.4 4.4M12 12.5c0 3.2-.8 6-2.3 8.3M17.3 18.5c.5-1.9.7-3.9.7-6a6 6 0 0 0-10.6-3.9M5 15.5c.6-1 .9-2 1-3.2"/></symbol>
+  <symbol id="key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m11 12 8-8M16 7l2.5 2.5M14 9l2 2"/></symbol>
+  <symbol id="cloudoff" viewBox="0 0 24 24"><path d="M3 3l18 18M8.5 8.4A5 5 0 0 0 7 18h10.5M20.3 16.4A3.5 3.5 0 0 0 17 11h-.4A5 5 0 0 0 11 7.1"/></symbol>
+  <symbol id="edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></symbol>
+  <symbol id="userplus" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M3 20a6 6 0 0 1 12 0M18 8v6M15 11h6"/></symbol>
+  <symbol id="mic"viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
 </svg>
 
 <div id="app"></div>
@@ -259,6 +305,19 @@ const mfTotal = FUNDS.reduce((a,f)=>a+f.v,0);
 const cost = FUNDS.reduce((a,f)=>a+f.v*f.ter/100,0);
 const gap = FUNDS.filter(f=>f.d).reduce((a,f)=>a+f.v*(f.ter-f.d)/100,0);
 const r100 = n => Math.round(n/10)*10;
+const INVESTED = [780000, 760000, 470000, 460000, 330000, 320000]; // sums to ₹31,20,000 (Returns screen)
+FUNDS.forEach((f,i)=>f.inv=INVESTED[i]);
+const DEPOSITS = [['FD, SBI','Matures 14 Mar 2027 at 7.1%',400000],['FD, HDFC Bank','Matures 2 Aug 2027 at 7.25%',180000],['RD, SBI','₹5,000 a month, 12 of 24 paid',60000]];
+/* goals: progress = Σ linked value × share (spec M5) */
+const GOALS = [
+  {n:"Riya's college", t:2500000, by:'Jun 2034', months:90, rate:10, links:[[4,100],[2,50]]},
+  {n:'Emergency fund', t:400000, by:'Dec 2027', months:12, rate:7, links:[['fd',75]]},
+];
+const linkVal = l => l[0]==='fd' ? DEPOSITS[0][2] : FUNDS[l[0]].v;
+const linkName = l => l[0]==='fd' ? DEPOSITS[0][0] : FUNDS[l[0]].n;
+const gHave = g => g.links.reduce((a,l)=>a+linkVal(l)*l[1]/100,0);
+/* monthly amount needed at the user's own rate: target − FV(today's value), spread as an ordinary annuity */
+const gNeed = g => { const i=(1+g.rate/100)**(1/12)-1, f=(1+i)**g.months; const short=g.t-gHave(g)*f; return short<=0?0:Math.round(short*i/(f-1)/100)*100; };
 
 /* ---------- screens ---------- */
 const S = {};
@@ -309,6 +368,11 @@ S.home = (dark=false) => `<div class="phone ${dark?'dark':''}" id="home${dark?'-
     <div class="sec">
       <div class="sec-h"><h2 class="h3">What you owe</h2><span class="num muted">${inr(owe)}</span></div>
       <div class="rows">${OWE.map(([k,v,s])=>`<div class="r"><div><div class="t">${k}</div><div class="s">${s}</div></div><span class="num t">${inr(v)}</span></div>`).join('')}</div>
+    </div>
+
+    <div class="sec">
+      <div class="sec-h"><h2 class="h3">Goals</h2><span class="link">All goals${ic('right','style="width:20px;height:20px"')}</span></div>
+      <div class="rows">${GOALS.map(g=>`<div class="r goal" style="display:block"><div style="display:flex;justify-content:space-between;gap:12px"><span class="t">${g.n}</span><span class="num muted">${Math.round(gHave(g)/g.t*100)}%</span></div><div class="bar"><i style="width:${(gHave(g)/g.t*100).toFixed(1)}%"></i></div></div>`).join('')}</div>
     </div>
   </div>
   ${nav('Home')}
@@ -520,6 +584,200 @@ S.plan = () => `<div class="phone" id="plan">${sb()}
   ${nav('Plan')}
 </div>`;
 
+/* ================= TVC-144: the rest of the app ================= */
+const backTop = (title='', right='') => `${sb()}<div class="topbar" style="padding-left:8px"><span class="back"><span class="iconbtn" aria-label="Back">${ic('left')}</span>${title?`<h1 style="font-size:24px">${title}</h1>`:''}</span>${right}</div>`;
+const gainSpan = (g) => `<span class="gainline ${g>=0?'up':'down'}">${ic(g>=0?'up':'down')}<span class="num">${inr(Math.abs(g))}</span></span>`;
+
+/* Onboarding 1: welcome */
+S.welcome = () => `<div class="phone" id="welcome">${sb()}
+  <div class="body">
+    <div class="wordmark">Hisaab</div><div class="dbl" aria-hidden="true"></div>
+    <p class="h2" style="font-size:28px;line-height:36px;margin-top:28px">What you own, what you owe, and what you can spend today.</p>
+    <div style="margin-top:28px">
+      <div class="promise">${ic('lock')}<span><b style="font-weight:600">No account, no login.</b><br><span class="muted">An app lock on this phone is the only key.</span></span></div>
+      <div class="promise">${ic('phone')}<span><b style="font-weight:600">Your data stays on this phone.</b><br><span class="muted">Stored encrypted. Hisaab has no server that holds it.</span></span></div>
+      <div class="promise">${ic('info')}<span><b style="font-weight:600">Nothing to sell you.</b><br><span class="muted">No ads, no funds, no sales calls.</span></span></div>
+    </div>
+  </div>
+  <div class="pinned"><div class="btn p">Get started</div><div class="btn g">Restore from a backup file</div></div>
+</div>`;
+
+/* Onboarding 2: app lock */
+S.lock = () => `<div class="phone" id="lock">${flowTop('Step 1 of 2')}
+  <div class="body">
+    <div class="h2">Lock Hisaab</div>
+    <p class="lead">Anyone who picks up your phone sees your net worth unless it is locked. Choose how you unlock it.</p>
+    <div class="radio on" role="radio" aria-checked="true">${ic('finger','style="color:var(--neel)"')}<span><span class="t" style="font-weight:600">Fingerprint or face</span><br><span class="muted">Uses your phone's own unlock, with your phone PIN as backup</span></span><span class="dotr"></span></div>
+    <div class="radio" role="radio" aria-checked="false">${ic('key')}<span><span class="t" style="font-weight:600">A 6-digit PIN</span><br><span class="muted">Only for Hisaab</span></span><span class="dotr"></span></div>
+    <div class="note due">${ic('alert')}<span>There is no account, so there is no "forgot PIN" email. If you lose access, your data comes back only from a backup file you saved.</span></div>
+  </div>
+  <div class="pinned"><div class="btn p">Turn on lock</div></div>
+</div>`;
+
+/* Onboarding 3 / empty: first Home */
+S.homeEmpty = () => `<div class="phone" id="home-empty">${sb()}
+  <div class="topbar"><h1>Net worth</h1><span class="iconbtn" aria-label="Lock now">${ic('lock')}</span></div>
+  <div class="members"><span class="chip on">You</span><span class="chip ghost">${ic('userplus','style="width:20px;height:20px"')}Add family</span></div>
+  <div class="body">
+    <div class="ledger zero">
+      <div class="lrow"><span>You own</span><span class="num">₹0</span></div>
+      <div class="lrow"><span>You owe</span><span class="num">₹0</span></div>
+      <div class="rule1"></div>
+      <div class="total num"><span class="rs">₹</span>0</div>
+      <div class="dbl" aria-hidden="true"></div>
+    </div>
+    <div class="sec" style="margin-top:28px">
+      <h2 class="h3" style="font-size:20px;font-weight:600">Start with your CAS</h2>
+      <p class="lead" style="margin-top:8px">One statement brings in every mutual fund and demat holding under your PAN, with its full history. It takes about two minutes.</p>
+      <div class="btn p" style="margin-top:16px">${ic('file')}Import CAS</div>
+    </div>
+    <div class="sec">
+      <h2 class="h3" style="font-size:20px;font-weight:600">Or add by hand</h2>
+      <div class="members" style="padding:12px 0 0;flex-wrap:wrap">${['FD or RD','EPF, PPF, NPS','Gold','Property','Cash','Loan'].map(x=>`<span class="chip">${ic('plus','style="width:18px;height:18px"')}${x}</span>`).join('')}</div>
+    </div>
+    <p class="muted" style="margin-top:28px">Your first trend point is saved today. The chart starts once there are two months.</p>
+  </div>
+  ${nav('Home')}
+</div>`;
+
+/* Add sheet over Home */
+const ADD = [['Mutual fund or stock','By hand, if it is not in a CAS','list'],['FD or RD','Bank, amount, rate, maturity','bank'],['EPF, PPF or NPS','Balance, with the rate prefilled','plan'],['Gold','Grams or a gold ETF','coins'],['Property','The value you put on it','home'],['Cash and savings','Bank balances','wallet'],['Loan','Outstanding amount, EMI and date','receipt']];
+S.addSheet = () => S.home(false).replace('id="home"','id="add"').replace(/<\/div>\s*$/, `
+  <div class="scrim" aria-hidden="true"></div>
+  <div class="sheet" role="dialog" aria-label="Add">
+    <div class="handle"></div>
+    <h2>Add</h2>
+    <div class="bigrow"><span class="ico">${ic('file')}</span><span style="flex:1"><span style="font-weight:600">Import CAS statement</span><br><span class="muted">Funds and demat from CAMS, KFintech, NSDL or CDSL</span></span>${ic('right')}</div>
+    <div class="sec-h" style="margin-top:20px"><h3 class="h3" style="font-size:18px;font-weight:600">Add by hand</h3><span class="muted">for Everyone</span></div>
+    <div class="rows">${ADD.map(a=>`<div class="r" style="justify-content:flex-start;gap:16px;min-height:64px;padding:8px 0"><span class="lead-ico">${ic(a[2])}</span><span style="flex:1;min-width:0"><span class="t">${a[0]}</span><br><span class="s">${a[1]}</span></span>${ic('right','style="color:var(--slate)"')}</div>`).join('')}</div>
+  </div></div>`);
+
+/* Holdings list (+ offline state) */
+S.holdings = (offline=false) => `<div class="phone" id="holdings${offline?'-offline':''}">${sb()}
+  <div class="topbar"><h1>Holdings</h1><span class="iconbtn" aria-label="Search holdings">${ic('search')}</span></div>
+  <div class="members filters" role="tablist" aria-label="Filter">${['All','Funds','Stocks','Deposits','Retirement','Gold'].map((x,i)=>`<span class="chip ${i?'':'on'}" role="tab" aria-selected="${!i}">${x}</span>`).join('')}</div>
+  <div class="body">
+    ${offline
+      ? `<div class="note due" style="margin-top:16px">${ic('cloudoff')}<span><span style="font-weight:600">You're offline.</span> Fund values use NAVs from 5 Dec. They update by themselves when you're back online.</span></div>`
+      : `<p class="asof">Fund NAVs from AMFI, 6 Dec 2026</p>`}
+    <div class="sec" style="margin-top:20px">
+      <div class="sec-h"><h2 class="h3">Mutual funds</h2><span class="num muted">${inr(mfTotal)}</span></div>
+      <div class="rows">${FUNDS.map(f=>`<div class="r"><div style="min-width:0"><div class="t">${f.n}</div><div class="s">${f.p} plan</div></div><div class="right"><div class="num t">${inr(f.v)}</div>${gainSpan(f.v-f.inv)}</div></div>`).join('')}</div>
+    </div>
+    <div class="sec">
+      <div class="sec-h"><h2 class="h3">Stocks</h2><span class="num muted">${inr(1246300)}</span></div>
+      <div class="rows"><div class="r"><div><div class="t">9 stocks, CDSL demat</div><div class="s">Valued in your 30 Nov statement. Hisaab has no live stock prices.</div></div>${ic('right','style="color:var(--slate)"')}</div></div>
+    </div>
+    <div class="sec">
+      <div class="sec-h"><h2 class="h3">FD and RD</h2><span class="num muted">${inr(640000)}</span></div>
+      <div class="rows">${DEPOSITS.map(d=>`<div class="r"><div><div class="t">${d[0]}</div><div class="s">${d[1]}</div></div><span class="num t">${inr(d[2])}</span></div>`).join('')}</div>
+    </div>
+  </div>
+  ${nav('Holdings')}
+</div>`;
+
+/* Fund detail: Parag Parikh Flexi Cap (FUNDS[0]) */
+const F0 = FUNDS[0], F0units = 13305.213, F0nav = F0.v/F0units;
+const NAVLINE=[30.1,33.8,29.0,41.2,47.6,50.3,48.9,56.1,62.7,70.4,74.8,79.9,84.21];
+const TX=[['10 Nov 2026','SIP',5000,83.62],['10 Oct 2026','SIP',5000,82.18],['10 Sep 2026','SIP',5000,81.40],['10 Aug 2026','SIP',5000,79.95]];
+S.fund = () => `<div class="phone" id="fund">${backTop('', `<span class="iconbtn" aria-label="Edit">${ic('edit')}</span>`)}
+  <div class="body">
+    <div class="dtitle">${F0.n}</div>
+    <div class="muted" style="margin-top:4px">Direct plan, flexi cap. Folio ending 4821, Arjun</div>
+    <div style="margin-top:20px"><span class="muted">Value</span><div class="hero2 num">${inr(F0.v)}</div></div>
+    <div class="delta" style="margin-top:4px">${gainSpan(F0.v-F0.inv)}<span class="muted" style="font-weight:400">on ${inr(F0.inv)} put in</span></div>
+    <div class="sec" style="margin-top:24px">
+      <div class="sec-h"><h2 class="h3">NAV</h2><span class="seg" role="tablist"><span>1Y</span><span>3Y</span><span class="on">All</span></span></div>
+      <div class="chart">${(()=>{const w=350,h=130,mn=25,mx=88;const [lx,ly]=lastPt(NAVLINE,w,h,mn,mx);
+        return `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="NAV rose from ₹30.10 in Apr 2019 to ₹${F0nav.toFixed(2)} on 6 Dec 2026">
+        <line x1="0" x2="${w}" y1="${h-1}" y2="${h-1}" stroke="var(--rule)"/>
+        <path d="${linePath(NAVLINE,w,h,mn,mx)}" stroke="var(--neel)" stroke-width="2.5" fill="none" stroke-linejoin="round"/>
+        <circle cx="${lx}" cy="${ly}" r="5" fill="var(--neel)" stroke="var(--chalk)" stroke-width="2"/></svg>`})()}</div>
+      <div class="axis"><span>Apr 2019</span><span>2023</span><span>6 Dec 2026</span></div>
+    </div>
+    <div class="facts">
+      <div><span class="muted">XIRR</span><b class="num">${pct(F0.x)}</b></div>
+      <div><span class="muted">Units</span><b class="num">${F0units.toLocaleString('en-IN',{minimumFractionDigits:3})}</b></div>
+      <div><span class="muted">NAV, 6 Dec</span><b class="num">₹${F0nav.toFixed(4)}</b></div>
+      <div><span class="muted">TER</span><b class="num">${F0.ter.toFixed(2)}% a year</b></div>
+    </div>
+    <div class="sec">
+      <div class="sec-h"><h2 class="h3">Linked</h2></div>
+      <div class="rows">
+        <div class="r"><div><div class="t">SIP ${inr(5000)} on the 10th</div><div class="s" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">Counted in Plan<span class="tag q">Commitment</span></div></div>${ic('right','style="color:var(--slate)"')}</div>
+        <div class="r"><div><div class="t">No goal yet</div><div class="s">Link part of this fund to a goal</div></div><span class="link">Link</span></div>
+      </div>
+    </div>
+    <div class="sec">
+      <div class="sec-h"><h2 class="h3">Transactions</h2><span class="muted num">84 in all</span></div>
+      <div class="rows">${TX.map(t=>`<div class="r"><div><div class="t">${t[1]}</div><div class="s num">${t[0]}, NAV ₹${t[3].toFixed(2)}</div></div><div class="right"><div class="num t">${inr(t[2])}</div><div class="s num">${(t[2]/t[3]).toFixed(3)} units</div></div></div>`).join('')}</div>
+    </div>
+  </div>
+</div>`;
+
+/* Goals */
+S.goals = () => `<div class="phone" id="goals">${backTop('Goals')}
+  <div class="body">
+    <div class="rows" style="margin-top:12px">${GOALS.map(g=>{const have=gHave(g),p=have/g.t*100;return `<div class="r goal" style="display:block;padding:20px 0">
+      <div style="display:flex;justify-content:space-between;gap:12px;align-items:baseline"><span class="t" style="font-size:18px">${g.n}</span><span class="pct num" style="font-size:24px">${Math.round(p)}%</span></div>
+      <div class="bar thick" style="margin-top:12px"><i style="width:${p.toFixed(1)}%"></i></div>
+      <div class="meta"><span class="num">${inr(Math.round(have))} of ${inr(g.t)}</span><span class="muted">by ${g.by}</span></div>
+      <div class="s" style="margin-top:4px">${gNeed(g)?`About <span class="num">${inr(gNeed(g))}</span> a month more at ${g.rate}% a year, your rate`:`At ${g.rate}% a year, your rate, today's value reaches the target`}</div></div>`}).join('')}</div>
+    <div class="note" style="margin-top:20px">${ic('info','style="color:var(--slate)"')}<span>Each goal uses the return rate you typed. Hisaab does not pick a rate, a fund or an amount for you.</span></div>
+  </div>
+  <div class="pinned"><div class="btn p">${ic('plus')}Add a goal</div><p class="muted" style="text-align:center;margin-top:12px">Free includes 2 goals. Pro has no limit.</p></div>
+</div>`;
+
+const G0 = GOALS[0];
+S.goal = () => {const have=gHave(G0), p=have/G0.t*100; return `<div class="phone" id="goal">${backTop('', `<span class="iconbtn" aria-label="Edit goal">${ic('edit')}</span>`)}
+  <div class="body">
+    <div class="dtitle">${G0.n}</div>
+    <div class="muted" style="margin-top:4px">For Riya, by ${G0.by}</div>
+    <div style="margin-top:20px"><span class="muted">Linked so far</span><div class="hero2 num">${inr(Math.round(have))}</div></div>
+    <div class="bar thick" style="margin-top:12px" role="img" aria-label="${Math.round(p)}% of ${inr(G0.t)}"><i style="width:${p.toFixed(1)}%"></i></div>
+    <div class="goal"><div class="meta"><span class="num">${Math.round(p)}% of ${inr(G0.t)}</span><span class="muted">${G0.months} months left</span></div></div>
+    <p class="sentence">At <b class="num">${G0.rate}% a year</b>, the rate you set, today's ${inr(Math.round(have))} grows to about <b class="num">${inr(Math.round(have*(1+G0.rate/100)**(G0.months/12)/1000)*1000)}</b> by ${G0.by}. Reaching ${inr(G0.t)} would take about <b class="num">${inr(gNeed(G0))}</b> a month more, at the same rate.</p>
+    <div class="rows" style="margin-top:16px"><div class="r"><span>Your rate</span><span class="link">${G0.rate}% a year${ic('edit','style="width:18px;height:18px;margin-left:6px"')}</span></div></div>
+    <div class="sec">
+      <div class="sec-h"><h2 class="h3">Linked holdings</h2></div>
+      <div class="rows">${G0.links.map(l=>`<div class="r"><div style="min-width:0"><div class="t">${linkName(l)}</div><div class="s">${l[1]}% of <span class="num">${inr(linkVal(l))}</span></div></div><span class="num t">${inr(Math.round(linkVal(l)*l[1]/100))}</span></div>`).join('')}</div>
+    </div>
+    <p class="asof">This is arithmetic on your own inputs, not a forecast or advice.</p>
+  </div>
+  <div class="pinned"><div class="btn p">Change linked holdings</div></div>
+</div>`};
+
+S.goalsEmpty = () => `<div class="phone" id="goals-empty">${backTop('Goals')}
+  <div class="body">
+    <div class="err-ico" style="background:var(--neel-wash);color:var(--neel);margin-top:48px">${ic('target','style="width:32px;height:32px"')}</div>
+    <div class="h2" style="margin-top:20px">Put a name on the money</div>
+    <p class="lead">A goal is a target amount and a date. Link the holdings meant for it, and Hisaab shows how far along it is.</p>
+    <ol class="how"><li><span>Name it and set the amount and date.</span></li><li><span>Type the yearly return you want to assume.</span></li><li><span>Pick which holdings count, and how much of each.</span></li></ol>
+  </div>
+  <div class="pinned"><div class="btn p">${ic('plus')}Add your first goal</div></div>
+</div>`;
+
+/* Error states in import */
+S.casUnsupported = () => `<div class="phone" id="cas-unsupported">${flowTop('Step 2 of 3')}
+  <div class="body">
+    <div class="err-ico">${ic('alert','style="width:32px;height:32px"')}</div>
+    <div class="h2" style="margin-top:20px">This statement type isn't supported yet</div>
+    <p class="lead">It looks like a reprinted statement or one from MF Central. Hisaab reads the CAS that CAMS, KFintech, NSDL or CDSL email to you.</p>
+    <div class="note">${ic('lock','style="color:var(--neel)"')}<span>Nothing was imported, and the password was cleared.</span></div>
+  </div>
+  <div class="pinned"><div class="btn p">${ic('file')}Choose another PDF</div><div class="btn g">How to ask for the right CAS</div></div>
+</div>`;
+
+S.casUnreadable = () => `<div class="phone" id="cas-unreadable">${flowTop('Step 3 of 3')}
+  <div class="body">
+    <div class="err-ico l">${ic('close','style="width:32px;height:32px"')}</div>
+    <div class="h2" style="margin-top:20px">We couldn't read all of it</div>
+    <p class="lead">Pages 7 and 8 of this statement didn't open cleanly, so some folios could be missing. Rather than show you partial numbers, Hisaab imported nothing.</p>
+    <div class="note">${ic('info','style="color:var(--slate)"')}<span>Downloading a fresh copy from the email usually fixes this. If it happens again, the file may be damaged.</span></div>
+  </div>
+  <div class="pinned"><div class="btn p">${ic('file')}Choose the PDF again</div><div class="btn g">Back to Home</div></div>
+</div>`;
+
 /* ---------- token sheet ---------- */
 const TOK = [
   ['Chalk','Ground, scaffold','#F4F5F2','#101317','surface'],
@@ -566,18 +824,27 @@ S.tokens = () => `<section class="tokens" id="tokens">
 
 /* ---------- mount ---------- */
 const ORDER = {home:()=>S.home(false), 'home-dark':()=>S.home(true), 'cas-pick':S.casPick, 'cas-password':S.casPass, 'cas-wrong':S.casWrong, 'cas-preview':S.casPreview, 'cas-done':S.casDone,
-  'check-returns':S.pcReturns, 'check-mix':S.pcMix, 'check-overlap':S.pcOverlap, 'check-costs':S.pcCosts, plan:S.plan, tokens:S.tokens};
-const q = new URLSearchParams(location.search).get('screen');
+  'check-returns':S.pcReturns, 'check-mix':S.pcMix, 'check-overlap':S.pcOverlap, 'check-costs':S.pcCosts, plan:S.plan,
+  welcome:S.welcome, lock:S.lock, 'home-empty':S.homeEmpty, add:S.addSheet, holdings:()=>S.holdings(false), 'holdings-offline':()=>S.holdings(true), fund:S.fund,
+  goals:S.goals, goal:S.goal, 'goals-empty':S.goalsEmpty, 'cas-unsupported':S.casUnsupported, 'cas-unreadable':S.casUnreadable, tokens:S.tokens};
+const darkOf = id => ORDER[id]().replace('class="phone ', 'class="phone dark ').replace('class="phone"', 'class="phone dark"').replace(/id="([\w-]+)"/, (m,x)=>`id="${x}--dark"`);
+const qs = new URLSearchParams(location.search), q = qs.get('screen'), qd = qs.has('dark');
 const app = document.getElementById('app');
-if (q && ORDER[q]) { document.body.classList.add('solo'); if(q==='home-dark') document.body.style.background='#101317'; app.innerHTML = ORDER[q](); }
+if (q && ORDER[q]) { document.body.classList.add('solo'); if(q==='home-dark'||qd) document.body.style.background='var(--chalk-d)'; app.innerHTML = qd ? darkOf(q) : ORDER[q](); }
 else {
   const grp = (t, ids, caps) => `<div class="group"><h2>${t}</h2><div class="row">${ids.map((id,i)=>`<figure>${ORDER[id]()}<figcaption class="cap">${caps[i]}</figcaption></figure>`).join('')}</div></div>`;
   app.innerHTML = `<h1 class="sheet-title">Hisaab v2 screens</h1>
-  <p class="sheet-sub">TVC-150. Screens 1, 3, 5 and 6 of the spec at 390 dp, light (Home also dark). All figures are invented examples that add up; the Plan numbers reproduce the engine README example (₹733.33 a day). Direction, references and review pain points are in BRIEF.md.</p>` +
+  <p class="sheet-sub">TVC-150 and TVC-144. Every v2 screen of the spec at 390 dp, light and dark. All figures are invented examples that add up; the Plan numbers reproduce the engine README example (₹733.33 a day). Direction, references and review pain points are in BRIEF.md.</p>` +
   grp('1. Home / Net worth', ['home','home-dark'], ['The ledger total is the one bold element: own, owe, a rule, the total, then a Neel double rule.','Dark is designed, not inverted: Neel lifts to #ABAEFF, layers separate by tone.']) +
   grp('3. CAS import', ['cas-pick','cas-password','cas-wrong','cas-preview','cas-done'], ['Pick: what a CAS is, where to get it, and that nothing is uploaded.','Password: masked, a hint per issuer, "Not saved" in plain sight.','Wrong password: the spec\'s exact message; nothing stored.','Preview: masked PAN, period, folios, what is new and what is skipped, warnings in Due.','Done: confirms the password is gone.']) +
   grp('5. Portfolio check', ['check-returns','check-mix','check-overlap','check-costs'], ['Returns: XIRR, plus the same cash flows in an index fund NAV as a line. Funds sorted by value, never by return.','Mix: one stacked bar plus rows; every data set shows its "as of" date.','Overlap: share of money in common stocks, with the names.','Costs: ₹ a year. The regular vs direct gap is stated as a number, with no call to act.']) +
   grp('6. Plan', ['plan'], ['Safe to spend today with the month\'s sum laid out; SIPs, EMIs and RDs are tagged with where they came from.']) +
+  grp('Onboarding (TVC-144)', ['welcome','lock','home-empty'], ['Welcome: the wordmark takes the double rule; three plain promises the app keeps.','App lock: device biometrics by default; honest about no "forgot PIN" email.','First Home: a true ₹0 ledger (the rule goes quiet), CAS first, manual chips second.']) +
+  grp('2. Add sheet', ['add'], ['CAS import leads; seven manual classes as 64 dp rows with what each one asks for.']) +
+  grp('4. Holdings and fund detail', ['holdings','fund'], ['Grouped by class, sorted by value. Gain shown with an arrow, never coloured alone. Stocks say plainly there are no live prices.','Fund detail: value, gain, NAV since 2019, XIRR, units, TER, the linked SIP and transactions.']) +
+  grp('7. Goals', ['goals','goal','goals-empty'], ['Progress = linked value × share. The monthly figure uses the rate the user typed.','Goal detail: the math in one sentence, the rate editable, linked holdings with their share.','Empty: what a goal is, in three steps.']) +
+  grp('Error and offline states', ['cas-unsupported','cas-unreadable','holdings-offline'], ['Reprinted or MF Central CAS: the spec\'s message, nothing imported.','Unreadable pages: import nothing rather than partial numbers.','Offline: last NAV date stated, values kept, no spinner.']) +
+  `<div class="group"><h2>Dark (every screen)</h2><div class="row">${Object.keys(ORDER).filter(k=>!['tokens','home-dark'].includes(k)).map(k=>`<figure>${darkOf(k)}<figcaption class="cap">${k}</figcaption></figure>`).join('')}</div></div>` +
   S.tokens();
   // contrast table
   const L = h => { const c=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(v=>v<=.03928?v/12.92:((v+.055)/1.055)**2.4); return .2126*c[0]+.7152*c[1]+.0722*c[2]; };
