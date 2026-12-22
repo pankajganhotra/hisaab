@@ -73,7 +73,7 @@ class _HomeScreenState extends State<HomeScreen> {
           final rows = w.byClass.entries.toList()
             ..sort((a, b) => b.value.compareTo(a.value));
           return ListView(
-            padding: const EdgeInsets.fromLTRB(16, 8, 16, 96),
+            padding: const EdgeInsets.fromLTRB(16, 8, 16, 104),
             children: [
               Text('Net worth', style: text.titleMedium),
               Text(
