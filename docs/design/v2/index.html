@@ -1,0 +1,591 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hisaab v2 screens (TVC-150)</title>
+<meta name="description" content="Hisaab v2 mockups at 390 dp: net worth home, CAS import, portfolio check and plan, with the token sheet for Flutter.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Hallmark · shape: app screen · posture: restrained · hero: ledger total with double rule · nav: bottom bar · footer: advice disclaimer */
+:root{
+  /* named colours (light) */
+  --chalk:#F4F5F2; --ink:#161A21; --neel:#3A3DB0; --gain:#17703F; --loss:#B3261E; --due:#8A5200;
+  /* tints of the named colours */
+  --paper:#FFFFFF; --slate:#545A64; --rule:#DCDED9; --neel-wash:#E9E9F7; --due-wash:#FBF1E1; --loss-wash:#FBE9E7;
+  --on-neel:#FFFFFF;
+  /* dark values */ --chalk-d:#101317;--ink-d:#ECEDEF;--neel-d:#ABAEFF;--gain-d:#62C98E;--loss-d:#FF8A7F;--due-d:#F2B45C;--paper-d:#181C22;--slate-d:#A3A9B3;--rule-d:#2B3038;--neel-wash-d:#23264A;--due-wash-d:#2E2414;--loss-wash-d:#3A1D1B;--on-neel-d:#101317;
+  /* presentation canvas (not app tokens) */ --canvas:#D9DBD6;--canvas-ink:#161A21;--canvas-mute:#3E434B;--sheet:#FCFCFB;--sheet-rule:#DCDED9;--shade-1:rgba(0,0,0,.08);--shade-2:rgba(20,24,30,.12);--fab-shade:rgba(58,61,176,.28);
+  --f-display:"Fraunces",Georgia,serif; --f-ui:"Inter",system-ui,sans-serif;
+  --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px; --gutter:20px;
+  --r-sm:10px;--r-md:16px;--r-lg:24px;--r-sheet:32px;
+}
+.dark{--chalk:var(--chalk-d);--ink:var(--ink-d);--neel:var(--neel-d);--gain:var(--gain-d);--loss:var(--loss-d);--due:var(--due-d);--paper:var(--paper-d);--slate:var(--slate-d);--rule:var(--rule-d);--neel-wash:var(--neel-wash-d);--due-wash:var(--due-wash-d);--loss-wash:var(--loss-wash-d);--on-neel:var(--on-neel-d);}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:clip}
+body{font-family:var(--f-ui);background:var(--canvas);color:var(--canvas-ink);font-size:16px;line-height:1.5}
+.sheet-title{font-family:var(--f-display);font-size:40px;font-weight:500;margin:48px 48px 8px}
+.sheet-sub{margin:0 48px 8px;max-width:70ch;color:var(--canvas-mute)}
+.group{margin:40px 48px 0}
+.group h2{font-size:18px;font-weight:600;margin-bottom:16px}
+.row{display:flex;gap:40px;flex-wrap:wrap;align-items:flex-start}
+.cap{font-size:16px;color:var(--canvas-mute);margin-top:12px;max-width:390px}
+
+/* ---------- phone frame ---------- */
+.phone{width:390px;min-height:844px;background:var(--chalk);color:var(--ink);position:relative;display:flex;flex-direction:column;border-radius:28px;overflow:hidden;box-shadow:0 1px 2px var(--shade-1),0 12px 32px var(--shade-2)}
+body.solo{background:var(--chalk)} body.solo .phone{border-radius:0;box-shadow:none}
+.statusbar{height:36px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;font-size:16px;font-weight:500;font-variant-numeric:tabular-nums}
+.statusbar .sb-icons{display:flex;gap:8px;align-items:center}
+.body{flex:1;padding:0 var(--gutter) var(--s5)}
+.num{font-variant-numeric:tabular-nums lining-nums;white-space:nowrap}
+.muted{color:var(--slate)}
+svg.i{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* top bar */
+.topbar{display:flex;align-items:center;justify-content:space-between;height:56px;padding:0 8px 0 var(--gutter)}
+.topbar h1{font-family:var(--f-display);font-size:28px;font-weight:500;letter-spacing:-.01em}
+.iconbtn{width:48px;height:48px;display:grid;place-items:center;border-radius:50%;color:var(--ink)}
+.back{display:flex;align-items:center;gap:4px}
+
+/* member switcher */
+.members{display:flex;gap:8px;padding:4px var(--gutter) 0;overflow-x:auto;scrollbar-width:none}
+.chip{height:40px;padding:0 12px;border-radius:999px;border:1px solid var(--rule);display:inline-flex;align-items:center;gap:8px;font-weight:500;white-space:nowrap;background:var(--paper)}
+.chip.on{background:var(--ink);color:var(--chalk);border-color:var(--ink)}
+.av{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:16px;font-weight:600;background:var(--neel-wash);color:var(--neel)}
+.chip.on .av{background:var(--chalk);color:var(--ink)}
+
+
+/* ---------- THE ledger total (bold element) ---------- */
+.ledger{margin-top:20px}
+.lrow{display:flex;justify-content:space-between;align-items:baseline;padding:2px 0;font-size:17px}
+.lrow .num{font-weight:500}
+.rule1{height:1px;background:var(--ink);opacity:.9;margin:12px 0 8px}
+.total{font-family:var(--f-display);font-size:56px;line-height:64px;font-weight:500;letter-spacing:-.02em;font-variation-settings:"opsz" 144}
+.total .rs,.hero-rs{font-family:var(--f-ui);font-weight:400;font-size:40px;vertical-align:6px;margin-right:4px}
+.dbl{height:7px;border-top:2px solid var(--neel);border-bottom:2px solid var(--neel);margin-top:4px}
+.delta{display:flex;align-items:center;gap:8px;margin-top:12px;font-weight:500}
+.up{color:var(--gain)} .down{color:var(--loss)}
+
+/* sections */
+.sec{margin-top:32px}
+.sec-h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+.sec-h .h3{font-size:20px;font-weight:600}
+.link{color:var(--neel);font-weight:500;display:inline-flex;align-items:center;gap:2px;min-height:48px}
+.seg{display:inline-flex;background:var(--paper);border:1px solid var(--rule);border-radius:999px;padding:4px}
+.seg span{height:40px;min-width:52px;padding:0 16px;display:grid;place-items:center;border-radius:999px;font-weight:500;color:var(--slate)}
+.seg span.on{background:var(--ink);color:var(--chalk)}
+
+/* safe-to-spend card */
+.safe{margin-top:28px;background:var(--neel-wash);border-radius:var(--r-md);padding:16px 16px 16px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.safe .v{font-family:var(--f-display);font-size:34px;line-height:40px;font-weight:500;color:var(--neel)}
+.safe .k{font-weight:500}
+
+/* rows */
+.rows{border-top:1px solid var(--rule)}
+.r{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:56px;padding:12px 0;border-bottom:1px solid var(--rule)}
+.r .t{font-weight:500}
+.r .s{color:var(--slate)}
+.r .right{text-align:right}
+.bar{height:6px;border-radius:3px;background:var(--rule);margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--neel);border-radius:3px}
+
+/* bottom nav */
+.nav{height:80px;background:var(--paper);border-top:1px solid var(--rule);display:grid;grid-template-columns:repeat(5,1fr);align-items:center;margin-top:auto}
+.nav a{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:16px;font-weight:500;color:var(--slate);text-decoration:none}
+.nav a.on{color:var(--ink)}
+.nav a.on .pill{background:var(--neel-wash);color:var(--neel)}
+.nav .pill{width:56px;height:30px;border-radius:15px;display:grid;place-items:center}
+.nav .fab{width:56px;height:56px;border-radius:18px;background:var(--neel);color:var(--on-neel);display:grid;place-items:center;margin:0 auto;box-shadow:0 4px 12px var(--fab-shade)}
+.dark .nav .fab{box-shadow:none}
+
+/* chart */
+.chart{margin-top:8px}
+.chart svg{display:block;width:100%;height:auto}
+.axis{display:flex;justify-content:space-between;color:var(--slate);margin-top:4px}
+
+/* flow pages */
+.step{color:var(--slate);font-weight:500;margin-top:4px}
+.h2{font-family:var(--f-display);font-size:32px;line-height:38px;font-weight:500;letter-spacing:-.01em;margin-top:8px}
+.lead{margin-top:12px;font-size:17px;line-height:1.6}
+ol.how{margin-top:20px;list-style:none;counter-reset:n}
+ol.how li{counter-increment:n;display:grid;grid-template-columns:32px 1fr;gap:8px;padding:12px 0;border-top:1px solid var(--rule)}
+ol.how li::before{content:counter(n);font-family:var(--f-display);font-size:22px;color:var(--neel);line-height:24px}
+.note{display:flex;gap:12px;align-items:flex-start;margin-top:20px;padding:16px;border-radius:var(--r-md);background:var(--paper);border:1px solid var(--rule)}
+.note.due{background:var(--due-wash);border-color:transparent}
+.note.due svg{color:var(--due)}
+.pinned{padding:12px var(--gutter) 24px;background:var(--chalk);border-top:1px solid var(--rule);margin-top:auto}
+.btn{height:56px;border-radius:var(--r-md);display:flex;align-items:center;justify-content:center;gap:8px;font-weight:600;font-size:17px;width:100%}
+.btn.p{background:var(--neel);color:var(--on-neel)}
+.btn.g{color:var(--ink);height:48px;margin-top:8px}
+.file{display:flex;align-items:center;gap:12px;margin-top:24px;padding:12px 8px 12px 16px;border:1px solid var(--rule);border-radius:var(--r-md);background:var(--paper)}
+.file .ico{width:40px;height:40px;border-radius:10px;background:var(--neel-wash);color:var(--neel);display:grid;place-items:center}
+.field{margin-top:24px}
+.field label{display:block;font-weight:500;margin-bottom:8px}
+.input{height:56px;border:1.5px solid var(--slate);border-radius:var(--r-sm);display:flex;align-items:center;justify-content:space-between;padding:0 4px 0 16px;background:var(--paper);font-size:20px;letter-spacing:4px}
+.input.focus{border:2px solid var(--neel)}
+.input.err{border:2px solid var(--loss)}
+.helper{margin-top:8px;color:var(--slate)}
+.error{margin-top:8px;color:var(--loss);display:flex;gap:8px;align-items:flex-start;font-weight:500}
+.caret{display:inline-block;width:2px;height:24px;background:var(--neel);vertical-align:middle;margin-left:2px}
+.notsaved{display:inline-flex;align-items:center;gap:8px;margin-top:12px;font-weight:500}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:20px;border-top:1px solid var(--rule)}
+.facts div{padding:12px 0;border-bottom:1px solid var(--rule)}
+.facts div:nth-child(odd){padding-right:12px}
+.facts b{display:block;font-weight:600;font-size:18px}
+.tag{display:inline-flex;align-items:center;height:28px;padding:0 8px;border-radius:8px;background:var(--neel-wash);color:var(--neel);font-weight:500;white-space:nowrap}
+.tag.q{background:transparent;border:1px solid var(--rule);color:var(--slate)}
+.success{width:64px;height:64px;border-radius:50%;background:var(--gain);color:var(--chalk);display:grid;place-items:center;margin-top:48px}
+
+/* portfolio check */
+.tabs{display:flex;border-bottom:1px solid var(--rule);padding:0 8px}
+.tabs span{flex:1;text-align:center;height:48px;display:grid;place-items:center;font-weight:500;color:var(--slate);position:relative}
+.tabs span.on{color:var(--ink);font-weight:600}
+.tabs span.on::after{content:"";position:absolute;left:14px;right:14px;bottom:-1px;height:3px;border-radius:3px 3px 0 0;background:var(--neel)}
+.asof{color:var(--slate);margin-top:16px}
+.hero2{font-family:var(--f-display);font-size:44px;line-height:52px;font-weight:500;letter-spacing:-.02em}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:12px}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.sw{flex:none;width:18px;height:0;border-top:3px solid var(--neel)}
+.sw.idx{border-top:3px dashed var(--slate)}
+.footer{background:var(--paper);border-top:1px solid var(--rule);padding:16px var(--gutter);display:flex;gap:12px;align-items:center;font-weight:500;margin-top:auto}
+.stack{display:flex;height:14px;border-radius:7px;overflow:hidden;gap:2px;margin-top:12px}
+.stack i{display:block;height:100%}
+.dot{width:12px;height:12px;border-radius:3px;display:inline-block;flex:none}
+.pair .names{font-weight:500}
+.pct{font-family:var(--f-display);font-size:28px;font-weight:500}
+.common{margin-top:8px;color:var(--slate)}
+
+/* plan */
+.cycle{margin-top:20px}
+.cycle .track{height:10px;background:var(--rule);border-radius:5px;overflow:hidden;position:relative}
+.cycle .track i{position:absolute;left:0;top:0;bottom:0;background:var(--ink);border-radius:5px}
+.cycle .meta{display:flex;justify-content:space-between;margin-top:8px;color:var(--slate)}
+.sum .r{min-height:48px;padding:12px 0}
+.sum .tot{border-bottom:none;font-weight:600}
+.sum .tot .num{font-weight:600}
+
+/* token sheet */
+.tokens{background:var(--sheet);margin:48px;padding:40px;border-radius:24px;max-width:1200px}
+.tokens h2{font-family:var(--f-display);font-size:32px;font-weight:500;margin-bottom:8px}
+.tokens h3{font-size:20px;font-weight:600;margin:32px 0 12px}
+.swatches{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.swatch{border:1px solid var(--sheet-rule);border-radius:16px;overflow:hidden}
+.swatch .c{height:72px;display:flex}
+.swatch .c div{flex:1}
+.swatch .m{padding:12px 16px}
+.swatch .m b{font-weight:600}
+table{border-collapse:collapse;width:100%}
+td,th{text-align:left;padding:12px 12px 12px 0;border-bottom:1px solid var(--sheet-rule);vertical-align:top}
+th{font-weight:600}
+h1,h2,.h2,.sheet-title{text-wrap:balance}
+.btn,.chip,.link,.iconbtn,.seg span,.tabs span,.nav a{cursor:pointer;transition:transform 100ms ease-out}
+.btn:active,.chip:active,.iconbtn:active,.nav .fab:active{transform:scale(.97)}
+.btn:focus-visible,.chip:focus-visible,.link:focus-visible,.iconbtn:focus-visible,.nav a:focus-visible,.tabs span:focus-visible,.seg span:focus-visible{outline:3px solid var(--neel);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+code{font-family:ui-monospace,Menlo,monospace;font-size:15px}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+  <symbol id="left" viewBox="0 0 24 24"><path d="M19 12H5m6-6-6 6 6 6"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="home" viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v9H4z"/><path d="M10 20v-5h4v5"/></symbol>
+  <symbol id="list" viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></symbol>
+  <symbol id="plan" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="M4 19h16M7 15l3-4 3 2 4-6"/></symbol>
+  <symbol id="tick" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+  <symbol id="up" viewBox="0 0 24 24"><path d="M12 19V5m-6 6 6-6 6 6"/></symbol>
+  <symbol id="file" viewBox="0 0 24 24"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M9 13h6M9 17h6"/></symbol>
+  <symbol id="eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></symbol>
+  <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></symbol>
+  <symbol id="phone" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></symbol>
+  <symbol id="wifi" viewBox="0 0 24 24"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M12 19.5h.01"/></symbol>
+  <symbol id="batt" viewBox="0 0 24 24"><rect x="3" y="8" width="16" height="8" rx="2"/><path d="M21 11v2"/><rect x="5" y="10" width="10" height="4" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
+</svg>
+
+<div id="app"></div>
+
+<script>
+/* ---------- helpers ---------- */
+const inr = (n, dec=0) => { const neg=n<0; n=Math.abs(n);
+  const [i,f] = n.toFixed(dec).split('.'); let last3=i.slice(-3), rest=i.slice(0,-3);
+  if(rest) last3=','+last3; rest=rest.replace(/\B(?=(\d{2})+(?!\d))/g, ',');
+  return (neg?'−':'')+'₹'+rest+last3+(f?'.'+f:''); };
+const ic = (id, extra='') => `<svg class="i" ${extra} aria-hidden="true"><use href="#${id}"/></svg>`;
+const pct = (x, d=1) => x.toFixed(d)+'%';
+const sb = () => `<div class="statusbar"><span class="num">9:41</span><span class="sb-icons">${ic('wifi','style="width:18px;height:18px"')}${ic('batt','style="width:22px;height:22px"')}</span></div>`;
+const nav = on => `<nav class="nav" aria-label="Main">
+  ${[['home','Home'],['list','Holdings']].map(([i,l])=>`<a class="${on===l?'on':''}"><span class="pill">${ic(i)}</span>${l}</a>`).join('')}
+  <a aria-label="Add"><span class="fab">${ic('plus')}</span></a>
+  ${[['plan','Plan'],['check','Check']].map(([i,l])=>`<a class="${on===l?'on':''}"><span class="pill">${ic(i)}</span>${l}</a>`).join('')}
+</nav>`;
+
+/* line chart from values; returns svg path */
+function linePath(vals, w, h, min, max, pad=6){ return vals.map((v,i)=>{const x=pad+(w-2*pad)*i/(vals.length-1); const y=pad+(h-2*pad)*(1-(v-min)/(max-min)); return (i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1);}).join(' '); }
+function lastPt(vals,w,h,min,max,pad=6){const v=vals[vals.length-1];return [w-pad, pad+(h-2*pad)*(1-(v-min)/(max-min))];}
+
+/* ---------- example data (all figures are invented examples) ---------- */
+const OWN = [
+  ['Mutual funds', 4182640, '6 funds in 14 folios'],
+  ['Property', 4000000, 'Flat, Pune (your value)'],
+  ['EPF, PPF and NPS', 1890200, '3 accounts'],
+  ['Stocks', 1246300, '9 stocks, CDSL statement'],
+  ['FD and RD', 640000, '2 FDs, 1 RD'],
+  ['Gold', 327290, 'Gold ETF and 20 g jewellery'],
+  ['Cash and savings', 200000, '2 bank accounts'],
+];
+const OWE = [['Home loan', 3410000, 'EMI ₹31,200 on the 5th'], ['Car loan', 410000, 'EMI ₹11,800 on the 10th']];
+const own = OWN.reduce((a,b)=>a+b[1],0), owe = OWE.reduce((a,b)=>a+b[1],0), net = own-owe, lastMonth = 8524120;
+const TREND = [71.2,72.0,73.9,73.1,75.4,77.0,78.8,79.5,81.2,83.0,85.2412, net/1e5];
+
+const FUNDS = [ // value, TER now, direct TER if regular, xirr, plan
+  {n:'Parag Parikh Flexi Cap Fund', p:'Direct', v:1120450, ter:0.63, x:16.8},
+  {n:'UTI Nifty 50 Index Fund', p:'Direct', v:984200, ter:0.18, x:12.9},
+  {n:'HDFC Mid-Cap Opportunities Fund', p:'Regular', v:742300, ter:1.39, d:0.74, x:19.2},
+  {n:'ICICI Prudential Bluechip Fund', p:'Regular', v:562010, ter:1.45, d:0.89, x:13.0},
+  {n:'SBI Small Cap Fund', p:'Regular', v:410880, ter:1.58, d:0.68, x:14.1},
+  {n:'Axis ELSS Tax Saver Fund', p:'Direct', v:362800, ter:0.80, x:8.6},
+];
+const mfTotal = FUNDS.reduce((a,f)=>a+f.v,0);
+const cost = FUNDS.reduce((a,f)=>a+f.v*f.ter/100,0);
+const gap = FUNDS.filter(f=>f.d).reduce((a,f)=>a+f.v*(f.ter-f.d)/100,0);
+const r100 = n => Math.round(n/10)*10;
+
+/* ---------- screens ---------- */
+const S = {};
+
+S.home = (dark=false) => `<div class="phone ${dark?'dark':''}" id="home${dark?'-dark':''}">
+  ${sb()}
+  <div class="topbar"><h1>Net worth</h1><span class="iconbtn" aria-label="Lock now">${ic('lock')}</span></div>
+  <div class="members" role="tablist" aria-label="Whose money">
+    <span class="chip on" role="tab" aria-selected="true">Everyone</span>
+    <span class="chip"><span class="av" aria-hidden="true">A</span>Arjun</span>
+    <span class="chip"><span class="av" aria-hidden="true">P</span>Priya</span>
+    <span class="chip"><span class="av" aria-hidden="true">M</span>Maa</span>
+  </div>
+  <div class="body">
+    <div class="ledger" aria-label="Net worth ${inr(net)}">
+      <div class="lrow"><span>You own</span><span class="num">${inr(own)}</span></div>
+      <div class="lrow"><span>You owe</span><span class="num">− ${inr(owe)}</span></div>
+      <div class="rule1"></div>
+      <div class="total num"><span class="rs">₹</span>${inr(net).slice(1)}</div>
+      <div class="dbl" aria-hidden="true"></div>
+      <div class="delta up">${ic('up','style="width:20px;height:20px"')}<span class="num">${inr(net-lastMonth)}</span><span class="muted" style="font-weight:400">since 1 Nov</span></div>
+    </div>
+
+    <div class="safe">
+      <div><div class="k">Safe to spend today</div><div class="muted">18 days left in this cycle</div></div>
+      <div style="display:flex;align-items:center;gap:2px"><span class="v num">₹733</span>${ic('right','style="color:var(--neel)"')}</div>
+    </div>
+
+    <div class="sec">
+      <div class="sec-h"><h2 class="h3">Trend</h2>
+        <span class="seg" role="tablist"><span>1M</span><span class="on">1Y</span><span>All</span></span></div>
+      <div class="chart">${(()=>{const w=350,h=140,mn=70,mx=88;const [lx,ly]=lastPt(TREND,w,h,mn,mx);
+        return `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Net worth rose from ₹71.2 lakh in Dec 2025 to ₹86.7 lakh in Nov 2026">
+        <line x1="0" x2="${w}" y1="${h-1}" y2="${h-1}" stroke="var(--rule)"/>
+        <path d="${linePath(TREND,w,h,mn,mx)}" stroke="var(--neel)" stroke-width="2.5" fill="none" stroke-linejoin="round"/>
+        <circle cx="${lx}" cy="${ly}" r="5" fill="var(--neel)" stroke="var(--chalk)" stroke-width="2"/></svg>`})()}</div>
+      <div class="axis"><span>Dec 2025</span><span>Jun</span><span>Nov 2026</span></div>
+    </div>
+
+    <div class="sec">
+      <div class="sec-h"><h2 class="h3">What you own</h2><span class="num muted">${inr(own)}</span></div>
+      <div class="rows">${OWN.map(([k,v,s])=>`<div class="r" style="display:block">
+        <div style="display:flex;justify-content:space-between;gap:12px"><span class="t">${k}</span><span class="num t">${inr(v)}</span></div>
+        <div style="display:flex;justify-content:space-between;gap:12px" class="s"><span>${s}</span><span class="num">${pct(v/own*100)}</span></div>
+        <div class="bar"><i style="width:${(v/own*100).toFixed(1)}%"></i></div></div>`).join('')}</div>
+    </div>
+
+    <div class="sec">
+      <div class="sec-h"><h2 class="h3">What you owe</h2><span class="num muted">${inr(owe)}</span></div>
+      <div class="rows">${OWE.map(([k,v,s])=>`<div class="r"><div><div class="t">${k}</div><div class="s">${s}</div></div><span class="num t">${inr(v)}</span></div>`).join('')}</div>
+    </div>
+  </div>
+  ${nav('Home')}
+</div>`;
+
+/* CAS flow */
+const flowTop = (step, closeOnly=false) => `${sb()}<div class="topbar" style="padding-left:8px">
+  <span class="iconbtn" aria-label="${closeOnly?'Close':'Back'}">${ic(closeOnly?'close':'left')}</span>
+  <span class="muted" style="font-weight:500;padding-right:16px">${step}</span></div>`;
+
+S.casPick = () => `<div class="phone" id="cas-pick">${flowTop('Step 1 of 3', true)}
+  <div class="body">
+    <div class="h2">Import your CAS</div>
+    <p class="lead">Your CAS (Consolidated Account Statement) lists every mutual fund and demat holding under your PAN. Hisaab reads it on this phone, so there is nothing to link and no OTP to wait for.</p>
+    <ol class="how">
+      <li><span>Ask CAMS, KFintech, NSDL or CDSL to email your CAS. It is free.</span></li>
+      <li><span>Save the PDF from the email to your phone.</span></li>
+      <li><span>Choose it here and type its password.</span></li>
+    </ol>
+    <div class="note">${ic('phone','style="color:var(--neel)"')}<span>The file is read on this phone. It is not uploaded, and Hisaab does not keep a copy.</span></div>
+    <div class="note" style="margin-top:12px">${ic('info','style="color:var(--slate)"')}<span><span style="font-weight:500">Last import for Arjun:</span> <span class="muted">CAMS and KFintech, up to 31 Oct 2026. A new file only adds what is new.</span></span></div>
+  </div>
+  <div class="pinned"><div class="btn p">${ic('file')}Choose PDF</div><div class="btn g">Where do I get my CAS?</div></div>
+</div>`;
+
+const fileChip = `<div class="file"><span class="ico">${ic('file')}</span><div style="flex:1;min-width:0"><div style="font-weight:500">CAS_Nov2026.pdf</div><div class="muted">412 KB, protected</div></div><span class="link" style="padding:0 8px">Change</span></div>`;
+
+S.casPass = () => `<div class="phone" id="cas-password">${flowTop('Step 2 of 3')}
+  <div class="body">
+    <div class="h2">Open the statement</div>
+    ${fileChip}
+    <div class="field">
+      <label for="pw">Statement password</label>
+      <div class="input focus"><span>••••••••<span class="caret"></span></span><span class="iconbtn" aria-label="Show password">${ic('eye')}</span></div>
+      <div class="helper">For CAMS and KFintech it is usually your PAN in capitals. For NSDL and CDSL it is your PAN and date of birth.</div>
+    </div>
+    <div class="notsaved">${ic('lock','style="width:20px;height:20px;color:var(--neel)"')}Used once to open this file. Not saved.</div>
+  </div>
+  <div class="pinned"><div class="btn p">Open statement</div></div>
+</div>`;
+
+S.casWrong = () => `<div class="phone" id="cas-wrong">${flowTop('Step 2 of 3')}
+  <div class="body">
+    <div class="h2">Open the statement</div>
+    ${fileChip}
+    <div class="field">
+      <label for="pw2">Statement password</label>
+      <div class="input err"><span>•••••••••</span><span class="iconbtn" aria-label="Show password">${ic('eye')}</span></div>
+      <div class="error" role="alert">${ic('alert','style="width:22px;height:22px"')}<span>Wrong password, try again.</span></div>
+      <div class="helper">Check capital letters. NSDL and CDSL passwords add your date of birth as DDMMYYYY.</div>
+    </div>
+    <div class="notsaved">${ic('lock','style="width:20px;height:20px;color:var(--neel)"')}Nothing was saved from this attempt.</div>
+  </div>
+  <div class="pinned"><div class="btn p">Try again</div></div>
+</div>`;
+
+S.casPreview = () => `<div class="phone" id="cas-preview">${flowTop('Step 3 of 3')}
+  <div class="body">
+    <div class="h2">Check before saving</div>
+    <p class="lead">This is what we found in the statement. Nothing is saved until you confirm.</p>
+    <div class="facts">
+      <div><span class="muted">Investor</span><b>Arjun K.</b></div>
+      <div><span class="muted">PAN</span><b class="num">•••••1234F</b></div>
+      <div><span class="muted">Issuer</span><b>CAMS + KFintech</b></div>
+      <div><span class="muted">Period</span><b class="num">Apr 2019 to Nov 2026</b></div>
+      <div><span class="muted">Folios</span><b class="num">14</b></div>
+      <div><span class="muted">Transactions</span><b class="num">386</b></div>
+    </div>
+    <div class="note" style="margin-top:16px">${ic('tick','style="color:var(--gain)"')}<span><span style="font-weight:500">23 new transactions.</span> <span class="muted">363 are already in Hisaab and will be skipped.</span></span></div>
+    <div class="note due" style="margin-top:12px">${ic('alert')}<span><span style="font-weight:500">1 folio has no units left.</span> It is kept for history and counts as ₹0.</span></div>
+    <div class="sec" style="margin-top:24px">
+      <div class="sec-h"><h2 class="h3">Holdings (${FUNDS.length})</h2><span class="num muted">${inr(mfTotal)}</span></div>
+      <div class="rows">${FUNDS.map(f=>`<div class="r"><div style="min-width:0"><div class="t">${f.n}</div><div class="s">${f.p}, valued 30 Nov</div></div><span class="num t">${inr(f.v)}</span></div>`).join('')}</div>
+    </div>
+  </div>
+  <div class="pinned"><div class="btn p">Save ${FUNDS.length} holdings</div><div class="btn g">Cancel</div></div>
+</div>`;
+
+S.casDone = () => `<div class="phone" id="cas-done">${sb()}<div class="topbar"></div>
+  <div class="body">
+    <div class="success">${ic('tick','style="width:32px;height:32px;stroke-width:2.5"')}</div>
+    <div class="h2" style="margin-top:20px">Imported</div>
+    <p class="lead">${FUNDS.length} holdings and 23 new transactions are now in Arjun's net worth.</p>
+    <div class="rows" style="margin-top:24px">
+      <div class="r"><span>Mutual funds</span><span class="num t">${inr(mfTotal)}</span></div>
+      <div class="r"><span>Net worth now</span><span class="num t">${inr(net)}</span></div>
+    </div>
+    <div class="note">${ic('lock','style="color:var(--neel)"')}<span>The password was cleared from memory. The PDF stays where you saved it.</span></div>
+  </div>
+  <div class="pinned"><div class="btn p">See net worth</div><div class="btn g">Import another member's CAS</div></div>
+</div>`;
+
+/* Portfolio check */
+const pcTop = on => `${sb()}<div class="topbar"><h1>Portfolio check</h1><span class="iconbtn" aria-label="About this data">${ic('info')}</span></div>
+  <div class="tabs" role="tablist">${['Returns','Mix','Overlap','Costs'].map(t=>`<span role="tab" aria-selected="${t===on}" class="${t===on?'on':''}">${t}</span>`).join('')}</div>`;
+const pcFoot = `<div class="footer" role="note">${ic('info','style="width:22px;height:22px;color:var(--slate)"')}Facts from your data. Not investment advice.</div>`;
+
+const PORT = [3.1,4.6,5.9,8.4,11.2,13.0,14.4,17.9,21.5,24.0,27.8,31.2,35.6,38.4,41.83];
+const IDX  = [3.1,4.5,6.0,8.6,11.0,12.6,14.1,17.2,20.6,23.4,27.0,30.4,34.3,37.0,40.16];
+S.pcReturns = () => `<div class="phone" id="check-returns">${pcTop('Returns')}
+  <div class="body">
+    <div class="asof">Mutual funds, Apr 2019 to 30 Nov 2026</div>
+    <div style="margin-top:8px"><span class="muted">Your XIRR</span><div class="hero2 num">14.6%</div></div>
+    <p class="muted" style="margin-top:4px">on ${inr(3120000)} put in, now worth ${inr(mfTotal)}</p>
+    <div class="chart" style="margin-top:20px">${(()=>{const w=350,h=150,mn=0,mx=44;const [ax,ay]=lastPt(PORT,w,h,mn,mx);const [bx,by]=lastPt(IDX,w,h,mn,mx);
+      return `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Your funds ${inr(mfTotal)}; same money in a Nifty 50 index fund ${inr(4016900)}">
+      <line x1="0" x2="${w}" y1="${h-1}" y2="${h-1}" stroke="var(--rule)"/>
+      <path d="${linePath(IDX,w,h,mn,mx)}" stroke="var(--slate)" stroke-width="2" stroke-dasharray="5 5" fill="none"/>
+      <path d="${linePath(PORT,w,h,mn,mx)}" stroke="var(--neel)" stroke-width="2.5" fill="none"/>
+      <circle cx="${ax}" cy="${ay}" r="5" fill="var(--neel)" stroke="var(--chalk)" stroke-width="2"/></svg>`})()}</div>
+    <div class="axis"><span>2019</span><span>2023</span><span>Nov 2026</span></div>
+    <div class="rows" style="margin-top:16px">
+      <div class="r"><span style="display:flex;gap:10px;align-items:center"><span class="sw"></span>Your funds</span><span class="num t">${inr(mfTotal)}</span></div>
+      <div class="r"><span style="display:flex;gap:10px;align-items:center"><span class="sw idx"></span><span>Same money, same dates, in a Nifty 50 index fund (direct) NAV</span></span><span class="num t">${inr(4016900)}</span></div>
+    </div>
+    <div class="sec">
+      <div class="sec-h"><h2 class="h3">By fund</h2><span class="muted">Sorted by value</span></div>
+      <div class="rows">${FUNDS.map(f=>`<div class="r"><div style="min-width:0"><div class="t">${f.n}</div><div class="s num">${inr(f.v)}</div></div><div class="right"><div class="num t">${pct(f.x)}</div><div class="s">XIRR</div></div></div>`).join('')}</div>
+    </div>
+  </div>${pcFoot}${nav('Check')}
+</div>`;
+
+const MIX_CLASS=[['Equity',86.1,'var(--neel)'],['Debt',10.6,'var(--slate)'],['Gold',3.3,'var(--due)']];
+const MIX_CAP=[['Large cap',58.2],['Mid cap',24.1],['Small cap',17.7]];
+const SECT=[['Financial services',31.4],['Information technology',12.8],['Consumer goods',9.6],['Automobiles',7.9],['Healthcare',7.2]];
+S.pcMix = () => `<div class="phone" id="check-mix">${pcTop('Mix')}
+  <div class="body">
+    <div class="sec" style="margin-top:20px">
+      <div class="sec-h"><h2 class="h3">Asset class</h2><span class="muted">Funds and stocks</span></div>
+      <div class="stack" role="img" aria-label="${MIX_CLASS.map(m=>m[0]+' '+m[1]+'%').join(', ')}">${MIX_CLASS.map(m=>`<i style="width:${m[1]}%;background:${m[2]}"></i>`).join('')}</div>
+      <div class="rows" style="margin-top:12px">${MIX_CLASS.map(m=>`<div class="r" style="min-height:48px;padding:8px 0"><span style="display:flex;gap:10px;align-items:center"><span class="dot" style="background:${m[2]}"></span>${m[0]}</span><span class="num t">${pct(m[1])}</span></div>`).join('')}</div>
+    </div>
+    <div class="sec">
+      <div class="sec-h"><h2 class="h3">Market cap</h2><span class="muted">Equity funds</span></div>
+      <div class="rows">${MIX_CAP.map(m=>`<div class="r" style="display:block"><div style="display:flex;justify-content:space-between"><span>${m[0]}</span><span class="num t">${pct(m[1])}</span></div><div class="bar"><i style="width:${m[1]}%"></i></div></div>`).join('')}</div>
+      <p class="asof">AMFI large, mid and small cap list, as of 30 Jun 2026</p>
+    </div>
+    <div class="sec">
+      <div class="sec-h"><h2 class="h3">Top sectors</h2><span class="muted">Equity funds</span></div>
+      <div class="rows">${SECT.map(m=>`<div class="r" style="display:block"><div style="display:flex;justify-content:space-between;gap:12px"><span>${m[0]}</span><span class="num t">${pct(m[1])}</span></div><div class="bar"><i style="width:${m[1]/31.4*100}%"></i></div></div>`).join('')}</div>
+      <p class="asof">Fund portfolios as disclosed for 31 Oct 2026</p>
+    </div>
+  </div>${pcFoot}${nav('Check')}
+</div>`;
+
+const PAIRS=[['UTI Nifty 50 Index Fund','ICICI Prudential Bluechip Fund',61,'HDFC Bank, ICICI Bank, Reliance Industries and 34 more'],
+  ['Parag Parikh Flexi Cap Fund','ICICI Prudential Bluechip Fund',38,'HDFC Bank, Bajaj Holdings, ITC and 11 more'],
+  ['UTI Nifty 50 Index Fund','Parag Parikh Flexi Cap Fund',27,'HDFC Bank, ITC, Coal India and 9 more'],
+  ['HDFC Mid-Cap Opportunities Fund','SBI Small Cap Fund',9,'Persistent Systems, Coforge and 4 more']];
+S.pcOverlap = () => `<div class="phone" id="check-overlap">${pcTop('Overlap')}
+  <div class="body">
+    <p class="lead" style="margin-top:20px">How much of two funds' money sits in the same stocks, by weight. 100% would mean the two hold the same portfolio.</p>
+    <div class="rows" style="margin-top:20px">${PAIRS.map(p=>`<div class="r pair" style="display:block;padding:16px 0">
+      <div style="display:flex;justify-content:space-between;gap:16px;align-items:flex-start">
+        <div class="names">${p[0]}<br><span class="muted" style="font-weight:400">and</span> ${p[1]}</div><span class="pct num">${p[2]}%</span></div>
+      <div class="bar"><i style="width:${p[2]}%"></i></div>
+      <div class="common">In both: ${p[3]}</div></div>`).join('')}</div>
+    <p class="asof">6 equity funds, 15 pairs. Pairs under 5% are hidden. Fund portfolios as disclosed for 31 Oct 2026.</p>
+  </div>${pcFoot}${nav('Check')}
+</div>`;
+
+S.pcCosts = () => `<div class="phone" id="check-costs">${pcTop('Costs')}
+  <div class="body">
+    <div style="margin-top:20px"><span class="muted">You pay about</span><div class="hero2 num">${inr(r100(cost))}<span style="font-family:var(--f-ui);font-size:20px;font-weight:500;letter-spacing:0"> a year</span></div></div>
+    <p class="muted" style="margin-top:4px">in fund expenses (TER) on ${inr(mfTotal)}. It is taken from the NAV each day, so it never shows as a charge.</p>
+    <div class="sec">
+      <div class="sec-h"><h2 class="h3">By fund</h2><span class="muted">Sorted by value</span></div>
+      <div class="rows">${FUNDS.map(f=>`<div class="r"><div style="min-width:0"><div class="t">${f.n}</div><div class="s">${f.p} plan, TER ${f.ter.toFixed(2)}%</div></div><div class="right"><div class="num t">${inr(r100(f.v*f.ter/100))}</div><div class="s">a year</div></div></div>`).join('')}</div>
+    </div>
+    <div class="note" style="margin-top:20px">${ic('info','style="color:var(--neel)"')}<span>3 of your funds are regular plans. The direct plan of each of those schemes has a lower TER; on your current value the difference is <span class="num" style="font-weight:600">${inr(r100(gap))}</span> a year.</span></div>
+    <p class="asof">TER as published by AMFI for Nov 2026</p>
+  </div>${pcFoot}${nav('Check')}
+</div>`;
+
+/* Plan: engine worked example. Income 80,000; commitments 43,000; yearly 5,000/mo; savings 10,000 => 22,000. Spent 8,800, 18 days left => 733.33 */
+const COMMIT=[['Rent','on the 1st',15000,''],['Home loan EMI','on the 5th',18000,'From Loans'],['SIP, Parag Parikh Flexi Cap','on the 10th',5000,'From Holdings'],['RD, SBI','on the 15th',5000,'From Holdings']];
+const YEARLY=[['Health insurance','Aug',24000],['Car insurance','Mar',18000],['School fees, term 2','Jun',18000]];
+S.plan = () => `<div class="phone" id="plan">${sb()}
+  <div class="topbar"><h1>Plan</h1><span class="iconbtn" aria-label="Plan settings">${ic('plan')}</span></div>
+  <div class="body">
+    <div style="margin-top:8px"><span class="muted" style="font-weight:500">Safe to spend today</span>
+      <div class="total num" style="font-size:56px"><span class="rs">₹</span>733</div><div class="rule1" style="background:var(--neel);height:2px;opacity:1"></div></div>
+    <p class="muted" style="margin-top:8px">${inr(13200)} left for 18 days. Pay day is the 25th.</p>
+    <div class="cycle"><div class="track" role="img" aria-label="${inr(8800)} of ${inr(22000)} spent"><i style="width:40%"></i></div>
+      <div class="meta"><span class="num">${inr(8800)} spent</span><span class="num">${inr(22000)} to spend</span></div></div>
+
+    <div class="sec">
+      <div class="sec-h"><h2 class="h3">This month's sum</h2></div>
+      <div class="rows sum">
+        <div class="r"><span>Salary</span><span class="num t">${inr(80000)}</span></div>
+        <div class="r"><span>Commitments</span><span class="num t">− ${inr(43000)}</span></div>
+        <div class="r"><span>Yearly costs, monthly share</span><span class="num t">− ${inr(5000)}</span></div>
+        <div class="r"><span>Savings target</span><span class="num t">− ${inr(10000)}</span></div>
+        <div class="r tot" style="border-top:1.5px solid var(--ink)"><span>To spend this cycle</span><span class="num">${inr(22000)}</span></div>
+      </div>
+    </div>
+
+    <div class="sec">
+      <div class="sec-h"><h2 class="h3">Commitments</h2><span class="num muted">${inr(43000)} a month</span></div>
+      <div class="rows">${COMMIT.map(c=>`<div class="r"><div style="min-width:0"><div class="t">${c[0]}</div><div class="s" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">${c[1]}${c[3]?`<span class="tag q">${c[3]}</span>`:''}</div></div><span class="num t">${inr(c[2])}</span></div>`).join('')}</div>
+    </div>
+
+    <div class="sec">
+      <div class="sec-h"><h2 class="h3">Yearly costs</h2><span class="num muted">${inr(60000)} a year</span></div>
+      <div class="rows">${YEARLY.map(c=>`<div class="r"><div><div class="t">${c[0]}</div><div class="s">due in ${c[1]}</div></div><span class="num t">${inr(c[2])}</span></div>`).join('')}</div>
+    </div>
+  </div>
+  <div class="pinned" style="display:flex;gap:12px;padding-bottom:12px"><div class="btn p" style="flex:1">${ic('plus')}Log a spend</div><div class="btn" style="width:56px;flex:none;border:1px solid var(--rule);background:var(--paper)" aria-label="Log by voice">${ic('mic')}</div></div>
+  ${nav('Plan')}
+</div>`;
+
+/* ---------- token sheet ---------- */
+const TOK = [
+  ['Chalk','Ground, scaffold','#F4F5F2','#101317','surface'],
+  ['Ink','Text, rules, selected chips','#161A21','#ECEDEF','onSurface'],
+  ['Neel','The only accent: actions, the double rule, chart line','#3A3DB0','#ABAEFF','primary'],
+  ['Gain','Rises, done (always with ▲ or a word)','#17703F','#62C98E','HisaabColors.gain'],
+  ['Loss','Falls, errors (always with an icon or word)','#B3261E','#FF8A7F','error / HisaabColors.loss'],
+  ['Due','Warnings, gold in Mix','#8A5200','#F2B45C','HisaabColors.due'],
+];
+const TINTS=[['Paper','Cards, inputs, nav bar','#FFFFFF','#181C22','surfaceContainerLowest'],['Slate','Secondary text (Ink 68%)','#545A64','#A3A9B3','onSurfaceVariant'],['Rule','Hairlines (Ink 12%)','#DCDED9','#2B3038','outlineVariant'],['Neel wash','Safe-to-spend card, selected nav pill','#E9E9F7','#23264A','primaryContainer']];
+const TYPE=[['displayLarge','Fraunces 500, opsz 144','56 / 64','−2%','Home net worth total, Plan safe-to-spend'],
+ ['displaySmall','Fraunces 500','44 / 52','−2%','Portfolio check hero (XIRR, ₹ a year)'],
+ ['headlineMedium','Fraunces 500','32 / 38','−1%','Flow page titles'],
+ ['headlineSmall','Fraunces 500','28 / 34','−1%','Top bar titles, overlap %'],
+ ['titleLarge','Inter 600','20 / 28','0','Section heads'],
+ ['titleMedium','Inter 600','18 / 26','0','Fact values'],
+ ['bodyLarge','Inter 400','17 / 27','0','Lead paragraphs, ledger rows'],
+ ['bodyMedium','Inter 400','16 / 24','0','Body, row subtitles (Slate)'],
+ ['labelLarge','Inter 500/600','16 / 20 (buttons 17)','0','Tabs, chips, buttons, nav labels']];
+S.tokens = () => `<section class="tokens" id="tokens">
+  <h2>Token sheet</h2>
+  <p style="max-width:70ch">Maps to Flutter <code>ThemeData</code> in <code>hisaab_theme.dart</code> (next to this file). Money and units always use tabular figures (<code>FontFeature.tabularFigures()</code>). Every text style is 16 sp or larger; quieter text uses Slate, never a smaller size.</p>
+  <h3>Named colours (light / dark)</h3>
+  <div class="swatches">${TOK.map(t=>`<div class="swatch"><div class="c"><div style="background:${t[2]}"></div><div style="background:${t[3]}"></div></div><div class="m"><b>${t[0]}</b> <code>${t[2]} / ${t[3]}</code><div style="color:var(--canvas-mute)">${t[1]}</div><code>${t[4]}</code></div></div>`).join('')}</div>
+  <h3>Tints (derived, not new colours)</h3>
+  <div class="swatches" style="grid-template-columns:repeat(4,1fr)">${TINTS.map(t=>`<div class="swatch"><div class="c"><div style="background:${t[2]}"></div><div style="background:${t[3]}"></div></div><div class="m"><b>${t[0]}</b> <code>${t[2]} / ${t[3]}</code><div style="color:var(--canvas-mute)">${t[1]}</div><code>${t[4]}</code></div></div>`).join('')}</div>
+  <h3>Contrast (WCAG, measured)</h3><div id="contrast"></div>
+  <h3>Type scale (sp)</h3>
+  <table><tr><th>TextTheme slot</th><th>Face</th><th>Size / line</th><th>Tracking</th><th>Used for</th></tr>${TYPE.map(t=>`<tr>${t.map((c,i)=>`<td>${i==0?`<code>${c}</code>`:c}</td>`).join('')}</tr>`).join('')}</table>
+  <h3>Spacing, radius, size (dp)</h3>
+  <table>
+   <tr><td>Grid</td><td>4: <code>xs 4, sm 8, md 12, lg 16, xl 24, xxl 32, xxxl 48</code> (same as tvc_core <code>context.tvc</code>)</td></tr>
+   <tr><td>Screen gutter</td><td>20</td></tr>
+   <tr><td>Section gap</td><td>32 between sections, 8 under a section head</td></tr>
+   <tr><td>Rows</td><td>min 56 (one line 48 in the Plan sum), hairline Rule between rows, no card around lists</td></tr>
+   <tr><td>Radius</td><td>input 10, card and button 16, sheet 32 (top), chips and segmented control full</td></tr>
+   <tr><td>Touch</td><td>48 minimum; primary button 56 high; centre Add 56 square, radius 18</td></tr>
+   <tr><td>Bars</td><td>top bar 56, bottom nav 80, tab bar 48 with 3 dp Neel indicator, fixed footer 52</td></tr>
+   <tr><td>Rules</td><td>ledger rule 1 Ink; double rule = two 2 dp Neel lines, 3 dp apart (7 dp total)</td></tr>
+   <tr><td>Elevation</td><td>light: centre Add only (0 4 12, Neel 28%); dark: none, tone steps Chalk → Paper</td></tr>
+   <tr><td>Motion</td><td>count-up 600 ms once a month, then double rule draws 350 ms emphasized decelerate; tab change 250 ms; reduced motion = no motion</td></tr>
+  </table>
+</section>`;
+
+/* ---------- mount ---------- */
+const ORDER = {home:()=>S.home(false), 'home-dark':()=>S.home(true), 'cas-pick':S.casPick, 'cas-password':S.casPass, 'cas-wrong':S.casWrong, 'cas-preview':S.casPreview, 'cas-done':S.casDone,
+  'check-returns':S.pcReturns, 'check-mix':S.pcMix, 'check-overlap':S.pcOverlap, 'check-costs':S.pcCosts, plan:S.plan, tokens:S.tokens};
+const q = new URLSearchParams(location.search).get('screen');
+const app = document.getElementById('app');
+if (q && ORDER[q]) { document.body.classList.add('solo'); if(q==='home-dark') document.body.style.background='#101317'; app.innerHTML = ORDER[q](); }
+else {
+  const grp = (t, ids, caps) => `<div class="group"><h2>${t}</h2><div class="row">${ids.map((id,i)=>`<figure>${ORDER[id]()}<figcaption class="cap">${caps[i]}</figcaption></figure>`).join('')}</div></div>`;
+  app.innerHTML = `<h1 class="sheet-title">Hisaab v2 screens</h1>
+  <p class="sheet-sub">TVC-150. Screens 1, 3, 5 and 6 of the spec at 390 dp, light (Home also dark). All figures are invented examples that add up; the Plan numbers reproduce the engine README example (₹733.33 a day). Direction, references and review pain points are in BRIEF.md.</p>` +
+  grp('1. Home / Net worth', ['home','home-dark'], ['The ledger total is the one bold element: own, owe, a rule, the total, then a Neel double rule.','Dark is designed, not inverted: Neel lifts to #ABAEFF, layers separate by tone.']) +
+  grp('3. CAS import', ['cas-pick','cas-password','cas-wrong','cas-preview','cas-done'], ['Pick: what a CAS is, where to get it, and that nothing is uploaded.','Password: masked, a hint per issuer, "Not saved" in plain sight.','Wrong password: the spec\'s exact message; nothing stored.','Preview: masked PAN, period, folios, what is new and what is skipped, warnings in Due.','Done: confirms the password is gone.']) +
+  grp('5. Portfolio check', ['check-returns','check-mix','check-overlap','check-costs'], ['Returns: XIRR, plus the same cash flows in an index fund NAV as a line. Funds sorted by value, never by return.','Mix: one stacked bar plus rows; every data set shows its "as of" date.','Overlap: share of money in common stocks, with the names.','Costs: ₹ a year. The regular vs direct gap is stated as a number, with no call to act.']) +
+  grp('6. Plan', ['plan'], ['Safe to spend today with the month\'s sum laid out; SIPs, EMIs and RDs are tagged with where they came from.']) +
+  S.tokens();
+  // contrast table
+  const L = h => { const c=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(v=>v<=.03928?v/12.92:((v+.055)/1.055)**2.4); return .2126*c[0]+.7152*c[1]+.0722*c[2]; };
+  const cr = (a,b)=>{const x=L(a),y=L(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05);};
+  const P=[['Ink on Chalk','#161A21','#F4F5F2','#ECEDEF','#101317'],['Slate on Chalk','#545A64','#F4F5F2','#A3A9B3','#101317'],['Slate on Paper','#545A64','#FFFFFF','#A3A9B3','#181C22'],['Neel on Chalk','#3A3DB0','#F4F5F2','#ABAEFF','#101317'],['Neel on Neel wash','#3A3DB0','#E9E9F7','#ABAEFF','#23264A'],['On-Neel on Neel (button)','#FFFFFF','#3A3DB0','#101317','#ABAEFF'],['Gain on Chalk','#17703F','#F4F5F2','#62C98E','#101317'],['Loss on Chalk','#B3261E','#F4F5F2','#FF8A7F','#101317'],['Due on Due wash','#8A5200','#FBF1E1','#F2B45C','#2E2414']];
+  window.__contrast = P.map(p=>[p[0], +cr(p[1],p[2]).toFixed(2), +cr(p[3],p[4]).toFixed(2)]);
+  document.getElementById('contrast').innerHTML = `<table><tr><th>Pair</th><th>Light</th><th>Dark</th></tr>${window.__contrast.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}:1 ${r[1]>=4.5?'AA':'FAIL'}</td><td>${r[2]}:1 ${r[2]>=4.5?'AA':'FAIL'}</td></tr>`).join('')}</table>`;
+}
+</script>
+</body>
+</html>
