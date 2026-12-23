@@ -38,6 +38,16 @@ void main() {
       expect(r, isNotNull);
       expect(r!, greaterThan(0.2));
     });
+    test('dividend reinvest row does not change xirr', () {
+      final h = st.holdings[0];
+      final withRe = CasHolding(
+        folio: h.folio, isin: h.isin, name: h.name, openingUnitsMilli: 0, closingUnitsMilli: h.closingUnitsMilli + 1000,
+        statementNavE4: h.statementNavE4, statementValue: h.statementValue,
+        transactions: [...h.transactions, CasTxn(date: DateTime(2024, 10, 1), type: TxnType.dividendReinvest, amount: 15000, unitsMilli: 1000, navE4: 150000)],
+      );
+      final asOn = DateTime(2024, 12, 31);
+      expect(holdingXirr(withRe, valueNow: 1600000, asOn: asOn), holdingXirr(h, valueNow: 1600000, asOn: asOn));
+    });
     test('null when opening units mean unknown cost', () {
       expect(holdingXirr(st.holdings[1], valueNow: 722625, asOn: DateTime(2024, 12, 31)), isNull);
     });

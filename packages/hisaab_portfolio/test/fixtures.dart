@@ -17,10 +17,10 @@ Closing Unit Balance: 100.000  NAV on 31-Dec-2024: INR 160.0000  Market Value on
 
 Folio No: 33333333
 Example Mutual Fund
-EXMP02-Example Debt Fund - Direct Growth (INF000X01CD2) Registrar : KFINTECH
+EXMP02-Example Debt Fund - Direct Growth - ISIN: INF000X01CD2(Advisor: DIRECT) Registrar : KFINTECH
 Opening Unit Balance: 50.500
 01-Jul-2024  Purchase  2,000.00  20.000  100.0000  70.500
-Closing Unit Balance: 70.500  NAV on 31-Dec-2024: INR 102.5000  Market Value on 31-Dec-2024: INR 7,226.25
+Closing Unit Balance: 70.500  NAV on 31-Dec-2024: INR 102.5000  Total Cost Value: 6,000.00  Market Value on 31-Dec-2024: INR 7,226.25
 ''';
 
 final casBadBalance = casOk.replaceFirst('Closing Unit Balance: 100.000', 'Closing Unit Balance: 99.000');

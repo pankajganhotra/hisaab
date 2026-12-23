@@ -61,9 +61,9 @@ class _Bad implements Exception {
 
 final _period = RegExp(r'(\d{2}-[A-Za-z]{3}-\d{4})\s+To\s+(\d{2}-[A-Za-z]{3}-\d{4})');
 final _folio = RegExp(r'^Folio No:\s*([\d\s/]+?)(?:\s+(?:PAN|KYC).*)?$');
-final _scheme = RegExp(r'^(.*?)\s*\((INF[0-9A-Z]{9})\)');
+final _scheme = RegExp(r'^(.*?)\s*(?:-\s*)?(?:ISIN:\s*(INF[0-9A-Z]{9})|\((INF[0-9A-Z]{9})\))');
 final _opening = RegExp(r'^Opening Unit Balance:\s*([\d,.]+)$');
-final _closing = RegExp(r'^Closing Unit Balance:\s*([\d,.]+)\s+NAV on \S+:\s*INR\s*([\d,.]+)\s+Market Value on \S+:\s*INR\s*([\d,.]+)$');
+final _closing = RegExp(r'^Closing Unit Balance:\s*([\d,.]+)\s+NAV on \S+:\s*INR\s*([\d,.]+)\s+(?:Total Cost Value:\s*[\d,.]+\s+)?Market Value on \S+:\s*INR\s*([\d,.]+)$');
 const _n = r'(\(?[\d,]+\.\d+\)?)';
 final _txn = RegExp('^(\\d{2}-[A-Za-z]{3}-\\d{4})\\s+(.+?)\\s+$_n\\s+$_n\\s+([\\d,]+\\.\\d+)\\s+$_n\$');
 final _fee = RegExp(r'^\d{2}-[A-Za-z]{3}-\d{4}\s+\*\*\*.*\*\*\*\s+[\d,.]+$');
@@ -119,7 +119,7 @@ CasStatement _parse(String text) {
     } else if ((m = _scheme.firstMatch(l)) != null) {
       if (folio == null) throw _Bad('scheme before any folio');
       if (isin != null) throw _Bad('scheme ${name ?? isin} has no closing balance');
-      isin = m!.group(2);
+      isin = m!.group(2) ?? m.group(3);
       name = m.group(1)!.replaceFirst(RegExp(r'^[A-Z0-9]{2,10}-'), '').trim();
       opening = running = null;
       txns = [];

@@ -9,3 +9,4 @@ Pure Dart portfolio engine for Hisaab, next to `hisaab_engine` (money is `int` p
 - `FixedDeposit`, `RecurringDeposit` (→ engine `AssetInput`), loans via engine `LoanInput`; `netWorthSeries` over `monthEnds`.
 
 Fixtures are made up. Never commit a real statement. Check: `dart pub get && dart analyze --fatal-infos && dart test`
+- XIRR ignores `*** Stamp Duty ***` lines (a few paise per purchase) and treats dividend reinvestments as units only, not cash.

@@ -35,7 +35,9 @@ List<Position> valuePositions(CasStatement s, Map<String, AmfiNav> navs) {
   return by.values.toList();
 }
 
-List<CashFlow> _flows(CasHolding h) => [for (final t in h.transactions) CashFlow(t.date, -t.amount)];
+/// Reinvested dividends add units but no money leaves the investor, so they are not cash flows.
+List<CashFlow> _flows(CasHolding h) =>
+    [for (final t in h.transactions) if (t.type != TxnType.dividendReinvest) CashFlow(t.date, -t.amount)];
 
 /// XIRR of one holding. Null when units were already held at the statement start (cost unknown).
 double? holdingXirr(CasHolding h, {required Paise valueNow, required DateTime asOn}) {
