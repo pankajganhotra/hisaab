@@ -52,11 +52,22 @@ void main() {
       expect(holdingXirr(st.holdings[1], valueNow: 722625, asOn: DateTime(2024, 12, 31)), isNull);
     });
     test('portfolio xirr is null if any holding has unknown cost', () {
-      expect(portfolioXirr(st, {'INF000X01AB1': 1600000, 'INF000X01CD2': 722625}), isNull);
+      expect(portfolioXirr(st, {'INF000X01AB1': 1600000, 'INF000X01CD2': 722625}, asOn: st.to), isNull);
     });
     test('portfolio xirr over holdings with known cost', () {
       final only = CasStatement(st.from, st.to, [st.holdings[0]]);
-      expect(portfolioXirr(only, {'INF000X01AB1': 1600000}), isNotNull);
+      expect(portfolioXirr(only, {'INF000X01AB1': 1600000}, asOn: st.to), isNotNull);
+    });
+    test('portfolio xirr dates the value at asOn, not at the statement end', () {
+      final h = st.holdings[0];
+      final only = CasStatement(st.from, st.to, [h]);
+      final asOn = DateTime(2025, 12, 31);
+      expect(portfolioXirr(only, {h.isin: 1800000}, asOn: asOn), holdingXirr(h, valueNow: 1800000, asOn: asOn));
+    });
+    test('portfolio xirr counts every folio of a fund when it has no live value', () {
+      final h = st.holdings[0];
+      final two = CasStatement(st.from, st.to, [h, h]);
+      expect(portfolioXirr(two, {}, asOn: st.to), closeTo(holdingXirr(h, valueNow: h.statementValue, asOn: st.to)!, 1e-9));
     });
   });
 

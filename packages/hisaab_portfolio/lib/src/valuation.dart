@@ -45,16 +45,18 @@ double? holdingXirr(CasHolding h, {required Paise valueNow, required DateTime as
   return xirr([..._flows(h), CashFlow(asOn, valueNow)]);
 }
 
-/// XIRR across the statement. Null if any holding's cost is unknown: no partial numbers.
-double? portfolioXirr(CasStatement s, Map<String, Paise> valueByIsin) {
+/// XIRR across the statement, valued on [asOn] (the date of the NAVs behind [valueByIsin]).
+/// Null if any holding's cost is unknown: no partial numbers.
+double? portfolioXirr(CasStatement s, Map<String, Paise> valueByIsin, {required DateTime asOn}) {
   if (s.holdings.any((h) => h.openingUnitsMilli != 0)) return null;
   final flows = <CashFlow>[];
+  final values = <String, Paise>{};
   for (final h in s.holdings) {
     flows.addAll(_flows(h));
+    values[h.isin] = (values[h.isin] ?? 0) + h.statementValue;
   }
-  final done = <String>{};
-  for (final h in s.holdings) {
-    if (done.add(h.isin)) flows.add(CashFlow(s.to, valueByIsin[h.isin] ?? h.statementValue));
+  for (final e in values.entries) {
+    flows.add(CashFlow(asOn, valueByIsin[e.key] ?? e.value));
   }
   return xirr(flows);
 }
