@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hisaab premium spec mock (TVC-208)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ts:1;
+  --chalk:#F4F5F2; --paper:#FFFFFF; --ink:#161A21; --slate:#545A64; --rule:#DCDED9;
+  --neel:#3A3DB0; --neel-wash:#E9E9F7; --neel-deep:#262886; --gain:#17703F; --loss:#B3261E;
+  --seg1:#3A3DB0; --seg2:#6265C8; --seg3:#8D90D9; --seg4:#B5B7E8; --seg5:#D3D4F1; --seg6:#545A64; --seg7:#9AA0A8;
+  --shadow:0 10px 30px rgba(22,26,33,.14),0 1px 2px rgba(22,26,33,.08);
+  --guil:.16;
+}
+.dark{
+  --chalk:#101317; --paper:#191D24; --ink:#ECEDEF; --slate:#A3A9B3; --rule:#2B3038;
+  --neel:#ABAEFF; --neel-wash:#23264A; --neel-deep:#C9CBFF; --gain:#62C98E; --loss:#FF8A7F;
+  --seg1:#ABAEFF; --seg2:#8A8DE6; --seg3:#6C6FC9; --seg4:#5154A6; --seg5:#3C3E7D; --seg6:#A3A9B3; --seg7:#5F656E;
+  --shadow:0 10px 30px rgba(0,0,0,.5),inset 0 0 0 1px #2B3038;
+  --guil:.22;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--chalk)}
+body{font-family:Inter,system-ui,sans-serif;color:var(--ink);font-size:calc(16px*var(--ts));line-height:1.5;
+  font-feature-settings:"tnum" 1,"cv11" 1;-webkit-font-smoothing:antialiased}
+.phone{width:390px;min-height:844px;position:relative;overflow:hidden;background:var(--chalk);padding-bottom:120px}
+.status{height:28px}
+.disp{font-family:Fraunces,serif;font-variation-settings:"opsz" 144;font-weight:500;letter-spacing:-.02em;font-feature-settings:"tnum" 1,"lnum" 1}
+.pad{padding:0 20px}
+.muted{color:var(--slate)}
+.top{display:flex;align-items:center;justify-content:space-between;height:56px;padding:0 8px 0 20px;position:relative;z-index:2}
+.mark{font-family:Fraunces,serif;font-variation-settings:"opsz" 48;font-weight:600;font-size:calc(22px*var(--ts));letter-spacing:-.01em}
+.icon-btn{width:48px;height:48px;border-radius:999px;display:grid;place-items:center;color:var(--ink)}
+svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+/* hero */
+.hero{position:relative;padding:8px 20px 4px}
+.guil{position:absolute;left:0;right:0;top:-70px;height:380px;z-index:0;pointer-events:none;
+  -webkit-mask-image:radial-gradient(120% 75% at 70% 40%,#000 30%,transparent 72%);mask-image:radial-gradient(120% 75% at 70% 40%,#000 30%,transparent 72%)}
+.guil path{fill:none;stroke:var(--neel);stroke-width:.6;opacity:var(--guil)}
+.hero>*{position:relative;z-index:1}
+.hero>.guil{position:absolute;z-index:0}
+.label{font-size:calc(16px*var(--ts));font-weight:500;color:var(--slate)}
+.sum{margin-top:18px}
+.sum .ln{display:flex;justify-content:space-between;gap:12px;font-size:calc(17px*var(--ts));padding:3px 0}
+.sum .ln b{font-weight:500}
+.rule1{height:1px;background:var(--ink);margin:10px 0 6px}
+.total{display:flex;align-items:flex-start;white-space:nowrap;line-height:1}
+.total .rs{font-family:Inter;font-weight:500;font-size:calc(30px*min(var(--ts),1.35));margin:12px 4px 0 0;color:var(--ink)}
+.total .n{font-size:min(calc(70px*min(var(--ts),1.35)),19vw)}
+.drule{height:7px;border-top:2px solid var(--neel);border-bottom:2px solid var(--neel);margin-top:12px;
+  transform-origin:left;animation:draw .5s cubic-bezier(.05,.7,.1,1) .25s both}
+@keyframes draw{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.trust{margin-top:14px;display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start;font-size:calc(16px*var(--ts))}
+.trust svg+span{flex:1 1 0;min-width:0}
+.up{color:var(--gain);font-weight:600;display:inline-flex;align-items:center;gap:4px}
+.up svg{width:18px;height:18px;stroke-width:2.2}
+/* safe card: the one container on Home */
+.safe{margin:28px 12px 0;border-radius:32px;background:var(--neel-wash);padding:22px 20px 22px 24px;display:flex;align-items:center;gap:12px}
+.safe .k{font-weight:600;color:var(--neel-deep)}
+.safe .v{font-size:calc(46px*min(var(--ts),1.35));line-height:1.05;color:var(--neel-deep);white-space:nowrap;margin:2px 0}
+.safe .s{color:var(--ink)}
+.safe .go{margin-left:auto;width:48px;height:48px;border-radius:999px;background:var(--paper);display:grid;place-items:center;color:var(--neel);flex:none}
+/* sections */
+h2{font-family:Fraunces,serif;font-variation-settings:"opsz" 48;font-weight:500;font-size:calc(24px*var(--ts));letter-spacing:-.01em;line-height:1.25}
+.sec{margin-top:40px}
+.sech{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:0 20px 14px}
+.chart{padding:0 20px}
+.chart svg{width:100%;height:150px;display:block;overflow:visible}
+.axis{display:flex;justify-content:space-between;color:var(--slate);font-size:calc(16px*var(--ts));padding:6px 20px 0}
+.bar{display:flex;gap:3px;height:14px;margin:0 20px;border-radius:999px;overflow:hidden}
+.bar i{display:block;height:100%}
+.big2{display:grid;grid-template-columns:1fr 1px 1fr;gap:18px;padding:22px 20px 6px}
+.big2 .vr{background:var(--rule)}
+.big2 .nm{display:flex;align-items:center;gap:8px;font-weight:500}
+.big2 .amt{font-size:calc(30px*min(var(--ts),1.35));line-height:1.15;margin-top:4px;white-space:nowrap}
+.dot{width:10px;height:10px;border-radius:99px;flex:none}
+.rows{margin-top:12px}
+.row{display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 20px;border-top:1px solid var(--rule)}
+.row:last-child{border-bottom:1px solid var(--rule)}
+.row .nm{flex:1;min-width:0}
+.row .r{text-align:right;white-space:nowrap}
+.row .pc{color:var(--slate);width:3.2em;text-align:right}
+.owe{color:var(--loss)}
+/* capsule nav */
+.nav{position:absolute;left:16px;right:16px;bottom:20px;height:68px;border-radius:999px;background:var(--paper);box-shadow:var(--shadow);
+  display:flex;align-items:center;padding:0 10px;gap:4px;z-index:5}
+.tab{height:48px;border-radius:999px;display:flex;align-items:center;gap:8px;padding:0 16px;font-weight:500;color:var(--slate)}
+.tab.on{background:var(--neel-wash);color:var(--neel-deep);font-weight:600}
+.add{margin-left:auto;height:52px;border-radius:999px;background:var(--neel);color:#fff;display:flex;align-items:center;gap:8px;padding:0 22px 0 18px;font-weight:600}
+.dark .add{color:#101317}
+/* sheet */
+.scrim{position:absolute;inset:0;z-index:8;background:rgba(16,19,23,.45)}
+.sheet{z-index:9;position:absolute;left:0;right:0;bottom:0;top:72px;background:var(--paper);border-radius:32px 32px 0 0;padding:10px 20px 120px}
+.grab{width:40px;height:4px;border-radius:9px;background:var(--rule);margin:0 auto 18px}
+.title{font-family:Fraunces,serif;font-variation-settings:"opsz" 72;font-weight:500;font-size:calc(30px*var(--ts));letter-spacing:-.015em;line-height:1.15}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{height:48px;border-radius:999px;border:1px solid var(--rule);display:flex;align-items:center;padding:0 18px;font-weight:500;background:var(--paper)}
+.chip.on{background:var(--neel);border-color:var(--neel);color:#fff}
+.dark .chip.on{color:#101317}
+.chip.ln{color:var(--loss)}
+.q{margin-top:28px;font-weight:600}
+.amtin{display:flex;align-items:flex-end;gap:6px;border-bottom:2px solid var(--neel);padding:6px 0 8px;white-space:nowrap}
+.amtin .rs{font-size:calc(28px*min(var(--ts),1.35));font-weight:500;margin-bottom:8px}
+.amtin .n{font-size:min(calc(54px*min(var(--ts),1.35)),15vw);line-height:1}
+.caret{width:2px;height:48px;background:var(--neel);margin-left:2px;margin-bottom:4px}
+.field{border-bottom:1px solid var(--slate);padding:10px 0;margin-top:6px}
+.field small{display:block;font-size:calc(16px*var(--ts));color:var(--slate)}
+.field span{font-size:calc(18px*var(--ts))}
+.note{margin-top:20px;color:var(--slate);display:flex;gap:10px}
+.dock{z-index:10;position:absolute;left:20px;right:20px;bottom:24px;height:56px;border-radius:999px;background:var(--neel);color:#fff;font-weight:600;display:grid;place-items:center;font-size:calc(17px*var(--ts))}
+.dark .dock{color:#101317}
+/* plan */
+.inrow{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:64px;padding:8px 20px;border-top:1px solid var(--rule)}
+.inrow .v{font-weight:600;white-space:nowrap;display:flex;align-items:center;gap:6px}
+.inrow .v svg{width:18px;height:18px;color:var(--slate)}
+/* lock */
+.lock{display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:120px}
+.lock .guil{position:absolute;top:40px;height:480px;-webkit-mask-image:radial-gradient(closest-side,#000 40%,transparent 100%);mask-image:radial-gradient(closest-side,#000 40%,transparent 100%)}
+.lock .mk{font-size:calc(52px*min(var(--ts),1.35));margin-top:170px;position:relative}
+.lock p{position:relative;max-width:300px;margin-top:10px}
+/* rupee sign: Fraunces has no good ₹, set it in Inter */
+.r8{font-family:Inter;font-weight:500;font-size:.62em;margin-right:.08em;vertical-align:.32em}
+/* 200%: stack rows */
+.big .row,.big .inrow,.big .sum .ln{flex-wrap:wrap}
+.big .row .r{text-align:left;width:100%;padding-left:22px}
+.big .big2{grid-template-columns:1fr;gap:14px}
+.big .big2 .vr{height:1px}
+.big .tab span{display:none}
+.big .nav{position:relative;left:auto;right:auto;margin:24px 16px 0;height:auto;min-height:68px;flex-wrap:wrap;padding:8px 10px}
+.big .phone{padding-bottom:30px}
+.big .safe{flex-wrap:wrap}
+@media (prefers-reduced-motion:reduce){.drule{animation:none}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const q=new URLSearchParams(location.search);
+const S=q.get('s')||'home', dark=q.get('dark')==='1', ts=parseFloat(q.get('ts')||'1');
+document.documentElement.style.setProperty('--ts',ts);
+if(dark)document.documentElement.classList.add('dark');
+if(ts>=1.6)document.documentElement.classList.add('big');
+
+const ic={
+ lock:'<path d="M6 11h12v9H6z"/><path d="M8.5 11V8a3.5 3.5 0 0 1 7 0v3"/>',
+ home:'<path d="M4 11 12 4l8 7"/><path d="M6 10v10h12V10"/>',
+ plan:'<path d="M5 6h14v14H5z"/><path d="M5 10h14M9 3v4M15 3v4"/>',
+ plus:'<path d="M12 5v14M5 12h14"/>',
+ up:'<path d="M12 19V5M6 11l6-6 6 6"/>',
+ chev:'<path d="m9 6 6 6-6 6"/>',
+ shield:'<path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6z"/><path d="m9 12 2 2 4-4"/>',
+ edit:'<path d="M4 20h4L19 9l-4-4L4 16z"/>',
+};
+const I=(n,s='')=>`<svg class="i" viewBox="0 0 24 24" ${s}>${ic[n]}</svg>`;
+
+// Guilloché: own art, drawn in code (hypotrochoid bands), like the security print on a banknote.
+function guil(cx,cy,R,rings=4){
+  let p='';
+  for(let k=0;k<rings;k++){
+    const r0=R-k*(R*.14), a=r0*.13, n=18+k*6;
+    let d='';
+    for(let t=0;t<=1440;t++){
+      const th=t/1440*Math.PI*2;
+      const rr=r0+a*Math.sin(n*th)+a*.45*Math.sin((n+1)*th*1.0+k);
+      d+=(t?'L':'M')+(cx+rr*Math.cos(th)).toFixed(1)+' '+(cy+rr*Math.sin(th)).toFixed(1);
+    }
+    p+=`<path d="${d}Z"/>`;
+    for(let j=1;j<4;j++){let d2='';
+      for(let t=0;t<=1440;t++){const th=t/1440*Math.PI*2;
+        const rr=r0-j*3+a*Math.sin(n*th+j*.5)+a*.45*Math.sin((n+1)*th+k);
+        d2+=(t?'L':'M')+(cx+rr*Math.cos(th)).toFixed(1)+' '+(cy+rr*Math.sin(th)).toFixed(1);}
+      p+=`<path d="${d2}Z"/>`;}
+  }
+  return p;
+}
+
+// Seed: same figures as app/tool/shots_test.dart (before shots), rupees.
+const own=[['Mutual funds',4182640],['Property',4000000],['EPF',1890200],['Stocks',1246300],['Fixed deposits',640000],['Gold',327290],['Cash / bank',200000]];
+const owe=[['Home loan',3410000],['Car loan',410000]];
+const trend=[7612,7680,7655,7790,7861,7940,8012,8105,8170,8236,8524,8666.43];
+const inr=n=>{const s=Math.round(n).toString();if(s.length<=3)return s;const l=s.slice(-3);return s.slice(0,-3).replace(/\B(?=(\d{2})+(?!\d))/g,',')+','+l};
+const A=own.reduce((a,b)=>a+b[1],0), L=owe.reduce((a,b)=>a+b[1],0), N=A-L;
+const seg=i=>`var(--seg${i+1})`;
+
+function nav(on){return `<nav class="nav" aria-label="Main">
+  <div class="tab ${on==='home'?'on':''}">${I('home')}<span>Home</span></div>
+  <div class="tab ${on==='plan'?'on':''}">${I('plan')}<span>Plan</span></div>
+  <div class="add">${I('plus')}<span>Add</span></div></nav>`}
+
+function chart(){
+  const w=350,h=150,mn=Math.min(...trend)*.995,mx=Math.max(...trend)*1.003;
+  const pts=trend.map((v,i)=>[i/(trend.length-1)*w,h-(v-mn)/(mx-mn)*h]);
+  const d=pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join('');
+  const last=pts[pts.length-1];
+  return `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Net worth rose from ₹76,12,000 in January to ₹86,66,430 today">
+   <defs><linearGradient id="f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--neel)" stop-opacity=".16"/><stop offset="1" stop-color="var(--neel)" stop-opacity="0"/></linearGradient></defs><path d="${d} L${w} ${h} L0 ${h}Z" fill="url(#f)"/>
+   <path d="${d}" fill="none" stroke="var(--neel)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+   <circle cx="${last[0]}" cy="${last[1]}" r="5" fill="var(--neel)" stroke="var(--chalk)" stroke-width="3"/></svg>`;
+}
+
+const screens={
+home:()=>`<div class="phone"><div class="status"></div>
+ <div class="top"><div class="mark">Hisaab</div><div class="icon-btn" aria-label="Lock">${I('lock')}</div></div>
+ <section class="hero">
+  <svg class="guil" viewBox="0 0 390 380" aria-hidden="true">${guil(290,215,150,4)}</svg>
+  <div class="label">Net worth on 22 December</div>
+  <div class="sum">
+   <div class="ln"><span class="muted">You own</span><b>₹${inr(A)}</b></div>
+   <div class="ln"><span class="muted">You owe</span><b>−&thinsp;₹${inr(L)}</b></div>
+  </div>
+  <div class="rule1"></div>
+  <div class="total" aria-label="Net worth ₹${inr(N)}"><span class="rs">₹</span><span class="n disp">${inr(N)}</span></div>
+  <div class="drule"></div>
+  <div class="trust"><span class="up">${I('up')}₹${inr(142430)}</span><span class="muted">since November</span></div>
+  <div class="trust muted" style="margin-top:6px">${I('shield','style="width:20px;height:20px;flex:none;margin-top:2px"')}<span>From 9 entries you typed. Nothing leaves this phone.</span></div>
+ </section>
+ <a class="safe"><div><div class="k">Safe to spend today</div><div class="v disp"><span class="r8">₹</span>2,200</div><div class="s">₹22,000 for this pay cycle, 10 days left</div></div><div class="go">${I('chev')}</div></a>
+ <section class="sec"><div class="sech"><h2>This year</h2><span class="muted">Jan to Dec</span></div>
+  <div class="chart">${chart()}</div><div class="axis"><span>Jan</span><span>Jun</span><span>Dec</span></div></section>
+ <section class="sec"><div class="sech"><h2>What you own</h2><span class="muted">₹${inr(A)}</span></div>
+  <div class="bar" role="img" aria-label="Split of what you own">${own.map((o,i)=>`<i style="flex:${o[1]};background:${seg(i)}"></i>`).join('')}</div>
+  <div class="big2">${own.slice(0,2).map((o,i)=>`<div><div class="nm"><span class="dot" style="background:${seg(i)}"></span>${o[0]}</div><div class="amt disp"><span class="r8">₹</span>${inr(o[1])}</div><div class="muted">${Math.round(o[1]*100/A)}% of what you own</div></div>`).join('<div class="vr"></div>')}</div>
+  <div class="rows">${own.slice(2).map((o,i)=>`<div class="row"><span class="dot" style="background:${seg(i+2)}"></span><span class="nm">${o[0]}</span><span class="r">₹${inr(o[1])}</span><span class="pc">${Math.round(o[1]*100/A)}%</span></div>`).join('')}</div></section>
+ <section class="sec"><div class="sech"><h2>What you owe</h2><span class="muted">₹${inr(L)}</span></div>
+  <div class="rows">${owe.map(o=>`<div class="row"><span class="nm">${o[0]}</span><span class="r">₹${inr(o[1])}</span></div>`).join('')}</div></section>
+ ${nav('home')}</div>`,
+
+add:()=>`<div class="phone" style="height:844px">${screens.home().replace(/^<div class="phone">|<\/div>$/g,'')}<div class="scrim"></div>
+ <div class="sheet" role="dialog" aria-label="Add">
+  <div class="grab"></div>
+  <div class="title">Add to your hisaab</div>
+  <div class="chips">${['Mutual fund','Stock','Fixed deposit','Recurring deposit','EPF','PPF','NPS','Gold','Property','Cash / bank'].map((k,i)=>`<span class="chip ${i===0?'on':''}">${k}</span>`).join('')}<span class="chip ln">Loan</span></div>
+  <div class="q">Current value</div>
+  <div class="amtin"><span class="rs">₹</span><span class="n disp">41,82,640</span><span class="caret"></span></div>
+  <div class="field"><small>Name</small><span class="muted">For example, HDFC Flexi Cap</span></div>
+  <div class="note">${I('shield','style="flex:none"')}<span>You type every value. It stays on this phone.</span></div>
+  <div class="dock">Save mutual fund</div>
+ </div></div>`,
+
+plan:()=>`<div class="phone"><div class="status"></div>
+ <div class="top"><div class="mark">Plan</div><div class="icon-btn">${I('lock')}</div></div>
+ <section class="hero">
+  <div class="label">Safe to spend today</div>
+  <div class="total" style="margin-top:10px"><span class="rs">₹</span><span class="n disp">2,200</span></div>
+  <div class="rule1" style="margin-top:14px"></div>
+  <p>₹22,000 for this pay cycle, 1 to 31 December. 10 days left.</p>
+ </section>
+ <section class="sec"><div class="sech"><h2>How we got there</h2></div>
+  ${[['Monthly income','₹80,000'],['Fixed payments: EMIs, rent, RDs','− ₹48,000'],['Savings target','− ₹10,000'],['Payday','1st of the month']].map(r=>`<div class="inrow"><span>${r[0]}</span><span class="v">${r[1]}${I('edit')}</span></div>`).join('')}
+  <div class="inrow" style="border-bottom:1px solid var(--rule)"><b>For this cycle</b><b class="v">₹22,000</b></div>
+  <p class="pad muted" style="margin-top:14px">Arithmetic on the figures you typed. Not advice.</p></section>
+ ${nav('plan')}</div>`,
+
+lock:()=>`<div class="phone"><div class="status"></div>
+ <div class="lock"><svg class="guil" viewBox="0 0 390 480" aria-hidden="true">${guil(195,240,175,5)}</svg>
+ <div class="mk disp">Hisaab</div>
+ <p class="muted">Locked. Use your fingerprint, face or phone PIN to open your figures.</p></div>
+ <div class="dock">Unlock</div></div>`,
+};
+document.getElementById('app').innerHTML=screens[S]();
+</script>
+</body>
+</html>
