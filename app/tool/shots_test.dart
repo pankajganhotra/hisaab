@@ -38,6 +38,8 @@ void main() {
       '$mf/Roboto-Medium.ttf',
       '$mf/Roboto-Bold.ttf',
     ]);
+    await _font('Inter', ['assets/fonts/Inter.ttf']);
+    await _font('Fraunces', ['assets/fonts/Fraunces.ttf']);
     await _font('MaterialIcons', ['$mf/MaterialIcons-Regular.otf']);
   });
 
