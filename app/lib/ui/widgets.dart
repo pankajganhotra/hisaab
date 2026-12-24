@@ -71,7 +71,10 @@ class Money extends StatelessWidget {
 }
 
 /// Plain text of a Money (for tests and semantics).
-String moneyText(Text t) => t.textSpan!.toPlainText(includePlaceholders: false);
+String moneyText(Text t) {
+  final p = t.textSpan!.toPlainText(includePlaceholders: false);
+  return p.startsWith('-') ? '-₹${p.substring(1)}' : '₹$p';
+}
 
 /// The security-print rosette, a port of `guil()` in docs/tvc-208/mock.html.
 class GuillochePainter extends CustomPainter {
