@@ -4,7 +4,9 @@ import 'package:material_ui/material_ui.dart';
 
 import 'theme.dart';
 
-HisaabColors hc(BuildContext c) => Theme.of(c).extension<HisaabColors>()!;
+HisaabColors hc(BuildContext c) =>
+    Theme.of(c).extension<HisaabColors>() ??
+    (Theme.of(c).brightness == Brightness.dark ? HisaabColors.dark : HisaabColors.light);
 
 /// A rupee figure. Fraunces has no good rupee sign, so it is set in Inter.
 class Money extends StatelessWidget {
@@ -77,8 +79,8 @@ class GuillochePainter extends CustomPainter {
 
   Path _band(double r0, double a, int n, double phase, double k, double shift) {
     final p = Path();
-    for (var t = 0; t <= 720; t++) {
-      final th = t / 720 * math.pi * 2;
+    for (var t = 0; t <= 540; t++) {
+      final th = t / 540 * math.pi * 2;
       final rr = r0 + a * math.sin(n * th + phase) + a * .45 * math.sin((n + 1) * th + k);
       final x = cx + rr * math.cos(th), y = cy + rr * math.sin(th);
       t == 0 ? p.moveTo(x, y) : p.lineTo(x, y);
