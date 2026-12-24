@@ -9,7 +9,12 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hisaab/db/database.dart';
 import 'package:hisaab/db/repo.dart';
+import 'package:hisaab/main.dart' show PlanScreen;
+import 'package:hisaab/plan_store.dart';
 import 'package:hisaab/ui/home_screen.dart';
+import 'package:hisaab/ui/lock_gate.dart';
+import 'package:local_auth/local_auth.dart';
+import 'package:local_auth_platform_interface/local_auth_platform_interface.dart' show AuthMessages;
 import 'package:hisaab/ui/theme.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -89,39 +94,66 @@ void main() {
     return repo;
   }
 
-  for (final (name, dark, scale) in [
-    ('before-light-home', false, 1.0),
-    ('before-dark-home', true, 1.0),
-    ('before-light-home-200', false, 2.0),
-  ]) {
-    testWidgets(name, (t) async {
-      final repo = await seed(t);
-      debugDisableShadows = false;
-      await t.binding.setSurfaceSize(const Size(390, 844));
-      t.view.devicePixelRatio = 2;
-      await t.pumpWidget(
-        MaterialApp(
-          debugShowCheckedModeBanner: false,
-          theme: hisaabTheme(Brightness.light),
-          darkTheme: hisaabTheme(Brightness.dark),
-          themeMode: dark ? ThemeMode.dark : ThemeMode.light,
-          builder: (c, w) => MediaQuery(
-            data: MediaQuery.of(c)
-                .copyWith(textScaler: TextScaler.linear(scale)),
-            child: w!,
-          ),
-          home: HomeScreen(repo: repo, today: today),
+  const plan = PlanInputs(income: 8000000, fixed: 4800000, savings: 1000000, payday: 1);
+
+  Future<void> shoot(WidgetTester t, String name, bool dark, double scale, Widget Function(HisaabRepo) screen, {Future<void> Function(WidgetTester)? after}) async {
+    final repo = await seed(t);
+    debugDisableShadows = false;
+    await t.binding.setSurfaceSize(const Size(390, 844));
+    t.view.devicePixelRatio = 2;
+    await t.pumpWidget(
+      MaterialApp(
+        debugShowCheckedModeBanner: false,
+        theme: hisaabTheme(Brightness.light),
+        darkTheme: hisaabTheme(Brightness.dark),
+        themeMode: dark ? ThemeMode.dark : ThemeMode.light,
+        builder: (c, w) => MediaQuery(
+          data: MediaQuery.of(c).copyWith(textScaler: TextScaler.linear(scale)),
+          child: w!,
         ),
-      );
-      await t.runAsync(
-        () => Future<void>.delayed(const Duration(milliseconds: 300)),
-      );
-      await t.pumpAndSettle();
-      await expectLater(
-        find.byType(MaterialApp),
-        matchesGoldenFile('shots/$name.png'),
-      );
-      debugDisableShadows = true;
-    });
+        home: screen(repo),
+      ),
+    );
+    await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 300)));
+    await t.pumpAndSettle();
+    if (after != null) await after(t);
+    await expectLater(find.byType(MaterialApp), matchesGoldenFile('shots/$name.png'));
+    debugDisableShadows = true;
   }
+
+  Widget home(HisaabRepo r) => HomeScreen(repo: r, today: today, plans: MemoryPlanStore(plan));
+
+  for (final (name, dark, scale) in [
+    ('after-light-home', false, 1.0),
+    ('after-dark-home', true, 1.0),
+    ('after-light-home-200', false, 2.0),
+  ]) {
+    testWidgets(name, (t) => shoot(t, name, dark, scale, home));
+  }
+  for (final dark in [false, true]) {
+    final m = dark ? 'dark' : 'light';
+    testWidgets('after-$m-add', (t) => shoot(t, 'after-$m-add', dark, 1, home, after: (t) async {
+      await t.tap(find.byKey(const Key('add')));
+      await t.pumpAndSettle();
+      await t.tap(find.text('Mutual funds').last);
+      await t.pumpAndSettle();
+      await t.enterText(find.byKey(const Key('value')), '2,50,000');
+      await t.pumpAndSettle();
+    }));
+    testWidgets('after-$m-plan', (t) => shoot(t, 'after-$m-plan', dark, 1, (_) => PlanScreen(today: today, store: MemoryPlanStore(plan))));
+    testWidgets('after-$m-lock', (t) => shoot(t, 'after-$m-lock', dark, 1, (_) => LockGate(auth: _Deny(), child: const SizedBox())));
+  }
+}
+
+class _Deny extends LocalAuthentication {
+  @override
+  Future<bool> isDeviceSupported() async => true;
+  @override
+  Future<bool> authenticate({
+    required String localizedReason,
+    Iterable<AuthMessages> authMessages = const [],
+    bool biometricOnly = false,
+    bool sensitiveTransaction = true,
+    bool persistAcrossBackgrounding = false,
+  }) async => false;
 }

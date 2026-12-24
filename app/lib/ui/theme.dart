@@ -12,9 +12,15 @@ class HisaabColors extends ThemeExtension<HisaabColors> {
     required this.due,
     required this.dueWash,
     required this.rule,
+    required this.neelWash,
+    required this.neelDeep,
+    required this.ramp,
   });
 
-  final Color gain, loss, due, dueWash, rule;
+  final Color gain, loss, due, dueWash, rule, neelWash, neelDeep;
+
+  /// Seven class colours for the stacked bar and dots only.
+  final List<Color> ramp;
 
   static const light = HisaabColors(
     gain: Color(0xFF17703F),
@@ -22,6 +28,12 @@ class HisaabColors extends ThemeExtension<HisaabColors> {
     due: Color(0xFF8A5200),
     dueWash: Color(0xFFFBF1E1),
     rule: Color(0xFFDCDED9),
+    neelWash: Color(0xFFE9E9F7),
+    neelDeep: Color(0xFF262886),
+    ramp: [
+      Color(0xFF3A3DB0), Color(0xFF5A5DC4), Color(0xFF7B7ED3), Color(0xFF9EA0E0),
+      Color(0xFFC0C1EC), Color(0xFF8A9099), Color(0xFFBCC0C6),
+    ],
   );
   static const dark = HisaabColors(
     gain: Color(0xFF62C98E),
@@ -29,17 +41,16 @@ class HisaabColors extends ThemeExtension<HisaabColors> {
     due: Color(0xFFF2B45C),
     dueWash: Color(0xFF2E2414),
     rule: Color(0xFF2B3038),
+    neelWash: Color(0xFF23264A),
+    neelDeep: Color(0xFFC9CBFF),
+    ramp: [
+      Color(0xFFABAEFF), Color(0xFF8A8DE6), Color(0xFF6C6FC9), Color(0xFF5154A6),
+      Color(0xFF3C3E7D), Color(0xFFA3A9B3), Color(0xFF5F656E),
+    ],
   );
 
   @override
-  HisaabColors copyWith({Color? gain, Color? loss, Color? due, Color? dueWash, Color? rule}) =>
-      HisaabColors(
-        gain: gain ?? this.gain,
-        loss: loss ?? this.loss,
-        due: due ?? this.due,
-        dueWash: dueWash ?? this.dueWash,
-        rule: rule ?? this.rule,
-      );
+  HisaabColors copyWith() => this;
 
   @override
   HisaabColors lerp(HisaabColors? other, double t) => other == null
@@ -50,6 +61,9 @@ class HisaabColors extends ThemeExtension<HisaabColors> {
           due: Color.lerp(due, other.due, t)!,
           dueWash: Color.lerp(dueWash, other.dueWash, t)!,
           rule: Color.lerp(rule, other.rule, t)!,
+          neelWash: Color.lerp(neelWash, other.neelWash, t)!,
+          neelDeep: Color.lerp(neelDeep, other.neelDeep, t)!,
+          ramp: [for (var i = 0; i < ramp.length; i++) Color.lerp(ramp[i], other.ramp[i], t)!],
         );
 }
 
@@ -168,7 +182,7 @@ ThemeData hisaabTheme(Brightness b) {
     filledButtonTheme: FilledButtonThemeData(
       style: FilledButton.styleFrom(
         minimumSize: const Size.fromHeight(HisaabSize.button),
-        shape: cardShape,
+        shape: const StadiumBorder(),
         textStyle: text.labelLarge?.copyWith(fontSize: 17, fontWeight: FontWeight.w600),
       ),
     ),

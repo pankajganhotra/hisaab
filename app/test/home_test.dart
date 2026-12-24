@@ -4,7 +4,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:hisaab/db/database.dart';
 import 'package:hisaab/db/repo.dart';
 import 'package:hisaab/ui/home_screen.dart';
+import 'package:hisaab/plan_store.dart';
 import 'package:hisaab/ui/lock_gate.dart';
+import 'package:hisaab/ui/widgets.dart' show moneyText;
 import 'package:local_auth/local_auth.dart';
 import 'package:local_auth_platform_interface/local_auth_platform_interface.dart'
     show AuthMessages;
@@ -46,17 +48,17 @@ void main() {
     await t.binding.setSurfaceSize(const Size(390, 844));
     await t.pumpWidget(
       MaterialApp(
-        home: HomeScreen(repo: repo, today: today),
+        home: HomeScreen(repo: repo, today: today, plans: MemoryPlanStore()),
       ),
     );
     await t.runAsync(
       () => Future<void>.delayed(const Duration(milliseconds: 200)),
     );
     await t.pump();
-    String txt(String k) => t.widget<Text>(find.byKey(Key(k))).data!;
+    String txt(String k) => moneyText(t.widget<Text>(find.byKey(Key(k))));
     expect(txt('netWorth'), '₹16,000');
     expect(txt('own'), '₹20,000');
-    expect(txt('owe'), '₹4,000');
+    expect(txt('owe'), '− ₹4,000');
     expect(find.text('Mutual funds'), findsOneWidget);
     expect(
       find.text('Your trend appears after your second month.'),
@@ -73,7 +75,7 @@ void main() {
     await t.binding.setSurfaceSize(const Size(390, 844));
     await t.pumpWidget(
       MaterialApp(
-        home: HomeScreen(repo: repo, today: today),
+        home: HomeScreen(repo: repo, today: today, plans: MemoryPlanStore()),
       ),
     );
     await t.runAsync(
@@ -91,7 +93,7 @@ void main() {
       () => Future<void>.delayed(const Duration(milliseconds: 200)),
     );
     await t.pumpAndSettle();
-    expect(t.widget<Text>(find.byKey(const Key('netWorth'))).data, '₹2,50,000');
+    expect(moneyText(t.widget<Text>(find.byKey(const Key('netWorth')))), '₹2,50,000');
 
     await t.tap(find.text('Add'));
     await t.pumpAndSettle();
@@ -103,8 +105,8 @@ void main() {
       () => Future<void>.delayed(const Duration(milliseconds: 200)),
     );
     await t.pumpAndSettle();
-    expect(t.widget<Text>(find.byKey(const Key('netWorth'))).data, '₹2,00,000');
-    expect(t.widget<Text>(find.byKey(const Key('owe'))).data, '₹50,000');
+    expect(moneyText(t.widget<Text>(find.byKey(const Key('netWorth')))), '₹2,00,000');
+    expect(t.widget<Text>(find.byKey(const Key('owe'))).data, '− ₹50,000');
     await t.runAsync(db.close);
   });
 
@@ -117,7 +119,7 @@ void main() {
     );
     await t.pump();
     expect(find.text('secret'), findsNothing);
-    expect(find.text('Hisaab is locked'), findsOneWidget);
+    expect(find.textContaining('Locked. Use your fingerprint'), findsOneWidget);
 
     await t.pumpWidget(
       MaterialApp(
