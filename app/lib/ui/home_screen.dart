@@ -105,11 +105,9 @@ class _HomeScreenState extends State<HomeScreen> {
 
             Widget sumLine(String label, Widget value) => Padding(
               padding: const EdgeInsets.symmetric(vertical: 3),
-              child: Wrap(
-                alignment: WrapAlignment.spaceBetween,
-                crossAxisAlignment: WrapCrossAlignment.center,
-                children: [Text(label, style: text.bodyLarge?.copyWith(color: slate)), value],
-              ),
+              child: big
+                  ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Text(label, style: text.bodyLarge?.copyWith(color: slate)), value])
+                  : Row(children: [Expanded(child: Text(label, style: text.bodyLarge?.copyWith(color: slate))), value]),
             );
             Widget sum(String label, String v, Key k, {bool minus = false}) => sumLine(
               label,
@@ -138,7 +136,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   child: Padding(
                     padding: const EdgeInsets.only(left: HisaabSize.gutter, right: 8),
                     child: Row(children: [
-                      Expanded(child: Text('Hisaab', style: text.headlineSmall?.copyWith(fontSize: 22, fontWeight: FontWeight.w600))),
+                      Expanded(child: Text('Hisaab', style: text.headlineSmall?.copyWith(fontSize: 22, fontVariations: const [FontVariation('opsz', 48), FontVariation('wght', 600)]))),
                       IconButton(
                         tooltip: 'Lock now',
                         iconSize: 24,

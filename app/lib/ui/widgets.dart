@@ -38,34 +38,27 @@ class Money extends StatelessWidget {
         ? Theme.of(context).textTheme.displayLarge!
         : Theme.of(context).textTheme.titleLarge!;
     final scaler = MediaQuery.textScalerOf(context).clamp(maxScaleFactor: maxScale);
-    final t = Text.rich(
-      key: textKey,
-      TextSpan(
-        children: [
-          if (neg) TextSpan(text: '-', style: base.copyWith(fontSize: size, color: c)),
-          WidgetSpan(
-            alignment: PlaceholderAlignment.top,
-            child: Padding(
-              padding: EdgeInsets.only(top: size * 0.16, right: size * 0.06),
-              child: Text(
-                '₹',
-                textScaler: scaler,
-                style: TextStyle(
-                  fontFamily: 'Inter',
-                  fontWeight: FontWeight.w500,
-                  fontSize: size * 0.45,
-                  height: 1,
-                  color: c,
-                ),
-              ),
-            ),
+    final t = Row(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Padding(
+          padding: EdgeInsets.only(top: size * 0.14, right: size * 0.05),
+          child: Text(
+            '₹',
+            textScaler: scaler,
+            softWrap: false,
+            style: TextStyle(fontFamily: 'Inter', fontWeight: FontWeight.w500, fontSize: size * 0.45, height: 1, color: c),
           ),
-          TextSpan(text: digits, style: base.copyWith(fontSize: size, height: 1, color: c)),
-        ],
-      ),
-      textScaler: scaler,
-      softWrap: false,
-      maxLines: 1,
+        ),
+        Text.rich(
+          TextSpan(text: '${neg ? '-' : ''}$digits', style: base.copyWith(fontSize: size, height: 1, color: c)),
+          key: textKey,
+          textScaler: scaler,
+          softWrap: false,
+          maxLines: 1,
+        ),
+      ],
     );
     return fit ? FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft, child: t) : t;
   }
@@ -73,7 +66,7 @@ class Money extends StatelessWidget {
 
 /// Plain text of a Money (for tests and semantics).
 String moneyText(Text t) {
-  final p = t.textSpan!.toPlainText(includePlaceholders: false);
+  final p = t.textSpan!.toPlainText();
   return p.startsWith('-') ? '-₹${p.substring(1)}' : '₹$p';
 }
 
@@ -288,7 +281,7 @@ class CapsuleNav extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Icon(i, size: 24, color: sel ? hc(context).neelDeep : s.onSurfaceVariant),
-                if (!big) ...[
+                if (!big && sel) ...[
                   const SizedBox(width: 6),
                   ExcludeSemantics(child: Text(l, style: Theme.of(context).textTheme.labelLarge?.copyWith(color: sel ? hc(context).neelDeep : s.onSurfaceVariant, fontWeight: sel ? FontWeight.w600 : FontWeight.w500))),
                 ],
@@ -326,16 +319,14 @@ class CapsuleNav extends StatelessWidget {
         shape: StadiumBorder(side: dark ? BorderSide(color: hc(context).rule) : BorderSide.none),
         shadows: dark ? null : const [BoxShadow(color: Color(0x24000000), blurRadius: 30, offset: Offset(0, 10))],
       ),
-      child: Wrap(
-        alignment: WrapAlignment.spaceBetween,
-        crossAxisAlignment: WrapCrossAlignment.center,
-        runSpacing: 6,
+      child: Row(
         children: [
-          Wrap(crossAxisAlignment: WrapCrossAlignment.center, spacing: 2, children: [
-            tab(Icons.home_rounded, 'Home', null, sel: true),
-            tab(Icons.pie_chart_outline, 'Funds', onFunds),
-            tab(Icons.event_available_outlined, 'Plan', onPlan),
-          ]),
+          tab(Icons.home_rounded, 'Home', null, sel: true),
+          const SizedBox(width: 2),
+          tab(Icons.pie_chart_outline, 'Funds', onFunds),
+          const SizedBox(width: 2),
+          tab(Icons.event_available_outlined, 'Plan', onPlan),
+          const Spacer(),
           add,
         ],
       ),
