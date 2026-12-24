@@ -79,7 +79,7 @@ class _LockGateState extends State<LockGate> with WidgetsBindingObserver {
                 alignment: Alignment.center,
                 children: [
                   LayoutBuilder(
-                    builder: (_, b) => Guilloche(cx: b.maxWidth / 2, cy: 240, radius: 175, rings: 5, height: 480),
+                    builder: (_, b) => Guilloche(cx: b.maxWidth / 2, cy: b.maxHeight / 2 - 30, radius: 175, rings: 5, height: 480),
                   ),
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: HisaabSize.gutter),
