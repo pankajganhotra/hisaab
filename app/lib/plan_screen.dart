@@ -72,7 +72,6 @@ class _PlanScreenState extends State<PlanScreen> {
         ),
       ),
     );
-    c.dispose();
   }
 
   Paise _money(String s) {
@@ -121,7 +120,7 @@ class _PlanScreenState extends State<PlanScreen> {
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Text(r.shortfall ? 'Short this month' : 'Safe to spend today', style: text.bodyLarge?.copyWith(color: slate, fontWeight: FontWeight.w500)),
               const SizedBox(height: 10),
-              Money(f(r.safeToday), key: const Key('safeToday'), size: 70),
+              Money(f(r.safeToday), textKey: const Key('safeToday'), size: 70),
               const SizedBox(height: 12),
               Container(height: 1, color: scheme.onSurface),
               const SizedBox(height: 12),

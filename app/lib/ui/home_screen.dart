@@ -52,7 +52,9 @@ class _HomeScreenState extends State<HomeScreen> {
     final added = await showAddSheet(context, widget.repo, widget.today);
     if (added == true) {
       final next = _load();
-      setState(() => _data = next);
+      setState(() {
+        _data = next;
+      });
     }
   }
 
@@ -70,7 +72,11 @@ class _HomeScreenState extends State<HomeScreen> {
 
   Future<void> _openPlan() async {
     await Navigator.push(context, planRoute(store: widget.plans, today: widget.today));
-    if (mounted) setState(() => _plan = widget.plans.load());
+    if (mounted) {
+      setState(() {
+        _plan = widget.plans.load();
+      });
+    }
   }
 
   @override
@@ -161,7 +167,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           Semantics(
                             label: summary,
                             excludeSemantics: true,
-                            child: Money(formatInr(w.net), key: const Key('netWorth'), size: 70),
+                            child: Money(formatInr(w.net), textKey: const Key('netWorth'), size: 70),
                           ),
                           const SizedBox(height: 12),
                           const DoubleRule(),

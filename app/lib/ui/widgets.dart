@@ -13,6 +13,7 @@ class Money extends StatelessWidget {
   const Money(
     this.formatted, {
     super.key,
+    this.textKey,
     required this.size,
     this.color,
     this.display = true,
@@ -20,6 +21,7 @@ class Money extends StatelessWidget {
     this.fit = true,
   });
   final String formatted; // output of formatInr
+  final Key? textKey; // key of the inner Text (tests read it)
   final double size;
   final Color? color;
   final bool display; // Fraunces figure; false = Inter
@@ -36,6 +38,7 @@ class Money extends StatelessWidget {
         : Theme.of(context).textTheme.titleLarge!;
     final scaler = MediaQuery.textScalerOf(context).clamp(maxScaleFactor: maxScale);
     final t = Text.rich(
+      key: textKey,
       TextSpan(
         children: [
           if (neg) TextSpan(text: '-', style: base.copyWith(fontSize: size, color: c)),
@@ -107,14 +110,32 @@ class GuillochePainter extends CustomPainter {
   bool shouldRepaint(GuillochePainter o) => o.color != color || o.radius != radius;
 }
 
-/// Static rosette, faded at the edge by a radial mask, painted once.
-class Guilloche extends StatelessWidget {
+/// Static rosette, faded at the edge by a radial mask, painted once. It appears
+/// after the first frame so it never delays app start.
+class Guilloche extends StatefulWidget {
   const Guilloche({super.key, required this.cx, required this.cy, required this.radius, this.rings = 4, this.height = 380});
   final double cx, cy, radius, height;
   final int rings;
 
   @override
+  State<Guilloche> createState() => _GuillocheState();
+}
+
+class _GuillocheState extends State<Guilloche> {
+  bool _ready = false;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) setState(() => _ready = true);
+    });
+  }
+
+  @override
   Widget build(BuildContext context) {
+    if (!_ready) return const SizedBox.expand();
+    final cx = widget.cx, cy = widget.cy, radius = widget.radius;
     final dark = Theme.of(context).brightness == Brightness.dark;
     final c = Theme.of(context).colorScheme.primary.withValues(alpha: dark ? .22 : .16);
     return ExcludeSemantics(
@@ -128,7 +149,7 @@ class Guilloche extends StatelessWidget {
               colors: const [Color(0xFF000000), Color(0x00000000)],
               stops: const [.3, 1],
             ).createShader(r),
-            child: CustomPaint(size: Size.infinite, painter: GuillochePainter(cx, cy, radius, rings, c)),
+            child: CustomPaint(size: Size.infinite, painter: GuillochePainter(cx, cy, radius, widget.rings, c)),
           ),
         ),
       ),
