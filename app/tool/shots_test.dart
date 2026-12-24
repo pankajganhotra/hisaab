@@ -135,7 +135,7 @@ void main() {
     testWidgets('after-$m-add', (t) => shoot(t, 'after-$m-add', dark, 1, home, after: (t) async {
       await t.tap(find.byKey(const Key('add')));
       await t.pumpAndSettle();
-      await t.tap(find.text('Mutual funds').last);
+      await t.tap(find.byType(ChoiceChip).first);
       await t.pumpAndSettle();
       await t.enterText(find.byKey(const Key('value')), '2,50,000');
       await t.pumpAndSettle();
