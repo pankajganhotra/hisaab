@@ -55,7 +55,10 @@ void main() {
       () => Future<void>.delayed(const Duration(milliseconds: 200)),
     );
     await t.pump();
-    String txt(String k) => moneyText(t.widget<Text>(find.byKey(Key(k))));
+    String txt(String k) {
+      final w = t.widget<Text>(find.byKey(Key(k)));
+      return w.data ?? moneyText(w);
+    }
     expect(txt('netWorth'), '₹16,000');
     expect(txt('own'), '₹20,000');
     expect(txt('owe'), '− ₹4,000');

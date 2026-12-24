@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
@@ -126,13 +127,22 @@ class Guilloche extends StatefulWidget {
 
 class _GuillocheState extends State<Guilloche> {
   bool _ready = false;
+  Timer? _t;
 
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted) setState(() => _ready = true);
+      _t = Timer(const Duration(milliseconds: 400), () {
+        if (mounted) setState(() => _ready = true);
+      });
     });
+  }
+
+  @override
+  void dispose() {
+    _t?.cancel();
+    super.dispose();
   }
 
   @override
