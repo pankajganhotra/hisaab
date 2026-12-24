@@ -43,6 +43,11 @@ dependencies:
   local_auth: ^3.0.4
   path_provider: ^2.1.7
   path: ^1.9.1
+  hisaab_portfolio:
+    path: ../packages/hisaab_portfolio
+  pdfrx: ^3.8.2
+  file_picker: ^13.6.3
+  http: ^1.7.0
 dev_dependencies:
   flutter_test:
     sdk: flutter

@@ -22,13 +22,21 @@ part 'database.g.dart';
     Liabilities,
     Recurrings,
     Snapshots,
+    CasStatements,
   ],
 )
 class HisaabDb extends _$HisaabDb {
   HisaabDb(super.e);
 
   @override
-  int get schemaVersion => 1;
+  int get schemaVersion => 2;
+
+  @override
+  MigrationStrategy get migration => MigrationStrategy(
+    onUpgrade: (m, from, to) async {
+      if (from < 2) await m.createTable(casStatements);
+    },
+  );
 }
 
 /// Opens [file] as a SQLCipher database. Throws if the key is wrong or the

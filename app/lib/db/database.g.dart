@@ -3370,6 +3370,256 @@ class SnapshotsCompanion extends UpdateCompanion<Snapshot> {
   }
 }
 
+class $CasStatementsTable extends CasStatements
+    with TableInfo<$CasStatementsTable, CasRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $CasStatementsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  static const VerificationMeta _importedOnMeta = const VerificationMeta(
+    'importedOn',
+  );
+  @override
+  late final GeneratedColumn<DateTime> importedOn = GeneratedColumn<DateTime>(
+    'imported_on',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _jsonMeta = const VerificationMeta('json');
+  @override
+  late final GeneratedColumn<String> json = GeneratedColumn<String>(
+    'json',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [id, importedOn, json];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'cas_statements';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<CasRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('imported_on')) {
+      context.handle(
+        _importedOnMeta,
+        importedOn.isAcceptableOrUnknown(data['imported_on']!, _importedOnMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_importedOnMeta);
+    }
+    if (data.containsKey('json')) {
+      context.handle(
+        _jsonMeta,
+        json.isAcceptableOrUnknown(data['json']!, _jsonMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_jsonMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  CasRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return CasRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      importedOn: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}imported_on'],
+      )!,
+      json: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}json'],
+      )!,
+    );
+  }
+
+  @override
+  $CasStatementsTable createAlias(String alias) {
+    return $CasStatementsTable(attachedDatabase, alias);
+  }
+}
+
+class CasRow extends DataClass implements Insertable<CasRow> {
+  final int id;
+  final DateTime importedOn;
+  final String json;
+  const CasRow({
+    required this.id,
+    required this.importedOn,
+    required this.json,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['imported_on'] = Variable<DateTime>(importedOn);
+    map['json'] = Variable<String>(json);
+    return map;
+  }
+
+  CasStatementsCompanion toCompanion(bool nullToAbsent) {
+    return CasStatementsCompanion(
+      id: Value(id),
+      importedOn: Value(importedOn),
+      json: Value(json),
+    );
+  }
+
+  factory CasRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return CasRow(
+      id: serializer.fromJson<int>(json['id']),
+      importedOn: serializer.fromJson<DateTime>(json['importedOn']),
+      json: serializer.fromJson<String>(json['json']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'importedOn': serializer.toJson<DateTime>(importedOn),
+      'json': serializer.toJson<String>(json),
+    };
+  }
+
+  CasRow copyWith({int? id, DateTime? importedOn, String? json}) => CasRow(
+    id: id ?? this.id,
+    importedOn: importedOn ?? this.importedOn,
+    json: json ?? this.json,
+  );
+  CasRow copyWithCompanion(CasStatementsCompanion data) {
+    return CasRow(
+      id: data.id.present ? data.id.value : this.id,
+      importedOn: data.importedOn.present
+          ? data.importedOn.value
+          : this.importedOn,
+      json: data.json.present ? data.json.value : this.json,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('CasRow(')
+          ..write('id: $id, ')
+          ..write('importedOn: $importedOn, ')
+          ..write('json: $json')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, importedOn, json);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is CasRow &&
+          other.id == this.id &&
+          other.importedOn == this.importedOn &&
+          other.json == this.json);
+}
+
+class CasStatementsCompanion extends UpdateCompanion<CasRow> {
+  final Value<int> id;
+  final Value<DateTime> importedOn;
+  final Value<String> json;
+  const CasStatementsCompanion({
+    this.id = const Value.absent(),
+    this.importedOn = const Value.absent(),
+    this.json = const Value.absent(),
+  });
+  CasStatementsCompanion.insert({
+    this.id = const Value.absent(),
+    required DateTime importedOn,
+    required String json,
+  }) : importedOn = Value(importedOn),
+       json = Value(json);
+  static Insertable<CasRow> custom({
+    Expression<int>? id,
+    Expression<DateTime>? importedOn,
+    Expression<String>? json,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (importedOn != null) 'imported_on': importedOn,
+      if (json != null) 'json': json,
+    });
+  }
+
+  CasStatementsCompanion copyWith({
+    Value<int>? id,
+    Value<DateTime>? importedOn,
+    Value<String>? json,
+  }) {
+    return CasStatementsCompanion(
+      id: id ?? this.id,
+      importedOn: importedOn ?? this.importedOn,
+      json: json ?? this.json,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (importedOn.present) {
+      map['imported_on'] = Variable<DateTime>(importedOn.value);
+    }
+    if (json.present) {
+      map['json'] = Variable<String>(json.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('CasStatementsCompanion(')
+          ..write('id: $id, ')
+          ..write('importedOn: $importedOn, ')
+          ..write('json: $json')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$HisaabDb extends GeneratedDatabase {
   _$HisaabDb(QueryExecutor e) : super(e);
   $HisaabDbManager get managers => $HisaabDbManager(this);
@@ -3381,6 +3631,7 @@ abstract class _$HisaabDb extends GeneratedDatabase {
   late final $LiabilitiesTable liabilities = $LiabilitiesTable(this);
   late final $RecurringsTable recurrings = $RecurringsTable(this);
   late final $SnapshotsTable snapshots = $SnapshotsTable(this);
+  late final $CasStatementsTable casStatements = $CasStatementsTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -3394,6 +3645,7 @@ abstract class _$HisaabDb extends GeneratedDatabase {
     liabilities,
     recurrings,
     snapshots,
+    casStatements,
   ];
 }
 
@@ -6948,6 +7200,167 @@ typedef $$SnapshotsTableProcessedTableManager =
       Snapshot,
       PrefetchHooks Function({bool memberId})
     >;
+typedef $$CasStatementsTableCreateCompanionBuilder =
+    CasStatementsCompanion Function({
+      Value<int> id,
+      required DateTime importedOn,
+      required String json,
+    });
+typedef $$CasStatementsTableUpdateCompanionBuilder =
+    CasStatementsCompanion Function({
+      Value<int> id,
+      Value<DateTime> importedOn,
+      Value<String> json,
+    });
+
+class $$CasStatementsTableFilterComposer
+    extends Composer<_$HisaabDb, $CasStatementsTable> {
+  $$CasStatementsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get importedOn => $composableBuilder(
+    column: $table.importedOn,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get json => $composableBuilder(
+    column: $table.json,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$CasStatementsTableOrderingComposer
+    extends Composer<_$HisaabDb, $CasStatementsTable> {
+  $$CasStatementsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get importedOn => $composableBuilder(
+    column: $table.importedOn,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get json => $composableBuilder(
+    column: $table.json,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$CasStatementsTableAnnotationComposer
+    extends Composer<_$HisaabDb, $CasStatementsTable> {
+  $$CasStatementsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get importedOn => $composableBuilder(
+    column: $table.importedOn,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get json =>
+      $composableBuilder(column: $table.json, builder: (column) => column);
+}
+
+class $$CasStatementsTableTableManager
+    extends
+        RootTableManager<
+          _$HisaabDb,
+          $CasStatementsTable,
+          CasRow,
+          $$CasStatementsTableFilterComposer,
+          $$CasStatementsTableOrderingComposer,
+          $$CasStatementsTableAnnotationComposer,
+          $$CasStatementsTableCreateCompanionBuilder,
+          $$CasStatementsTableUpdateCompanionBuilder,
+          (CasRow, BaseReferences<_$HisaabDb, $CasStatementsTable, CasRow>),
+          CasRow,
+          PrefetchHooks Function()
+        > {
+  $$CasStatementsTableTableManager(_$HisaabDb db, $CasStatementsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$CasStatementsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$CasStatementsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$CasStatementsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<DateTime> importedOn = const Value.absent(),
+                Value<String> json = const Value.absent(),
+              }) => CasStatementsCompanion(
+                id: id,
+                importedOn: importedOn,
+                json: json,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                required DateTime importedOn,
+                required String json,
+              }) => CasStatementsCompanion.insert(
+                id: id,
+                importedOn: importedOn,
+                json: json,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$CasStatementsTable, CasRow>(table),
+                  BaseReferences<_$HisaabDb, $CasStatementsTable, CasRow>(
+                    db,
+                    table,
+                    e,
+                  ),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$CasStatementsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$HisaabDb,
+      $CasStatementsTable,
+      CasRow,
+      $$CasStatementsTableFilterComposer,
+      $$CasStatementsTableOrderingComposer,
+      $$CasStatementsTableAnnotationComposer,
+      $$CasStatementsTableCreateCompanionBuilder,
+      $$CasStatementsTableUpdateCompanionBuilder,
+      (CasRow, BaseReferences<_$HisaabDb, $CasStatementsTable, CasRow>),
+      CasRow,
+      PrefetchHooks Function()
+    >;
 
 class $HisaabDbManager {
   final _$HisaabDb _db;
@@ -6968,4 +7381,6 @@ class $HisaabDbManager {
       $$RecurringsTableTableManager(_db, _db.recurrings);
   $$SnapshotsTableTableManager get snapshots =>
       $$SnapshotsTableTableManager(_db, _db.snapshots);
+  $$CasStatementsTableTableManager get casStatements =>
+      $$CasStatementsTableTableManager(_db, _db.casStatements);
 }

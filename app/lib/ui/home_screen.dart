@@ -3,7 +3,10 @@ import 'package:material_ui/material_ui.dart';
 
 import '../db/repo.dart';
 import '../main.dart' show planRoute;
+import '../portfolio/cas_store.dart';
 import 'add_sheet.dart';
+import 'cas_import_screen.dart';
+import 'holdings_screen.dart';
 import 'trend_chart.dart';
 
 const classLabels = {
@@ -43,6 +46,18 @@ class _HomeScreenState extends State<HomeScreen> {
     }
   }
 
+  Future<void> _import() async {
+    await Navigator.push(context, MaterialPageRoute<bool>(
+      builder: (_) => CasImportScreen(store: CasStore(widget.repo.db))));
+    if (mounted) _funds();
+  }
+
+  void _funds() => Navigator.push(context, MaterialPageRoute<void>(
+    builder: (_) => HoldingsScreen(
+      data: loadPortfolio(CasStore(widget.repo.db), NavFeed()),
+      onImport: _import,
+    )));
+
   @override
   Widget build(BuildContext context) {
     final text = Theme.of(context).textTheme;
@@ -51,6 +66,11 @@ class _HomeScreenState extends State<HomeScreen> {
       appBar: AppBar(
         title: const Text('Hisaab'),
         actions: [
+          IconButton(
+            tooltip: 'Funds',
+            icon: const Icon(Icons.pie_chart_outline),
+            onPressed: _funds,
+          ),
           IconButton(
             tooltip: 'Plan',
             icon: const Icon(Icons.event_available_outlined),
