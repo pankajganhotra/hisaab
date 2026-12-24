@@ -80,9 +80,9 @@ abstract final class HisaabSize {
 const _tnum = [FontFeature.tabularFigures(), FontFeature.liningFigures()];
 
 TextTheme _text(Color ink) {
-  TextStyle d(double size, double line, double track) => TextStyle(
+  TextStyle d(double size, double line, double track, [double opsz = 144]) => TextStyle(
     fontFamily: 'Fraunces',
-    fontVariations: const [FontVariation('opsz', 144), FontVariation('wght', 500)],
+    fontVariations: [FontVariation('opsz', opsz), const FontVariation('wght', 500)],
     fontSize: size,
     height: line / size,
     letterSpacing: size * track,
@@ -103,9 +103,9 @@ TextTheme _text(Color ink) {
     displayLarge: d(56, 64, -0.02), // Home total, Plan safe-to-spend
     displayMedium: d(48, 56, -0.02),
     displaySmall: d(44, 52, -0.02), // Portfolio check hero
-    headlineLarge: d(36, 42, -0.01),
-    headlineMedium: d(32, 38, -0.01), // flow page titles
-    headlineSmall: d(28, 34, -0.01), // top bar titles, overlap %
+    headlineLarge: d(36, 42, -0.01, 48),
+    headlineMedium: d(32, 38, -0.01, 48), // flow page titles
+    headlineSmall: d(28, 34, -0.01, 48), // top bar titles, overlap %
     titleLarge: u(20, 28, FontWeight.w600), // section heads
     titleMedium: u(18, 26, FontWeight.w600),
     titleSmall: u(16, 24, FontWeight.w600),

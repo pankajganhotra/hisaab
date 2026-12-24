@@ -117,6 +117,7 @@ void main() {
       ),
     );
     await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 300)));
+    await t.pump(const Duration(milliseconds: 500));
     await t.pumpAndSettle();
     if (after != null) await after(t);
     await expectLater(find.byType(MaterialApp), matchesGoldenFile('shots/$name.png'));

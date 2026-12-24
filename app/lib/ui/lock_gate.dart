@@ -91,7 +91,7 @@ class _LockGateState extends State<LockGate> with WidgetsBindingObserver {
                           style: text.displayLarge?.copyWith(
                             fontSize: 52,
                             height: 1.1,
-                            fontVariations: const [FontVariation('opsz', 144), FontVariation('wght', 500)],
+                            fontVariations: const [FontVariation('opsz', 72), FontVariation('wght', 600)],
                           ),
                         ),
                         const SizedBox(height: 10),
