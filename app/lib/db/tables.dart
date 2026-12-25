@@ -82,3 +82,11 @@ class Snapshots extends Table {
   @override
   Set<Column> get primaryKey => {month, memberId};
 }
+
+/// The latest imported CAS, kept as checked JSON. One row; a new import replaces it.
+@DataClassName('CasRow')
+class CasStatements extends Table {
+  IntColumn get id => integer().autoIncrement()();
+  DateTimeColumn get importedOn => dateTime()();
+  TextColumn get json => text()();
+}
