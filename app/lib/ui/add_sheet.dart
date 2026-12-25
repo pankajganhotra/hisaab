@@ -3,7 +3,6 @@ import 'package:material_ui/material_ui.dart';
 
 import '../db/repo.dart';
 import 'theme.dart';
-import 'widgets.dart';
 
 /// Returns true when something was saved.
 Future<bool?> showAddSheet(
@@ -90,11 +89,10 @@ class _AddSheetState extends State<AddSheet> {
   Widget build(BuildContext context) {
     final text = Theme.of(context).textTheme;
     final scheme = Theme.of(context).colorScheme;
-    final c = hc(context);
     final inset = MediaQuery.of(context).viewInsets.bottom;
     final chosen = _kind != null || _loan;
     final fig = text.displayLarge!.copyWith(fontSize: 54, height: 1.1, color: scheme.onSurface);
-    Widget chip(String label, bool sel, VoidCallback f, {Key? key, Color? color}) => ChoiceChip(
+    Widget chip(String label, bool sel, VoidCallback f, {Key? key}) => ChoiceChip(
       key: key,
       label: Text(label),
       selected: sel,
@@ -102,7 +100,7 @@ class _AddSheetState extends State<AddSheet> {
       onSelected: (_) => f(),
       selectedColor: scheme.primaryContainer,
       labelStyle: text.labelLarge?.copyWith(
-        color: color ?? (sel ? c.neelDeep : scheme.onSurface),
+        color: sel ? scheme.onPrimaryContainer : scheme.onSurface,
         fontWeight: sel ? FontWeight.w600 : FontWeight.w500,
       ),
       materialTapTargetSize: MaterialTapTargetSize.padded,
@@ -116,14 +114,14 @@ class _AddSheetState extends State<AddSheet> {
             child: ListView(
               padding: const EdgeInsets.fromLTRB(HisaabSize.gutter, 4, HisaabSize.gutter, 16),
               children: [
-                Text('Add to your hisaab', style: text.headlineMedium?.copyWith(fontSize: 30, fontVariations: const [FontVariation('opsz', 48), FontVariation('wght', 500)])),
+                Text('What do you want to add?', style: text.headlineMedium),
                 const SizedBox(height: 16),
                 Wrap(
                   spacing: 8,
                   runSpacing: 8,
                   children: [
                     for (final k in AddKind.values) chip(k.label, _kind == k && !_loan, () => _pick(k)),
-                    chip('Loan', _loan, () => _pick(null, loan: true), key: const Key('addLoan'), color: c.loss),
+                    chip('Loan', _loan, () => _pick(null, loan: true), key: const Key('addLoan')),
                   ],
                 ),
                 if (chosen) ...[
@@ -139,7 +137,7 @@ class _AddSheetState extends State<AddSheet> {
                     decoration: InputDecoration(
                       filled: false,
                       prefixText: '₹ ',
-                      prefixStyle: const TextStyle(fontFamily: 'Inter', fontSize: 28, fontWeight: FontWeight.w500),
+                      prefixStyle: const TextStyle(fontFamily: 'Inter', fontSize: 40, fontWeight: FontWeight.w400),
                       border: UnderlineInputBorder(borderSide: BorderSide(color: scheme.primary, width: 2)),
                       enabledBorder: UnderlineInputBorder(borderSide: BorderSide(color: scheme.primary, width: 2)),
                       focusedBorder: UnderlineInputBorder(borderSide: BorderSide(color: scheme.primary, width: 2)),
@@ -153,7 +151,7 @@ class _AddSheetState extends State<AddSheet> {
                     style: text.bodyLarge,
                     decoration: InputDecoration(
                       filled: false,
-                      labelText: _loan ? 'Name' : 'Name',
+                      labelText: 'Name',
                       hintText: _loan ? 'For example, Home loan' : 'For example, HDFC Flexi Cap',
                       border: UnderlineInputBorder(borderSide: BorderSide(color: scheme.outline)),
                       enabledBorder: UnderlineInputBorder(borderSide: BorderSide(color: scheme.outline)),
@@ -179,7 +177,7 @@ class _AddSheetState extends State<AddSheet> {
                 Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
                   Icon(Icons.shield_outlined, size: 22, color: scheme.onSurfaceVariant),
                   const SizedBox(width: 10),
-                  Expanded(child: Text('Values are typed by you and stay on this phone.', style: text.bodyLarge)),
+                  Expanded(child: Text('Values are typed by you and stay on this phone.', style: text.bodyLarge?.copyWith(color: scheme.onSurfaceVariant))),
                 ]),
               ],
             ),

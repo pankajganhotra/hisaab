@@ -25,6 +25,8 @@ void main() {
   Widget wrap(PortfolioData d) => MaterialApp(home: ReturnsScreen(d));
 
   testWidgets('returns shown when cost is known', (t) async {
+    await t.binding.setSurfaceSize(const Size(390, 1600));
+    addTearDown(() => t.binding.setSurfaceSize(null));
     final s = stmt();
     await t.pumpWidget(wrap(PortfolioData(s, valuePositions(s, {}), null, false)));
     expect(find.text('Put in'), findsOneWidget);

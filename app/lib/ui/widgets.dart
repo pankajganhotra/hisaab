@@ -1,6 +1,6 @@
-import 'dart:async';
 import 'dart:math' as math;
 
+import 'package:hisaab_engine/hisaab_engine.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'theme.dart';
@@ -9,299 +9,295 @@ HisaabColors hc(BuildContext c) =>
     Theme.of(c).extension<HisaabColors>() ??
     (Theme.of(c).brightness == Brightness.dark ? HisaabColors.dark : HisaabColors.light);
 
-/// A rupee figure. Fraunces has no good rupee sign, so it is set in Inter.
+/// Whole rupees: paise only add noise to a wealth figure.
+String whole(Paise p) => formatInr((p / 100).round() * 100);
+
+/// A rupee figure, with a quiet rupee sign.
 class Money extends StatelessWidget {
-  const Money(
-    this.formatted, {
-    super.key,
-    this.textKey,
-    required this.size,
-    this.color,
-    this.display = true,
-    this.maxScale = 1.35,
-    this.fit = true,
-  });
+  const Money(this.formatted, {super.key, this.textKey, required this.size, this.color});
   final String formatted; // output of formatInr
   final Key? textKey; // key of the inner Text (tests read it)
   final double size;
   final Color? color;
-  final bool display; // Fraunces figure; false = Inter
-  final double maxScale;
-  final bool fit;
 
   @override
   Widget build(BuildContext context) {
-    final neg = formatted.startsWith('-');
-    final digits = formatted.replaceFirst('-', '').replaceFirst('₹', '');
     final c = color ?? Theme.of(context).colorScheme.onSurface;
-    final base = display
-        ? Theme.of(context).textTheme.displayLarge!
-        : Theme.of(context).textTheme.titleLarge!;
-    final scaler = MediaQuery.textScalerOf(context).clamp(maxScaleFactor: maxScale);
-    final t = Row(
-      mainAxisSize: MainAxisSize.min,
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Padding(
-          padding: EdgeInsets.only(top: size * 0.14, right: size * 0.05),
-          child: Text(
-            '₹',
-            textScaler: scaler,
-            softWrap: false,
-            style: TextStyle(fontFamily: 'Inter', fontWeight: FontWeight.w500, fontSize: size * 0.45, height: 1, color: c),
-          ),
-        ),
-        Text.rich(
-          TextSpan(text: '${neg ? '-' : ''}$digits', style: base.copyWith(fontSize: size, height: 1, color: c)),
-          key: textKey,
-          textScaler: scaler,
-          softWrap: false,
-          maxLines: 1,
-        ),
-      ],
-    );
-    return fit ? FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft, child: t) : t;
-  }
-}
-
-/// Plain text of a Money (for tests and semantics).
-String moneyText(Text t) {
-  final p = t.textSpan!.toPlainText();
-  return p.startsWith('-') ? '-₹${p.substring(1)}' : '₹$p';
-}
-
-/// The security-print rosette, a port of `guil()` in docs/tvc-208/mock.html.
-class GuillochePainter extends CustomPainter {
-  const GuillochePainter(this.cx, this.cy, this.radius, this.rings, this.color);
-  final double cx, cy, radius;
-  final int rings;
-  final Color color;
-
-  Path _band(double r0, double a, int n, double phase, double k, double shift) {
-    final p = Path();
-    for (var t = 0; t <= 540; t++) {
-      final th = t / 540 * math.pi * 2;
-      final rr = r0 + a * math.sin(n * th + phase) + a * .45 * math.sin((n + 1) * th + k);
-      final x = cx + rr * math.cos(th), y = cy + rr * math.sin(th);
-      t == 0 ? p.moveTo(x, y) : p.lineTo(x, y);
-    }
-    return p..close();
-  }
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final paint = Paint()
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = .6
-      ..color = color;
-    for (var k = 0; k < rings; k++) {
-      final r0 = radius - k * radius * .14, a = r0 * .13, n = 18 + k * 6;
-      canvas.drawPath(_band(r0, a, n, 0, k.toDouble(), 0), paint);
-      for (var j = 1; j < 4; j++) {
-        canvas.drawPath(_band(r0 - j * 3, a, n, j * .5, k.toDouble(), 0), paint);
-      }
-    }
-  }
-
-  @override
-  bool shouldRepaint(GuillochePainter o) => o.color != color || o.radius != radius;
-}
-
-/// Static rosette, faded at the edge by a radial mask, painted once. It appears
-/// after the first frame so it never delays app start.
-class Guilloche extends StatefulWidget {
-  const Guilloche({super.key, required this.cx, required this.cy, required this.radius, this.rings = 4, this.height = 380});
-  final double cx, cy, radius, height;
-  final int rings;
-
-  @override
-  State<Guilloche> createState() => _GuillocheState();
-}
-
-class _GuillocheState extends State<Guilloche> {
-  bool _ready = false;
-  Timer? _t;
-
-  @override
-  void initState() {
-    super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      _t = Timer(const Duration(milliseconds: 400), () {
-        if (mounted) setState(() => _ready = true);
-      });
-    });
-  }
-
-  @override
-  void dispose() {
-    _t?.cancel();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    if (!_ready) return const SizedBox.expand();
-    final cx = widget.cx, cy = widget.cy, radius = widget.radius;
-    final dark = Theme.of(context).brightness == Brightness.dark;
-    final c = Theme.of(context).colorScheme.primary.withValues(alpha: dark ? .22 : .16);
-    return ExcludeSemantics(
-      child: IgnorePointer(
-        child: RepaintBoundary(
-          child: ShaderMask(
-            blendMode: BlendMode.dstIn,
-            shaderCallback: (r) => RadialGradient(
-              center: Alignment((cx / r.width) * 2 - 1, (cy / r.height) * 2 - 1),
-              radius: radius * 1.1 / math.min(r.width, r.height) * 1.6,
-              colors: const [Color(0xFF000000), Color(0x00000000)],
-              stops: const [.3, 1],
-            ).createShader(r),
-            child: CustomPaint(size: Size.infinite, painter: GuillochePainter(cx, cy, radius, widget.rings, c)),
-          ),
-        ),
+    final at = formatted.indexOf('₹') + 1;
+    return FittedBox(
+      fit: BoxFit.scaleDown,
+      child: Text.rich(
+        TextSpan(children: [
+          TextSpan(text: formatted.substring(0, at), style: TextStyle(color: c.withValues(alpha: .62), fontWeight: FontWeight.w400)),
+          TextSpan(text: formatted.substring(at)),
+        ]),
+        key: textKey,
+        textScaler: MediaQuery.textScalerOf(context).clamp(maxScaleFactor: 1.35),
+        softWrap: false,
+        maxLines: 1,
+        style: Theme.of(context).textTheme.displayLarge!.copyWith(fontSize: size, letterSpacing: size * -.04, height: 1.1, color: c),
       ),
     );
   }
 }
 
-/// The dark theme, used on the indigo panel in both light and dark mode.
-final panelTheme = hisaabTheme(Brightness.dark);
-const panelGradient = LinearGradient(
-  begin: Alignment.topLeft,
-  end: Alignment.bottomRight,
-  colors: [Color(0xFF383BA8), Color(0xFF1B1D5C), Color(0xFF14153F)],
-  stops: [0, .62, 1],
-);
+/// Plain text of a Money (for tests).
+String moneyText(Text t) => t.textSpan!.toPlainText();
 
-/// The engraved indigo panel that carries the one figure a screen is about.
-class NotePanel extends StatelessWidget {
-  const NotePanel({super.key, required this.child});
+bool bigText(BuildContext c) => MediaQuery.textScalerOf(c).scale(16) >= 24;
+
+/// The one shape every screen shares: an arc split by share, with the screen's figure inside it.
+class ArcGauge extends StatelessWidget {
+  const ArcGauge({super.key, required this.parts, this.total, required this.child});
+
+  /// Shares drawn from the left. With [total], the rest of the arc stays empty.
+  final List<int> parts;
+  final int? total;
   final Widget child;
 
   @override
-  Widget build(BuildContext context) => Container(
-    margin: const EdgeInsets.fromLTRB(8, 8, 8, 0),
-    clipBehavior: Clip.antiAlias,
-    decoration: BoxDecoration(gradient: panelGradient, borderRadius: BorderRadius.circular(36)),
-    child: Theme(
-      data: panelTheme,
-      child: Material(
-        type: MaterialType.transparency,
-        child: Stack(children: [
-          const Positioned.fill(child: Guilloche(cx: 312, cy: 96, radius: 170)),
-          child,
-        ]),
+  Widget build(BuildContext context) {
+    final t = Theme.of(context);
+    if (bigText(context)) {
+      return Column(children: [child, const SizedBox(height: 16), if (parts.isNotEmpty && total == null) ClassBar(values: parts)]);
+    }
+    return Center(
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 420),
+        child: AspectRatio(
+          aspectRatio: 2 / (1 + _sinTail),
+          child: TweenAnimationBuilder<double>(
+            tween: Tween(begin: 0, end: 1),
+            duration: MediaQuery.disableAnimationsOf(context) ? Duration.zero : const Duration(milliseconds: 900),
+            curve: Curves.easeOutCubic,
+            builder: (_, v, inner) => CustomPaint(
+              painter: _Arc(parts, total, hc(context).ramp, t.colorScheme.onSurface.withValues(alpha: .09), t.brightness == Brightness.dark, v),
+              child: inner,
+            ),
+            child: Align(
+              alignment: const Alignment(0, .72),
+              child: FractionallySizedBox(widthFactor: .76, child: Column(mainAxisSize: MainAxisSize.min, children: [child])),
+            ),
+          ),
+        ),
       ),
+    );
+  }
+}
+
+const _tail = 12 * math.pi / 180; // how far the arc runs below its centre line
+final _sinTail = math.sin(_tail);
+
+class _Arc extends CustomPainter {
+  _Arc(this.parts, this.total, this.ramp, this.track, this.glow, this.reveal);
+  final List<int> parts;
+  final int? total;
+  final List<Color> ramp;
+  final Color track;
+  final bool glow;
+  final double reveal;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    const w = 13.0;
+    final r = size.width / 2 - w / 2, centre = Offset(size.width / 2, size.width / 2);
+    final box = Rect.fromCircle(center: centre, radius: r);
+    if (glow) {
+      canvas.drawCircle(
+        centre,
+        r,
+        Paint()..shader = RadialGradient(colors: [ramp[1].withValues(alpha: .20), ramp[1].withValues(alpha: 0)]).createShader(box),
+      );
+    }
+    final pen = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = w
+      ..strokeCap = StrokeCap.round;
+    const start = math.pi - _tail, sweep = math.pi + 2 * _tail;
+    final cap = w / 2 / r, sum = total ?? parts.fold<int>(0, (a, b) => a + b);
+    if (total != null || parts.isEmpty || sum <= 0) {
+      canvas.drawArc(box, start + cap, sweep - 2 * cap, false, pen..color = track);
+      if (sum <= 0) return;
+    }
+    // A tiny share still gets a visible dot; the exact shares are in the rows.
+    final shares = [for (final p in parts) math.max(p / sum, total == null ? .035 : 0.0)];
+    final scale = total == null ? shares.fold<double>(0, (a, b) => a + b) : 1.0;
+    var a = start;
+    for (var i = 0; i < shares.length; i++) {
+      final s = sweep * shares[i] / scale;
+      const gap = .012;
+      final len = s - 2 * cap - 2 * gap;
+      if (s > 0 && a - start < sweep * reveal) {
+        canvas.drawArc(box, a + cap + gap, math.max(len * reveal, .001), false, pen..color = ramp[math.min(i, ramp.length - 1)]);
+      }
+      a += s;
+    }
+  }
+
+  @override
+  bool shouldRepaint(_Arc o) => o.reveal != reveal || o.parts != parts || o.total != total || o.track != track;
+}
+
+/// A soft raised surface.
+class Panel extends StatelessWidget {
+  const Panel({super.key, required this.child, this.onTap, this.padding = const EdgeInsets.all(22)});
+  final Widget child;
+  final VoidCallback? onTap;
+  final EdgeInsets padding;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.symmetric(horizontal: 12),
+    child: Material(
+      color: Theme.of(context).colorScheme.surfaceContainerLowest,
+      borderRadius: BorderRadius.circular(HisaabSize.rSheet),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(onTap: onTap, child: Padding(padding: padding, child: child)),
     ),
   );
 }
 
-/// Days left in the pay cycle: the ring empties as payday gets closer.
-class CycleRing extends StatelessWidget {
-  const CycleRing({super.key, required this.left, required this.days});
-  final int left, days;
+/// Section title with an optional quiet figure on the right.
+class SectionHead extends StatelessWidget {
+  const SectionHead(this.title, {super.key, this.trailing});
+  final String title;
+  final String? trailing;
 
   @override
   Widget build(BuildContext context) {
-    final s = Theme.of(context).colorScheme;
-    return ExcludeSemantics(
-      child: SizedBox.square(
-        dimension: 80,
-        child: Stack(alignment: Alignment.center, children: [
-          SizedBox.square(
-            dimension: 72,
-            child: CircularProgressIndicator(
-              value: left / days,
-              strokeWidth: 7,
-              strokeCap: StrokeCap.round,
-              color: s.primary,
-              backgroundColor: s.primary.withValues(alpha: .18),
-            ),
-          ),
-          Text.rich(
-            TextSpan(text: '$left\n', children: [TextSpan(text: left == 1 ? 'day' : 'days', style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w500))]),
-            textAlign: TextAlign.center,
-            textScaler: TextScaler.noScaling,
-            style: Theme.of(context).textTheme.titleLarge?.copyWith(fontSize: 22, height: 1),
-          ),
-        ]),
+    final t = Theme.of(context);
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(HisaabSize.gutter + 4, 40, HisaabSize.gutter + 4, 12),
+      child: EdgePair(
+        Text(title, style: t.textTheme.headlineSmall),
+        Text(trailing ?? '', style: t.textTheme.bodyLarge?.copyWith(color: t.colorScheme.onSurfaceVariant)),
       ),
     );
   }
 }
 
-/// Stacked 14 dp bar, one semantics node.
+/// Words on the left, figure on the right; wraps to two lines at large text.
+class EdgePair extends StatelessWidget {
+  const EdgePair(this.left, this.right, {super.key});
+  final Widget left, right;
+
+  @override
+  Widget build(BuildContext context) => SizedBox(
+    width: double.infinity,
+    child: Wrap(alignment: WrapAlignment.spaceBetween, crossAxisAlignment: WrapCrossAlignment.center, spacing: 16, children: [left, right]),
+  );
+}
+
+/// A label over its figure. Figures sit side by side, or stack at large text.
+class Stat extends StatelessWidget {
+  const Stat(this.label, this.value, {super.key, this.valueKey, this.color});
+  final String label, value;
+  final Key? valueKey;
+  final Color? color;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = Theme.of(context);
+    return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      Text(label, style: t.textTheme.bodyMedium?.copyWith(color: t.colorScheme.onSurfaceVariant)),
+      const SizedBox(height: 2),
+      Text(value, key: valueKey, style: t.textTheme.titleLarge?.copyWith(color: color)),
+    ]);
+  }
+}
+
+class StatRow extends StatelessWidget {
+  const StatRow(this.stats, {super.key});
+  final List<Stat> stats;
+
+  @override
+  Widget build(BuildContext context) => bigText(context)
+      ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [for (final s in stats) Padding(padding: const EdgeInsets.only(bottom: 12), child: s)])
+      : Row(crossAxisAlignment: CrossAxisAlignment.start, children: [for (final s in stats) Expanded(child: s)]);
+}
+
+/// Stacked bar of shares. Decorative: the rows beside it carry the figures.
 class ClassBar extends StatelessWidget {
-  const ClassBar({super.key, required this.values, required this.label});
+  const ClassBar({super.key, required this.values});
   final List<int> values;
-  final String label;
 
   @override
   Widget build(BuildContext context) {
     final ramp = hc(context).ramp;
-    return Semantics(
-      label: label,
-      child: ExcludeSemantics(
-        child: ClipRRect(
-          borderRadius: BorderRadius.circular(99),
-          child: SizedBox(
-            height: 14,
-            child: Row(
-              children: [
-                for (var i = 0; i < values.length; i++) ...[
-                  if (i > 0) const SizedBox(width: 3),
-                  Expanded(
-                    flex: math.max(values[i], 1),
-                    child: ColoredBox(color: ramp[math.min(i, ramp.length - 1)], child: const SizedBox.expand()),
-                  ),
-                ],
-              ],
-            ),
-          ),
+    return ExcludeSemantics(
+      child: SizedBox(
+        height: 12,
+        child: Row(
+          children: [
+            for (var i = 0; i < values.length; i++) ...[
+              if (i > 0) const SizedBox(width: 3),
+              Expanded(
+                flex: math.max(values[i], 1),
+                child: DecoratedBox(decoration: ShapeDecoration(color: ramp[math.min(i, ramp.length - 1)], shape: const StadiumBorder()), child: const SizedBox.expand()),
+              ),
+            ],
+          ],
         ),
       ),
     );
   }
 }
 
-class Dot extends StatelessWidget {
-  const Dot(this.color, {super.key});
-  final Color color;
-  @override
-  Widget build(BuildContext context) => Container(width: 10, height: 10, decoration: BoxDecoration(color: color, shape: BoxShape.circle));
-}
-
-/// Hairline row: dot, name, optional second line, value, optional percent. Stacks at large text.
+/// One line of money: mark, name with a quiet second line, value with a quiet second line.
 class MoneyRow extends StatelessWidget {
-  const MoneyRow({super.key, required this.name, required this.value, this.dot, this.pct, this.sub, this.valueKey});
+  const MoneyRow({super.key, required this.name, required this.value, this.icon, this.tint, this.sub, this.valueSub, this.valueSubColor, this.onTap});
   final String name, value;
-  final String? pct, sub;
-  final Color? dot;
-  final Key? valueKey;
+  final IconData? icon;
+  final Color? tint, valueSubColor;
+  final String? sub, valueSub;
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
-    final text = Theme.of(context).textTheme;
-    final big = MediaQuery.textScalerOf(context).scale(16) >= 24;
-    final left = Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(name, style: text.bodyLarge?.copyWith(fontWeight: FontWeight.w500)),
-        if (sub != null) Text(sub!, style: text.bodyMedium?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant)),
-      ],
-    );
-    final right = Text(pct == null ? value : '$value  $pct', key: valueKey, style: text.bodyLarge);
-    return Container(
-      constraints: const BoxConstraints(minHeight: HisaabSize.rowMin),
-      padding: const EdgeInsets.symmetric(horizontal: HisaabSize.gutter, vertical: 8),
-      decoration: BoxDecoration(border: Border(top: BorderSide(color: hc(context).rule))),
-      child: big
-          ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Row(children: [if (dot != null) ...[Dot(dot!), const SizedBox(width: 12)], Expanded(child: left)]), right])
-          : Row(children: [if (dot != null) ...[Dot(dot!), const SizedBox(width: 12)], Expanded(child: left), const SizedBox(width: 12), right]),
+    final t = Theme.of(context), text = t.textTheme;
+    final quiet = text.bodyMedium?.copyWith(color: t.colorScheme.onSurfaceVariant);
+    final big = bigText(context);
+    final left = Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      Text(name, maxLines: 2, overflow: TextOverflow.ellipsis, style: text.bodyLarge?.copyWith(fontWeight: FontWeight.w500, height: 1.35)),
+      if (sub != null)
+        Row(mainAxisSize: MainAxisSize.min, children: [
+          Flexible(child: Text(sub!, style: quiet)),
+          if (onTap != null) Icon(Icons.chevron_right, size: 20, color: t.colorScheme.onSurfaceVariant),
+        ]),
+    ]);
+    final right = Column(crossAxisAlignment: big ? CrossAxisAlignment.start : CrossAxisAlignment.end, children: [
+      Text(value, style: text.bodyLarge?.copyWith(fontWeight: FontWeight.w600, height: 1.35)),
+      if (valueSub != null) Text(valueSub!, style: quiet?.copyWith(color: valueSubColor)),
+    ]);
+    final mark = icon == null
+        ? null
+        : Container(
+            width: 44,
+            height: 44,
+            margin: const EdgeInsets.only(right: 14),
+            decoration: BoxDecoration(shape: BoxShape.circle, color: (tint ?? t.colorScheme.primary).withValues(alpha: .16)),
+            child: Icon(icon, size: 22, color: Color.lerp(tint ?? t.colorScheme.primary, t.colorScheme.onSurface, .5)),
+          );
+    return InkWell(
+      onTap: onTap,
+      child: Container(
+        width: double.infinity,
+        constraints: const BoxConstraints(minHeight: 68),
+        padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 10),
+        child: big
+            ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [left, right])
+            : Row(children: [
+                ?mark,
+                Expanded(child: left),
+                const SizedBox(width: 12),
+                right,
+              ]),
+      ),
     );
   }
 }
 
-/// Floating capsule nav: Home, Funds, Plan, then the Neel Add capsule.
+/// Floating capsule nav: Home, Funds, Plan, then the Add capsule.
 class CapsuleNav extends StatelessWidget {
   const CapsuleNav({super.key, required this.onFunds, required this.onPlan, required this.onAdd});
   final VoidCallback onFunds, onPlan, onAdd;
@@ -310,7 +306,7 @@ class CapsuleNav extends StatelessWidget {
   Widget build(BuildContext context) {
     final s = Theme.of(context).colorScheme;
     final dark = s.brightness == Brightness.dark;
-    final big = MediaQuery.textScalerOf(context).scale(16) >= 24;
+    final big = bigText(context);
     Widget tab(IconData i, String l, VoidCallback? f, {bool sel = false}) => Semantics(
       button: true,
       selected: sel,
@@ -328,10 +324,10 @@ class CapsuleNav extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Icon(i, size: 24, color: sel ? hc(context).neelDeep : s.onSurfaceVariant),
+                Icon(i, size: 24, color: sel ? s.onPrimaryContainer : s.onSurfaceVariant),
                 if (!big && sel) ...[
                   const SizedBox(width: 6),
-                  ExcludeSemantics(child: Text(l, style: Theme.of(context).textTheme.labelLarge?.copyWith(color: sel ? hc(context).neelDeep : s.onSurfaceVariant, fontWeight: sel ? FontWeight.w600 : FontWeight.w500))),
+                  ExcludeSemantics(child: Text(l, style: Theme.of(context).textTheme.labelLarge?.copyWith(color: sel ? s.onPrimaryContainer : s.onSurfaceVariant, fontWeight: sel ? FontWeight.w600 : FontWeight.w500))),
                 ],
               ],
             ),
@@ -380,13 +376,4 @@ class CapsuleNav extends StatelessWidget {
       ),
     );
   }
-}
-
-/// Docked full-width capsule used on sheets.
-class DockedButton extends StatelessWidget {
-  const DockedButton({super.key, required this.label, required this.onPressed});
-  final String label;
-  final VoidCallback onPressed;
-  @override
-  Widget build(BuildContext context) => FilledButton(onPressed: onPressed, child: Text(label));
 }

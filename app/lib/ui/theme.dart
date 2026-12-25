@@ -1,51 +1,42 @@
-// Hisaab v2 design tokens (TVC-150). Drop-in for app/lib/ui/theme.dart.
-// Fonts: bundle Fraunces (variable, OFL) and Inter (OFL) under assets/fonts
-// and declare families 'Fraunces' and 'Inter' in pubspec.yaml.
+// Design tokens: near-black ground, one brass accent, plain Inter figures.
 import 'package:material_ui/material_ui.dart';
 
-/// The 6 named colours plus derived tints, light and dark.
+/// The visible name. The Android label in AndroidManifest.xml must match.
+const appName = 'Kept Money';
+
 @immutable
 class HisaabColors extends ThemeExtension<HisaabColors> {
   const HisaabColors({
     required this.gain,
     required this.loss,
-    required this.due,
-    required this.dueWash,
     required this.rule,
-    required this.neelWash,
-    required this.neelDeep,
+    required this.accentWash,
     required this.ramp,
   });
 
-  final Color gain, loss, due, dueWash, rule, neelWash, neelDeep;
+  final Color gain, loss, rule, accentWash;
 
-  /// Seven class colours for the stacked bar and dots only.
+  /// Asset class colours, largest class first: brass to bronze, then greys.
   final List<Color> ramp;
 
   static const light = HisaabColors(
     gain: Color(0xFF17703F),
     loss: Color(0xFFB3261E),
-    due: Color(0xFF8A5200),
-    dueWash: Color(0xFFFBF1E1),
-    rule: Color(0xFFDCDED9),
-    neelWash: Color(0xFFE9E9F7),
-    neelDeep: Color(0xFF262886),
+    rule: Color(0xFFE3E3E6),
+    accentWash: Color(0xFFF1E8D8),
     ramp: [
-      Color(0xFF3A3DB0), Color(0xFF5A5DC4), Color(0xFF7B7ED3), Color(0xFF9EA0E0),
-      Color(0xFFC0C1EC), Color(0xFF8A9099), Color(0xFFBCC0C6),
+      Color(0xFF5E4213), Color(0xFF83602A), Color(0xFFA9834A), Color(0xFFC7A876),
+      Color(0xFFDDCBA8), Color(0xFF7C7C82), Color(0xFFB4B4B9),
     ],
   );
   static const dark = HisaabColors(
-    gain: Color(0xFF62C98E),
-    loss: Color(0xFFFF8A7F),
-    due: Color(0xFFF2B45C),
-    dueWash: Color(0xFF2E2414),
-    rule: Color(0xFF2B3038),
-    neelWash: Color(0xFF23264A),
-    neelDeep: Color(0xFFC9CBFF),
+    gain: Color(0xFF7BD3A0),
+    loss: Color(0xFFFF8F80),
+    rule: Color(0xFF262629),
+    accentWash: Color(0xFF2A2419),
     ramp: [
-      Color(0xFFABAEFF), Color(0xFF8A8DE6), Color(0xFF6C6FC9), Color(0xFF5154A6),
-      Color(0xFF3C3E7D), Color(0xFFA3A9B3), Color(0xFF5F656E),
+      Color(0xFFF0D5A8), Color(0xFFCFAB74), Color(0xFFA88552), Color(0xFF82663D),
+      Color(0xFF604B2D), Color(0xFF9A9A9F), Color(0xFF5E5E64),
     ],
   );
 
@@ -58,11 +49,8 @@ class HisaabColors extends ThemeExtension<HisaabColors> {
       : HisaabColors(
           gain: Color.lerp(gain, other.gain, t)!,
           loss: Color.lerp(loss, other.loss, t)!,
-          due: Color.lerp(due, other.due, t)!,
-          dueWash: Color.lerp(dueWash, other.dueWash, t)!,
           rule: Color.lerp(rule, other.rule, t)!,
-          neelWash: Color.lerp(neelWash, other.neelWash, t)!,
-          neelDeep: Color.lerp(neelDeep, other.neelDeep, t)!,
+          accentWash: Color.lerp(accentWash, other.accentWash, t)!,
           ramp: [for (var i = 0; i < ramp.length; i++) Color.lerp(ramp[i], other.ramp[i], t)!],
         );
 }
@@ -78,33 +66,24 @@ abstract final class HisaabSize {
 const _tnum = [FontFeature.tabularFigures(), FontFeature.liningFigures()];
 
 TextTheme _text(Color ink) {
-  TextStyle d(double size, double line, double track, [double opsz = 144]) => TextStyle(
-    fontFamily: 'Fraunces',
-    fontVariations: [FontVariation('opsz', opsz), const FontVariation('wght', 500)],
-    fontSize: size,
-    height: line / size,
-    letterSpacing: size * track,
-    color: ink,
-    fontFeatures: _tnum,
-  );
-  TextStyle u(double size, double line, FontWeight w) => TextStyle(
+  TextStyle u(double size, double line, FontWeight w, [double track = 0]) => TextStyle(
     fontFamily: 'Inter',
     fontSize: size,
     height: line / size,
     fontWeight: w,
-    letterSpacing: 0, // Material's default tracking looks loose in Inter
+    letterSpacing: size * track, // 0 on text: Material's default tracking looks loose in Inter
     color: ink,
     fontFeatures: _tnum,
   );
   // Every slot is 16 sp or larger (mobile standard). Quieter text uses
   // onSurfaceVariant, never a smaller size.
   return TextTheme(
-    displayLarge: d(56, 64, -0.02), // Home total, Plan safe-to-spend
-    displayMedium: d(48, 56, -0.02),
-    displaySmall: d(44, 52, -0.02), // Portfolio check hero
-    headlineLarge: d(36, 42, -0.01, 48),
-    headlineMedium: d(32, 38, -0.01, 48), // flow page titles
-    headlineSmall: d(28, 34, -0.01, 48), // top bar titles, overlap %
+    displayLarge: u(56, 62, FontWeight.w500, -0.04),
+    displayMedium: u(48, 54, FontWeight.w500, -0.04),
+    displaySmall: u(44, 50, FontWeight.w500, -0.04),
+    headlineLarge: u(36, 42, FontWeight.w600, -0.03),
+    headlineMedium: u(30, 36, FontWeight.w600, -0.03),
+    headlineSmall: u(22, 28, FontWeight.w600, -0.02), // screen and section titles
     titleLarge: u(20, 28, FontWeight.w600), // section heads
     titleMedium: u(18, 26, FontWeight.w600),
     titleSmall: u(16, 24, FontWeight.w600),
@@ -122,45 +101,45 @@ ThemeData hisaabTheme(Brightness b) {
   final scheme = light
       ? const ColorScheme(
           brightness: Brightness.light,
-          primary: Color(0xFF3A3DB0), // Neel
+          primary: Color(0xFF6B4A14), // bronze
           onPrimary: Color(0xFFFFFFFF),
-          primaryContainer: Color(0xFFE9E9F7), // Neel wash
-          onPrimaryContainer: Color(0xFF3A3DB0),
-          secondary: Color(0xFF161A21),
-          onSecondary: Color(0xFFF4F5F2),
-          error: Color(0xFFB3261E), // Loss
+          primaryContainer: Color(0xFFF1E8D8),
+          onPrimaryContainer: Color(0xFF6B4A14),
+          secondary: Color(0xFF141416),
+          onSecondary: Color(0xFFF4F4F5),
+          error: Color(0xFFB3261E),
           onError: Color(0xFFFFFFFF),
           errorContainer: Color(0xFFFBE9E7),
           onErrorContainer: Color(0xFFB3261E),
-          surface: Color(0xFFF4F5F2), // Chalk
-          onSurface: Color(0xFF161A21), // Ink
-          onSurfaceVariant: Color(0xFF545A64), // Slate
-          surfaceContainerLowest: Color(0xFFFFFFFF), // Paper
+          surface: Color(0xFFF4F4F5),
+          onSurface: Color(0xFF141416),
+          onSurfaceVariant: Color(0xFF56565B),
+          surfaceContainerLowest: Color(0xFFFFFFFF),
           surfaceContainerLow: Color(0xFFFFFFFF),
           surfaceContainer: Color(0xFFFFFFFF),
-          outline: Color(0xFF545A64),
-          outlineVariant: Color(0xFFDCDED9), // Rule
+          outline: Color(0xFF77777C),
+          outlineVariant: Color(0xFFE3E3E6),
         )
       : const ColorScheme(
           brightness: Brightness.dark,
-          primary: Color(0xFFABAEFF),
-          onPrimary: Color(0xFF101317),
-          primaryContainer: Color(0xFF23264A),
-          onPrimaryContainer: Color(0xFFABAEFF),
-          secondary: Color(0xFFECEDEF),
-          onSecondary: Color(0xFF101317),
-          error: Color(0xFFFF8A7F),
-          onError: Color(0xFF101317),
+          primary: Color(0xFFF0D5A8), // brass
+          onPrimary: Color(0xFF1C150A),
+          primaryContainer: Color(0xFF2A2419),
+          onPrimaryContainer: Color(0xFFF0D5A8),
+          secondary: Color(0xFFF4F2EE),
+          onSecondary: Color(0xFF0A0A0B),
+          error: Color(0xFFFF8F80),
+          onError: Color(0xFF0A0A0B),
           errorContainer: Color(0xFF3A1D1B),
-          onErrorContainer: Color(0xFFFF8A7F),
-          surface: Color(0xFF101317),
-          onSurface: Color(0xFFECEDEF),
-          onSurfaceVariant: Color(0xFFA3A9B3),
-          surfaceContainerLowest: Color(0xFF181C22),
-          surfaceContainerLow: Color(0xFF181C22),
-          surfaceContainer: Color(0xFF181C22),
-          outline: Color(0xFFA3A9B3),
-          outlineVariant: Color(0xFF2B3038),
+          onErrorContainer: Color(0xFFFF8F80),
+          surface: Color(0xFF0A0A0B),
+          onSurface: Color(0xFFF4F2EE),
+          onSurfaceVariant: Color(0xFFA9A8AB),
+          surfaceContainerLowest: Color(0xFF161618),
+          surfaceContainerLow: Color(0xFF161618),
+          surfaceContainer: Color(0xFF161618),
+          outline: Color(0xFF8A898C),
+          outlineVariant: Color(0xFF262629),
         );
   final text = _text(scheme.onSurface);
   final cardShape = RoundedRectangleBorder(borderRadius: BorderRadius.circular(HisaabSize.rCard));

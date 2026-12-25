@@ -1,5 +1,5 @@
 name: hisaab
-description: "Hisaab: AI budget tracker"
+description: "Kept Money: total assets, funds and a daily plan"
 # The following line prevents the package from being accidentally published to
 # pub.dev using `flutter pub publish`. This is preferred for private packages.
 publish_to: 'none' # Remove this line if you wish to publish to pub.dev
@@ -68,9 +68,6 @@ dev_dependencies:
 # The following section is specific to Flutter packages.
 flutter:
   fonts:
-    - family: Fraunces
-      fonts:
-        - asset: assets/fonts/Fraunces.ttf
     - family: Inter
       fonts:
         - asset: assets/fonts/Inter.ttf

@@ -100,71 +100,54 @@ class _PlanScreenState extends State<PlanScreen> {
       child: Container(
         constraints: const BoxConstraints(minHeight: 64),
         padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 8),
-        decoration: k == 'edit-income' ? null : BoxDecoration(border: Border(top: BorderSide(color: hc(context).rule))),
         child: Row(children: [
           Expanded(child: Text(label, style: text.bodyLarge)),
           Text(value, style: text.bodyLarge?.copyWith(fontWeight: FontWeight.w600)),
-          const SizedBox(width: 8),
+          const SizedBox(width: 10),
           Icon(Icons.edit_outlined, size: 20, color: slate, semanticLabel: 'Edit $label'),
         ]),
       ),
     );
-    String f(Paise p) => formatInr(p);
     return Scaffold(
       appBar: AppBar(title: const Text('Plan')),
       body: ListView(
         padding: const EdgeInsets.only(bottom: 32),
         children: [
-          NotePanel(
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(22, 24, 18, 26),
-              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Row(children: [
-                  Expanded(
-                    child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                      Text(r.shortfall ? 'Short this month' : 'Safe to spend today', style: panelTheme.textTheme.bodyLarge),
-                      const SizedBox(height: 8),
-                      Money(f(r.safeToday), textKey: const Key('safeToday'), size: 68, color: Colors.white),
-                    ]),
-                  ),
-                  const SizedBox(width: 12),
-                  CycleRing(left: r.daysLeft, days: r.cycle.days),
-                ]),
-                const SizedBox(height: 14),
-                Text('${f(r.allowance)} for this pay cycle, $range. ${r.daysLeft} days left.', style: panelTheme.textTheme.bodyLarge),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(20, 12, 20, 0),
+            child: ArcGauge(
+              parts: [r.daysLeft],
+              total: r.cycle.days,
+              child: Column(children: [
+                Text(r.shortfall ? 'Short this month' : 'Safe to spend today', textAlign: TextAlign.center, style: text.bodyLarge?.copyWith(color: slate)),
+                const SizedBox(height: 4),
+                Money(formatInr(r.safeToday), textKey: const Key('safeToday'), size: 60, color: r.shortfall ? hc(context).loss : null),
+                const SizedBox(height: 6),
+                Text('${r.daysLeft} ${r.daysLeft == 1 ? 'day' : 'days'} left', style: text.bodyMedium?.copyWith(color: slate)),
               ]),
             ),
           ),
-          Padding(
-            padding: const EdgeInsets.fromLTRB(HisaabSize.gutter, 36, HisaabSize.gutter, 12),
-            child: Text('How we got there', style: text.headlineSmall?.copyWith(fontSize: 24)),
-          ),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 8),
-            child: Material(
-              color: scheme.surfaceContainerLowest,
-              borderRadius: BorderRadius.circular(HisaabSize.rSheet),
-              clipBehavior: Clip.antiAlias,
-              child: Column(children: [
-          row('Monthly income', f(_in.income), 'edit-income', () => _edit('income', 'Monthly income', _in.income, null, (s) => _set(_in.copyWith(income: _money(s))))),
-          row('Fixed payments', f(_in.fixed), 'edit-fixed', () => _edit('fixed', 'Fixed payments: EMIs, rent, RDs', _in.fixed, null, (s) => _set(_in.copyWith(fixed: _money(s))))),
-          row('Savings target', f(_in.savings), 'edit-savings', () => _edit('savings', 'Savings target', _in.savings, null, (s) => _set(_in.copyWith(savings: _money(s))))),
-          row('Payday', 'Day ${_in.payday}', 'edit-payday', () => _edit('payday', 'Payday (day of month)', null, _in.payday, (s) => _set(_in.copyWith(payday: (int.tryParse(s) ?? 1).clamp(1, 31))))),
-          Container(
-            constraints: const BoxConstraints(minHeight: 64),
-            padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 8),
-            color: hc(context).neelWash,
-            child: Row(children: [
-              Expanded(child: Text('For this cycle', style: text.bodyLarge?.copyWith(fontWeight: FontWeight.w700))),
-              Text(f(r.allowance), key: const Key('allowance'), style: text.titleLarge),
+          const SectionHead('This pay cycle'),
+          Panel(
+            padding: const EdgeInsets.symmetric(vertical: 8),
+            child: Column(children: [
+              row('Monthly income', formatInr(_in.income), 'edit-income', () => _edit('income', 'Monthly income', _in.income, null, (s) => _set(_in.copyWith(income: _money(s))))),
+              row('Fixed payments', formatInr(_in.fixed), 'edit-fixed', () => _edit('fixed', 'Fixed payments: EMIs, rent, RDs', _in.fixed, null, (s) => _set(_in.copyWith(fixed: _money(s))))),
+              row('Savings target', formatInr(_in.savings), 'edit-savings', () => _edit('savings', 'Savings target', _in.savings, null, (s) => _set(_in.copyWith(savings: _money(s))))),
+              row('Payday', 'Day ${_in.payday}', 'edit-payday', () => _edit('payday', 'Payday (day of month)', null, _in.payday, (s) => _set(_in.copyWith(payday: (int.tryParse(s) ?? 1).clamp(1, 31))))),
+              Divider(height: 17, indent: 22, endIndent: 22, color: hc(context).rule),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(22, 10, 22, 14),
+                child: Row(children: [
+                  Expanded(child: Text('Left to spend', style: text.titleMedium)),
+                  Text(formatInr(r.allowance), key: const Key('allowance'), style: text.headlineSmall?.copyWith(color: scheme.primary)),
+                ]),
+              ),
             ]),
           ),
-              ]),
-            ),
-          ),
           Padding(
-            padding: const EdgeInsets.fromLTRB(HisaabSize.gutter, 16, HisaabSize.gutter, 0),
-            child: Text('Arithmetic on the figures you typed. Not advice.', style: text.bodyMedium?.copyWith(color: slate)),
+            padding: const EdgeInsets.fromLTRB(24, 20, 24, 0),
+            child: Text('$range. Arithmetic on the figures you typed. Not advice.', style: text.bodyMedium?.copyWith(color: slate)),
           ),
         ],
       ),

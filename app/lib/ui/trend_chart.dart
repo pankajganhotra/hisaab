@@ -75,8 +75,10 @@ class _Line extends CustomPainter {
     final lo = pts.map((p) => p.net).reduce((a, b) => a < b ? a : b);
     final hi = pts.map((p) => p.net).reduce((a, b) => a > b ? a : b);
     final span = (hi - lo) == 0 ? 1 : (hi - lo);
+    // Placed by month, so a month without an entry keeps its width.
+    int m(int i) => int.parse(pts[i].month.substring(0, 4)) * 12 + int.parse(pts[i].month.substring(5));
     Offset at(int i) => Offset(
-      size.width * i / (pts.length - 1),
+      8 + (size.width - 20) * (m(i) - m(0)) / (m(pts.length - 1) - m(0)),
       size.height - 8 - (size.height - 20) * (pts[i].net - lo) / span,
     );
     double secant(int i) => (at(i + 1).dy - at(i).dy) / (at(i + 1).dx - at(i).dx);
@@ -97,13 +99,13 @@ class _Line extends CustomPainter {
     canvas.drawPath(
       Path.from(path)
         ..lineTo(end.dx, size.height)
-        ..lineTo(0, size.height)
+        ..lineTo(at(0).dx, size.height)
         ..close(),
       Paint()
         ..shader = LinearGradient(
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
-          colors: [color.withValues(alpha: .42), color.withValues(alpha: 0)],
+          colors: [color.withValues(alpha: .26), color.withValues(alpha: 0)],
         ).createShader(Offset.zero & size),
     );
     canvas.drawPath(
@@ -111,11 +113,11 @@ class _Line extends CustomPainter {
       Paint()
         ..color = color
         ..style = PaintingStyle.stroke
-        ..strokeWidth = 3
+        ..strokeWidth = 2.5
         ..strokeCap = StrokeCap.round,
     );
-    canvas.drawCircle(end, 11, Paint()..color = color.withValues(alpha: .3));
-    canvas.drawCircle(end, 5.5, Paint()..color = color);
+    canvas.drawCircle(end, 10, Paint()..color = color.withValues(alpha: .25));
+    canvas.drawCircle(end, 5, Paint()..color = color);
   }
 
   @override
