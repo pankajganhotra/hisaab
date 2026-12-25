@@ -1,11 +1,18 @@
 import 'package:local_auth/local_auth.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'theme.dart';
+import 'widgets.dart';
+
 /// Fingerprint/face, with the phone's PIN or pattern as fallback. Re-locks when the app leaves the foreground.
 class LockGate extends StatefulWidget {
   const LockGate({super.key, required this.child, this.auth});
   final Widget child;
   final LocalAuthentication? auth;
+
+  /// Lock now, from a screen inside the gate. No prompt until the user taps Unlock.
+  static void lockNow(BuildContext context) =>
+      context.findAncestorStateOfType<_LockGateState>()?._lock();
 
   @override
   State<LockGate> createState() => _LockGateState();
@@ -41,6 +48,8 @@ class _LockGateState extends State<LockGate> with WidgetsBindingObserver {
     }
   }
 
+  void _lock() => setState(() => _unlocked = false);
+
   Future<void> _unlock() async {
     if (_busy) return;
     _busy = true;
@@ -60,16 +69,50 @@ class _LockGateState extends State<LockGate> with WidgetsBindingObserver {
   @override
   Widget build(BuildContext context) {
     if (_unlocked) return widget.child;
+    final text = Theme.of(context).textTheme;
     return Scaffold(
-      body: Center(
+      body: SafeArea(
         child: Column(
-          mainAxisSize: MainAxisSize.min,
           children: [
-            const Icon(Icons.lock_outline, size: 48),
-            const SizedBox(height: 16),
-            const Text('Hisaab is locked'),
-            const SizedBox(height: 16),
-            FilledButton(onPressed: _unlock, child: const Text('Unlock')),
+            Expanded(
+              child: Stack(
+                alignment: Alignment.center,
+                children: [
+                  LayoutBuilder(
+                    builder: (_, b) => Guilloche(cx: b.maxWidth / 2, cy: b.maxHeight / 2 - 30, radius: 175, rings: 5, height: 480),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: HisaabSize.gutter),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          'Hisaab',
+                          style: text.displayLarge?.copyWith(
+                            fontSize: 52,
+                            height: 1.1,
+                            fontVariations: const [FontVariation('opsz', 72), FontVariation('wght', 600)],
+                          ),
+                        ),
+                        const SizedBox(height: 10),
+                        ConstrainedBox(
+                          constraints: const BoxConstraints(maxWidth: 300),
+                          child: Text(
+                            'Locked. Use your fingerprint, face or phone PIN to open your figures.',
+                            textAlign: TextAlign.center,
+                            style: text.bodyLarge?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(HisaabSize.gutter, 0, HisaabSize.gutter, 20),
+              child: FilledButton(onPressed: _unlock, child: const Text('Unlock')),
+            ),
           ],
         ),
       ),

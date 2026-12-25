@@ -24,10 +24,21 @@ enum AddKind {
   final String accountKind;
 }
 
+class LoanLine {
+  const LoanLine(this.name, this.outstanding, this.emi);
+  final String name;
+  final Paise outstanding;
+  final Paise? emi;
+}
+
 class HomeData {
-  const HomeData(this.worth, this.trend);
+  const HomeData(this.worth, this.trend, [this.entries = 0, this.loans = const []]);
   final NetWorth worth;
   final List<SnapshotPoint> trend;
+
+  /// Rows the user typed (assets and loans).
+  final int entries;
+  final List<LoanLine> loans;
 }
 
 class HisaabRepo {
@@ -180,6 +191,12 @@ class HisaabRepo {
     }
     by[monthKey(today)] = w.net;
     final trend = [for (final e in by.entries) SnapshotPoint(e.key, e.value)];
-    return HomeData(w, trend);
+    final ls = await db.select(db.liabilities).get();
+    final n = (await db.select(db.holdings).get()).length + ls.length;
+    final loans = [
+      for (final l in ls)
+        LoanLine(l.name, l.manualOutstandingPaise ?? l.principalPaise, l.emiPaise > 0 ? l.emiPaise : null),
+    ];
+    return HomeData(w, trend, n, loans);
   }
 }

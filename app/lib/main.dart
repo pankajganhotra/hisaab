@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'db/database.dart';
 import 'db/repo.dart';
 import 'plan_screen.dart';
+import 'plan_store.dart';
 import 'ui/home_screen.dart';
 import 'ui/lock_gate.dart';
 import 'ui/theme.dart';
@@ -44,5 +45,5 @@ class _HisaabAppState extends State<HisaabApp> {
   );
 }
 
-Route<void> planRoute() =>
-    MaterialPageRoute(builder: (_) => const PlanScreen());
+Route<void> planRoute({PlanStore store = const SecurePlanStore(), DateTime? today}) =>
+    MaterialPageRoute(builder: (_) => PlanScreen(store: store, today: today));
