@@ -73,8 +73,6 @@ abstract final class HisaabSize {
   static const gutter = 20.0, sectionGap = 32.0, rowMin = 56.0, touch = 48.0, button = 56.0;
   static const rInput = 10.0, rCard = 16.0, rSheet = 32.0, rFab = 18.0;
   static const topBar = 56.0, navBar = 80.0, tabBar = 48.0, tabIndicator = 3.0;
-  // The double rule under the net worth total: two 2 dp Neel lines, 3 dp apart.
-  static const doubleRuleLine = 2.0, doubleRuleGap = 3.0;
 }
 
 const _tnum = [FontFeature.tabularFigures(), FontFeature.liningFigures()];
@@ -94,6 +92,7 @@ TextTheme _text(Color ink) {
     fontSize: size,
     height: line / size,
     fontWeight: w,
+    letterSpacing: 0, // Material's default tracking looks loose in Inter
     color: ink,
     fontFeatures: _tnum,
   );

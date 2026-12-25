@@ -163,20 +163,63 @@ class _GuillocheState extends State<Guilloche> {
   }
 }
 
-/// 2 dp, 3 dp gap, 2 dp Neel lines. Draws left to right once unless motion is off.
-class DoubleRule extends StatelessWidget {
-  const DoubleRule({super.key});
+/// The dark theme, used on the indigo panel in both light and dark mode.
+final panelTheme = hisaabTheme(Brightness.dark);
+const panelGradient = LinearGradient(
+  begin: Alignment.topLeft,
+  end: Alignment.bottomRight,
+  colors: [Color(0xFF383BA8), Color(0xFF1B1D5C), Color(0xFF14153F)],
+  stops: [0, .62, 1],
+);
+
+/// The engraved indigo panel that carries the one figure a screen is about.
+class NotePanel extends StatelessWidget {
+  const NotePanel({super.key, required this.child});
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => Container(
+    margin: const EdgeInsets.fromLTRB(8, 8, 8, 0),
+    clipBehavior: Clip.antiAlias,
+    decoration: BoxDecoration(gradient: panelGradient, borderRadius: BorderRadius.circular(36)),
+    child: Theme(
+      data: panelTheme,
+      child: Material(
+        type: MaterialType.transparency,
+        child: Stack(children: [
+          const Positioned.fill(child: Guilloche(cx: 312, cy: 96, radius: 170)),
+          child,
+        ]),
+      ),
+    ),
+  );
+}
+
+/// Days left in the pay cycle: the ring empties as payday gets closer.
+class CycleRing extends StatelessWidget {
+  const CycleRing({super.key, required this.left, required this.days});
+  final int left, days;
+
   @override
   Widget build(BuildContext context) {
-    final line = Container(height: HisaabSize.doubleRuleLine, color: Theme.of(context).colorScheme.primary);
-    final rule = Column(children: [line, const SizedBox(height: HisaabSize.doubleRuleGap), line]);
-    if (MediaQuery.disableAnimationsOf(context)) return rule;
-    return TweenAnimationBuilder<double>(
-      tween: Tween(begin: 0, end: 1),
-      duration: const Duration(milliseconds: 750),
-      curve: const Interval(1 / 3, 1, curve: Curves.easeOutExpo),
-      builder: (_, v, c) => Align(alignment: Alignment.centerLeft, widthFactor: 1, child: FractionallySizedBox(widthFactor: v, child: c)),
-      child: rule,
+    final s = Theme.of(context).colorScheme;
+    return ExcludeSemantics(
+      child: SizedBox.square(
+        dimension: 80,
+        child: Stack(alignment: Alignment.center, children: [
+          SizedBox.square(
+            dimension: 72,
+            child: CircularProgressIndicator(
+              value: left / days,
+              strokeWidth: 7,
+              strokeCap: StrokeCap.round,
+              color: s.primary,
+              backgroundColor: s.primary.withValues(alpha: .18),
+            ),
+          ),
+          Text('$left', textScaler: TextScaler.noScaling, style: Theme.of(context).textTheme.titleLarge?.copyWith(fontSize: 24)),
+        ]),
+      ),
     );
   }
 }
