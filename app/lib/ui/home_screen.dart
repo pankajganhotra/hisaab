@@ -84,6 +84,8 @@ class _HomeScreenState extends State<HomeScreen> {
     final text = Theme.of(context).textTheme;
     final scheme = Theme.of(context).colorScheme;
     final c = hc(context);
+    final panel = panelTheme.textTheme;
+    final pc = panelTheme.extension<HisaabColors>()!;
     final slate = scheme.onSurfaceVariant;
     final big = MediaQuery.textScalerOf(context).scale(16) >= 24;
     return Scaffold(
@@ -103,15 +105,12 @@ class _HomeScreenState extends State<HomeScreen> {
             Color dot(int i) => ramp[i < 5 ? i : (i == 5 ? 5 : 6)];
             String pct(int v) => '${(v * 100 / total).round()}%';
 
-            Widget sumLine(String label, Widget value) => Padding(
-              padding: const EdgeInsets.symmetric(vertical: 3),
-              child: big
-                  ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Text(label, style: text.bodyLarge?.copyWith(color: slate)), value])
-                  : Row(children: [Expanded(child: Text(label, style: text.bodyLarge?.copyWith(color: slate))), value]),
-            );
-            Widget sum(String label, String v, Key k, {bool minus = false}) => sumLine(
-              label,
-              Text(minus ? '− $v' : v, key: k, style: text.bodyLarge?.copyWith(fontWeight: FontWeight.w500)),
+            Widget sum(String label, String v, Key k) => Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(label, style: panel.bodyMedium?.copyWith(color: panelTheme.colorScheme.onSurfaceVariant)),
+                Text(v, key: k, style: panel.titleMedium),
+              ],
             );
 
             Widget bigClass(MapEntry<AssetClass, int> e, int i) => Column(
@@ -131,67 +130,56 @@ class _HomeScreenState extends State<HomeScreen> {
             return ListView(
               padding: EdgeInsets.only(bottom: big ? 24 : 112),
               children: [
-                SizedBox(
-                  height: HisaabSize.topBar,
+                NotePanel(
                   child: Padding(
-                    padding: const EdgeInsets.only(left: HisaabSize.gutter, right: 8),
-                    child: Row(children: [
-                      Expanded(child: Text('Hisaab', style: text.headlineSmall?.copyWith(fontSize: 22, fontVariations: const [FontVariation('opsz', 48), FontVariation('wght', 600)]))),
-                      IconButton(
-                        tooltip: 'Lock now',
-                        iconSize: 24,
-                        constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
-                        icon: const Icon(Icons.lock_outline),
-                        onPressed: () => LockGate.lockNow(context),
-                      ),
-                    ]),
-                  ),
-                ),
-                Stack(
-                  children: [
-                    const Positioned(left: 0, right: 0, top: -70, height: 380, child: Guilloche(cx: 290, cy: 215, radius: 150)),
-                    Padding(
-                      padding: const EdgeInsets.fromLTRB(HisaabSize.gutter, 8, HisaabSize.gutter, 4),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text('Net worth on ${_today.day} ${_months[_today.month - 1]}', style: text.bodyLarge?.copyWith(color: slate, fontWeight: FontWeight.w500)),
-                          const SizedBox(height: 14),
-                          sum('You own', formatInr(w.assets), const Key('own')),
-                          sum('You owe', formatInr(w.liabilities), const Key('owe'), minus: true),
-                          const SizedBox(height: 8),
-                          Container(height: 1, color: scheme.onSurface),
-                          const SizedBox(height: 10),
-                          Semantics(
-                            label: summary,
-                            excludeSemantics: true,
-                            child: Money(formatInr(w.net), textKey: const Key('netWorth'), size: 70),
+                    padding: const EdgeInsets.fromLTRB(22, 10, 22, 24),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(children: [
+                          Expanded(child: Text('Hisaab', style: panel.headlineSmall?.copyWith(fontSize: 22, fontVariations: const [FontVariation('opsz', 48), FontVariation('wght', 600)]))),
+                          IconButton(
+                            tooltip: 'Lock now',
+                            constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
+                            icon: const Icon(Icons.lock_outline),
+                            onPressed: () => LockGate.lockNow(context),
                           ),
-                          const SizedBox(height: 12),
-                          const DoubleRule(),
-                          const SizedBox(height: 12),
-                          if (change != null)
-                            Row(children: [
-                              Icon(change >= 0 ? Icons.arrow_upward : Icons.arrow_downward, size: 18, color: change >= 0 ? c.gain : c.loss),
-                              const SizedBox(width: 4),
-                              Flexible(
-                                child: Text(
-                                  '${formatInr(change.abs())} since $prevMonth',
-                                  key: const Key('change'),
-                                  style: text.bodyLarge?.copyWith(color: change >= 0 ? c.gain : c.loss, fontWeight: FontWeight.w600),
-                                ),
+                        ]),
+                        const SizedBox(height: 14),
+                        Text('Net worth on ${_today.day} ${_months[_today.month - 1]}', style: panel.bodyLarge),
+                        const SizedBox(height: 6),
+                        Semantics(
+                          label: summary,
+                          excludeSemantics: true,
+                          child: Money(formatInr(w.net), textKey: const Key('netWorth'), size: 68, color: Colors.white),
+                        ),
+                        if (change != null) ...[
+                          const SizedBox(height: 10),
+                          Row(children: [
+                            Icon(change >= 0 ? Icons.arrow_upward : Icons.arrow_downward, size: 18, color: change >= 0 ? pc.gain : pc.loss),
+                            const SizedBox(width: 4),
+                            Flexible(
+                              child: Text(
+                                '${formatInr(change.abs())} since $prevMonth',
+                                key: const Key('change'),
+                                style: panel.bodyLarge?.copyWith(color: change >= 0 ? pc.gain : pc.loss, fontWeight: FontWeight.w600),
                               ),
-                            ]),
-                          const SizedBox(height: 14),
-                          Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                            Icon(Icons.shield_outlined, size: 22, color: slate),
-                            const SizedBox(width: 10),
-                            Expanded(child: Text('From ${d.entries} entries you typed. Nothing leaves this phone.', style: text.bodyLarge)),
+                            ),
                           ]),
                         ],
-                      ),
+                        const SizedBox(height: 14),
+                        SizedBox(
+                          height: 150,
+                          child: TrendChart(points: d.trend, color: panelTheme.colorScheme.primary, labelStyle: panel.bodyMedium!.copyWith(color: panelTheme.colorScheme.onSurfaceVariant)),
+                        ),
+                        const SizedBox(height: 20),
+                        Wrap(spacing: 40, runSpacing: 12, children: [
+                          sum('You own', formatInr(w.assets), const Key('own')),
+                          sum('You owe', '− ${formatInr(w.liabilities)}', const Key('owe')),
+                        ]),
+                      ],
                     ),
-                  ],
+                  ),
                 ),
                 FutureBuilder<PlanInputs?>(
                   future: _plan,
@@ -199,63 +187,33 @@ class _HomeScreenState extends State<HomeScreen> {
                     final p = ps.data;
                     if (ps.connectionState != ConnectionState.done) return const SizedBox();
                     if (p == null || !p.isSet) {
-                      return InkWell(
-                        onTap: _openPlan,
-                        child: Container(
-                          constraints: const BoxConstraints(minHeight: HisaabSize.rowMin),
-                          margin: const EdgeInsets.only(top: 28),
-                          padding: const EdgeInsets.symmetric(horizontal: HisaabSize.gutter, vertical: 10),
-                          decoration: BoxDecoration(border: Border.symmetric(horizontal: BorderSide(color: c.rule))),
-                          child: Row(children: [
-                            Expanded(child: Text('Set up your plan to see what you can spend each day', style: text.bodyLarge)),
-                            Icon(Icons.chevron_right, color: slate),
-                          ]),
-                        ),
+                      return _card(
+                        scheme,
+                        Row(children: [
+                          Expanded(child: Text('Set up your plan to see what you can spend each day', style: text.bodyLarge)),
+                          Icon(Icons.chevron_right, color: slate),
+                        ]),
                       );
                     }
                     final r = computePlan(p, _today);
-                    return Padding(
-                      padding: const EdgeInsets.fromLTRB(12, 28, 12, 0),
-                      child: Material(
-                        color: c.neelWash,
-                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(HisaabSize.rSheet)),
-                        child: InkWell(
-                          key: const Key('safePanel'),
-                          customBorder: RoundedRectangleBorder(borderRadius: BorderRadius.circular(HisaabSize.rSheet)),
-                          onTap: _openPlan,
-                          child: Padding(
-                            padding: const EdgeInsets.fromLTRB(24, 22, 20, 22),
-                            child: Row(children: [
-                              Expanded(
-                                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                                  Text('Safe to spend today', style: text.bodyLarge?.copyWith(color: c.neelDeep, fontWeight: FontWeight.w600)),
-                                  const SizedBox(height: 4),
-                                  Money(formatInr(r.safeToday), size: 46, color: c.neelDeep),
-                                  const SizedBox(height: 4),
-                                  Text('${formatInr(r.allowance)} for this pay cycle, ${r.daysLeft} days left', style: text.bodyLarge),
-                                ]),
-                              ),
-                              const SizedBox(width: 12),
-                              Container(
-                                width: 48,
-                                height: 48,
-                                decoration: BoxDecoration(color: scheme.surfaceContainerLowest, shape: BoxShape.circle),
-                                child: Icon(Icons.chevron_right, color: scheme.primary),
-                              ),
-                            ]),
-                          ),
+                    return _card(
+                      scheme,
+                      key: const Key('safePanel'),
+                      Row(children: [
+                        Expanded(
+                          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                            Text('Safe to spend today', style: text.bodyLarge),
+                            const SizedBox(height: 4),
+                            Money(formatInr(r.safeToday), size: 44, color: c.neelDeep),
+                            const SizedBox(height: 4),
+                            Text('${formatInr(r.allowance)} for this pay cycle, ${r.daysLeft} days left', style: text.bodyMedium?.copyWith(color: slate)),
+                          ]),
                         ),
-                      ),
+                        const SizedBox(width: 12),
+                        CycleRing(left: r.daysLeft, days: r.cycle.days),
+                      ]),
                     );
                   },
-                ),
-                _section(text, slate, 'This year', 'Jan to Dec'),
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: HisaabSize.gutter),
-                  child: SizedBox(
-                    height: 150,
-                    child: TrendChart(points: d.trend, color: scheme.primary, labelStyle: text.bodyMedium!),
-                  ),
                 ),
                 _section(text, slate, 'What you own', formatInr(w.assets)),
                 if (rows.isEmpty)
@@ -300,6 +258,10 @@ class _HomeScreenState extends State<HomeScreen> {
                     ),
                   Container(height: 1, color: c.rule),
                 ],
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(HisaabSize.gutter, 32, HisaabSize.gutter, 0),
+                  child: Text('From ${d.entries} entries you typed. Nothing leaves this phone.', style: text.bodyMedium?.copyWith(color: slate)),
+                ),
                 if (big) Padding(padding: const EdgeInsets.fromLTRB(16, 24, 16, 0), child: _nav()),
               ],
             );
@@ -313,6 +275,20 @@ class _HomeScreenState extends State<HomeScreen> {
           : Padding(padding: const EdgeInsets.fromLTRB(16, 0, 16, 4), child: _nav()),
     );
   }
+
+  Widget _card(ColorScheme scheme, Widget child, {Key? key}) => Padding(
+    padding: const EdgeInsets.fromLTRB(8, 8, 8, 0),
+    child: Material(
+      color: scheme.surfaceContainerLowest,
+      borderRadius: BorderRadius.circular(HisaabSize.rSheet),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        key: key,
+        onTap: _openPlan,
+        child: Padding(padding: const EdgeInsets.fromLTRB(22, 20, 18, 20), child: child),
+      ),
+    ),
+  );
 
   Widget _nav() => CapsuleNav(onFunds: _funds, onPlan: _openPlan, onAdd: _add);
 

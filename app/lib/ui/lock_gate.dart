@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart' show SystemUiOverlayStyle;
 import 'package:local_auth/local_auth.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -69,9 +70,15 @@ class _LockGateState extends State<LockGate> with WidgetsBindingObserver {
   @override
   Widget build(BuildContext context) {
     if (_unlocked) return widget.child;
-    final text = Theme.of(context).textTheme;
-    return Scaffold(
-      body: SafeArea(
+    final text = panelTheme.textTheme;
+    return Theme(
+      data: panelTheme,
+      child: AnnotatedRegion<SystemUiOverlayStyle>(
+        value: SystemUiOverlayStyle.light,
+        child: Scaffold(
+      body: DecoratedBox(
+        decoration: const BoxDecoration(gradient: panelGradient),
+        child: SafeArea(
         child: Column(
           children: [
             Expanded(
@@ -100,7 +107,7 @@ class _LockGateState extends State<LockGate> with WidgetsBindingObserver {
                           child: Text(
                             'Locked. Use your fingerprint, face or phone PIN to open your figures.',
                             textAlign: TextAlign.center,
-                            style: text.bodyLarge?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant),
+                            style: text.bodyLarge?.copyWith(color: panelTheme.colorScheme.onSurface),
                           ),
                         ),
                       ],
@@ -114,6 +121,9 @@ class _LockGateState extends State<LockGate> with WidgetsBindingObserver {
               child: FilledButton(onPressed: _unlock, child: const Text('Unlock')),
             ),
           ],
+        ),
+      ),
+      ),
         ),
       ),
     );
