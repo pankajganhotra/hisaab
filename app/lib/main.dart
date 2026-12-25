@@ -28,7 +28,8 @@ class _HisaabAppState extends State<HisaabApp> {
   @override
   void initState() {
     super.initState();
-    loadLook();
+    // After the first frame: storage must not slow the launch, and the lock screen is always dark.
+    WidgetsBinding.instance.addPostFrameCallback((_) => loadLook());
   }
 
   @override
