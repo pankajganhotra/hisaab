@@ -57,7 +57,7 @@ void main() {
       await repo.addAsset(
         kind: AddKind.property,
         name: 'Flat, Pune',
-        value: 4000000 * r,
+        value: 4400000 * r,
       );
       await repo.addAsset(kind: AddKind.epf, name: 'EPF', value: 1890200 * r);
       await repo.addAsset(
@@ -108,7 +108,7 @@ void main() {
     final repo = await seed(t);
     debugDisableShadows = false;
     await t.binding.setSurfaceSize(Size(390, height));
-    t.view.devicePixelRatio = 2;
+    t.view.devicePixelRatio = 3;
     await t.pumpWidget(
       MaterialApp(
         debugShowCheckedModeBanner: false,
@@ -124,6 +124,12 @@ void main() {
     );
     await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 300)));
     await t.pump(const Duration(milliseconds: 500));
+    await t.pumpAndSettle();
+    // Home recounts once the day's prices are in.
+    for (var i = 0; i < 6; i++) {
+      await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 60)));
+      await t.pump();
+    }
     await t.pumpAndSettle();
     if (after != null) await after(t);
     await expectLater(find.byType(MaterialApp), matchesGoldenFile('shots/$name.png'));

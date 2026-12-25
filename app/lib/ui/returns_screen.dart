@@ -100,9 +100,10 @@ class _Bars extends StatelessWidget {
         FittedBox(child: Text(whole(v), style: text.titleMedium)),
         const SizedBox(height: 8),
         Container(
-          height: (150 * v / top).clamp(4, 150).toDouble(),
+          width: 76,
+          height: (170 * v / top).clamp(4, 170).toDouble(),
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(18),
+            borderRadius: BorderRadius.circular(22),
             gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [a, b]),
           ),
         ),

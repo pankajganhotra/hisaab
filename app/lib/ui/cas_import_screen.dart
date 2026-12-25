@@ -104,7 +104,7 @@ class _CasImportScreenState extends State<CasImportScreen> {
       const SizedBox(height: 24),
       Panel(
         child: Column(children: [
-          step(1, 'Ask for your statement', Text('Request the detailed Consolidated Account Statement (CAS) from CAMS or KFintech. It arrives by e-mail.', style: text.bodyMedium?.copyWith(color: slate))),
+          step(1, 'Ask for your statement', Text('Request the detailed Consolidated Account Statement (CAS) from CAMS or KFintech. It arrives by email.', style: text.bodyMedium?.copyWith(color: slate))),
           const SizedBox(height: 26),
           step(2, 'Choose the PDF', Padding(
             padding: const EdgeInsets.only(top: 8),

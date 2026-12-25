@@ -168,12 +168,24 @@ class SectionHead extends StatelessWidget {
     final t = Theme.of(context);
     return Padding(
       padding: const EdgeInsets.fromLTRB(HisaabSize.gutter + 4, 40, HisaabSize.gutter + 4, 12),
-      child: Wrap(alignment: WrapAlignment.spaceBetween, crossAxisAlignment: WrapCrossAlignment.end, spacing: 16, children: [
+      child: SplitLine(
         Text(title, style: t.textTheme.headlineSmall),
-        if (trailing != null) Text(trailing!, style: t.textTheme.bodyLarge?.copyWith(color: t.colorScheme.onSurfaceVariant)),
-      ]),
+        Text(trailing ?? '', style: t.textTheme.bodyLarge?.copyWith(color: t.colorScheme.onSurfaceVariant)),
+      ),
     );
   }
+}
+
+/// Words on the left, figure on the right; wraps to two lines at large text.
+class SplitLine extends StatelessWidget {
+  const SplitLine(this.left, this.right, {super.key});
+  final Widget left, right;
+
+  @override
+  Widget build(BuildContext context) => SizedBox(
+    width: double.infinity,
+    child: Wrap(alignment: WrapAlignment.spaceBetween, crossAxisAlignment: WrapCrossAlignment.center, spacing: 16, children: [left, right]),
+  );
 }
 
 /// A label over its figure. Figures sit side by side, or stack at large text.
@@ -246,7 +258,10 @@ class MoneyRow extends StatelessWidget {
     final quiet = text.bodyMedium?.copyWith(color: t.colorScheme.onSurfaceVariant);
     final big = bigText(context);
     final left = Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      Text(name, maxLines: 2, overflow: TextOverflow.ellipsis, style: text.bodyLarge?.copyWith(fontWeight: FontWeight.w500, height: 1.35)),
+      Row(mainAxisSize: MainAxisSize.min, children: [
+        Flexible(child: Text(name, maxLines: 2, overflow: TextOverflow.ellipsis, style: text.bodyLarge?.copyWith(fontWeight: FontWeight.w500, height: 1.35))),
+        if (onTap != null) Icon(Icons.chevron_right, size: 20, color: t.colorScheme.onSurfaceVariant),
+      ]),
       if (sub != null) Text(sub!, style: quiet),
     ]);
     final right = Column(crossAxisAlignment: big ? CrossAxisAlignment.start : CrossAxisAlignment.end, children: [
@@ -260,11 +275,12 @@ class MoneyRow extends StatelessWidget {
             height: 44,
             margin: const EdgeInsets.only(right: 14),
             decoration: BoxDecoration(shape: BoxShape.circle, color: (tint ?? t.colorScheme.primary).withValues(alpha: .16)),
-            child: Icon(icon, size: 22, color: Color.lerp(tint ?? t.colorScheme.primary, t.colorScheme.onSurface, .25)),
+            child: Icon(icon, size: 22, color: Color.lerp(tint ?? t.colorScheme.primary, t.colorScheme.onSurface, .5)),
           );
     return InkWell(
       onTap: onTap,
       child: Container(
+        width: double.infinity,
         constraints: const BoxConstraints(minHeight: 68),
         padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 10),
         child: big
@@ -274,7 +290,6 @@ class MoneyRow extends StatelessWidget {
                 Expanded(child: left),
                 const SizedBox(width: 12),
                 right,
-                if (onTap != null) Padding(padding: const EdgeInsets.only(left: 4), child: Icon(Icons.chevron_right, size: 20, color: t.colorScheme.onSurfaceVariant)),
               ]),
       ),
     );

@@ -53,7 +53,7 @@ class FundScreen extends StatelessWidget {
             const SizedBox(height: 28),
             Panel(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text('Price per unit when you transacted, and now', style: text.bodyLarge?.copyWith(color: slate)),
+                Text('Unit price on your transaction days', style: text.bodyLarge?.copyWith(color: slate)),
                 const SizedBox(height: 16),
                 SizedBox(
                   height: 170,
@@ -73,7 +73,7 @@ class FundScreen extends StatelessWidget {
                 StatRow([Stat('Put in', whole(r.put!)), Stat('Yearly return', r.xirr == null ? 'Too early' : '${(r.xirr! * 100).toStringAsFixed(1)}%')]),
                 const SizedBox(height: 18),
               ],
-              StatRow([Stat('Units', (p.unitsMilli / 1000).toStringAsFixed(3)), Stat('Price per unit', '₹${(p.navE4 / 10000).toStringAsFixed(2)}')]),
+              StatRow([Stat('Units', '${formatInr(p.unitsMilli ~/ 1000 * 100).substring(1)}.${'${p.unitsMilli % 1000}'.padLeft(3, '0')}'), Stat('Price per unit', '₹${(p.navE4 / 10000).toStringAsFixed(2)}')]),
             ]),
           ),
           if (r.put == null)
