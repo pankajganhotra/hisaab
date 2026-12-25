@@ -168,7 +168,7 @@ class SectionHead extends StatelessWidget {
     final t = Theme.of(context);
     return Padding(
       padding: const EdgeInsets.fromLTRB(HisaabSize.gutter + 4, 40, HisaabSize.gutter + 4, 12),
-      child: SplitLine(
+      child: EdgePair(
         Text(title, style: t.textTheme.headlineSmall),
         Text(trailing ?? '', style: t.textTheme.bodyLarge?.copyWith(color: t.colorScheme.onSurfaceVariant)),
       ),
@@ -177,8 +177,8 @@ class SectionHead extends StatelessWidget {
 }
 
 /// Words on the left, figure on the right; wraps to two lines at large text.
-class SplitLine extends StatelessWidget {
-  const SplitLine(this.left, this.right, {super.key});
+class EdgePair extends StatelessWidget {
+  const EdgePair(this.left, this.right, {super.key});
   final Widget left, right;
 
   @override

@@ -222,14 +222,14 @@ class _HomeScreenState extends State<HomeScreen> {
                       child: TrendChart(points: d.trend, color: scheme.primary, labelStyle: text.bodyMedium!.copyWith(color: slate)),
                     ),
                     Divider(height: 36, color: c.rule),
-                    SplitLine(
+                    EdgePair(
                       Text('You owe', style: text.bodyLarge),
                       Text('− ${whole(w.liabilities)}', key: const Key('owe'), style: text.titleMedium),
                     ),
                     for (final l in d.loans)
                       Padding(
                         padding: const EdgeInsets.only(top: 8),
-                        child: SplitLine(
+                        child: EdgePair(
                           Text(l.emi == null ? l.name : '${l.name}, ${whole(l.emi!)} a month', style: text.bodyMedium?.copyWith(color: slate)),
                           Text(whole(l.outstanding), style: text.bodyMedium?.copyWith(color: slate)),
                         ),
