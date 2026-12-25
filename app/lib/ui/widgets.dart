@@ -258,11 +258,12 @@ class MoneyRow extends StatelessWidget {
     final quiet = text.bodyMedium?.copyWith(color: t.colorScheme.onSurfaceVariant);
     final big = bigText(context);
     final left = Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      Row(mainAxisSize: MainAxisSize.min, children: [
-        Flexible(child: Text(name, maxLines: 2, overflow: TextOverflow.ellipsis, style: text.bodyLarge?.copyWith(fontWeight: FontWeight.w500, height: 1.35))),
-        if (onTap != null) Icon(Icons.chevron_right, size: 20, color: t.colorScheme.onSurfaceVariant),
-      ]),
-      if (sub != null) Text(sub!, style: quiet),
+      Text(name, maxLines: 2, overflow: TextOverflow.ellipsis, style: text.bodyLarge?.copyWith(fontWeight: FontWeight.w500, height: 1.35)),
+      if (sub != null)
+        Row(mainAxisSize: MainAxisSize.min, children: [
+          Flexible(child: Text(sub!, style: quiet)),
+          if (onTap != null) Icon(Icons.chevron_right, size: 20, color: t.colorScheme.onSurfaceVariant),
+        ]),
     ]);
     final right = Column(crossAxisAlignment: big ? CrossAxisAlignment.start : CrossAxisAlignment.end, children: [
       Text(value, style: text.bodyLarge?.copyWith(fontWeight: FontWeight.w600, height: 1.35)),
