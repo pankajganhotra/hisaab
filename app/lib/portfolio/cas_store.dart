@@ -66,6 +66,16 @@ class NavFeed {
 
   Future<File> _file() async => File(p.join((await getApplicationSupportDirectory()).path, 'amfi_nav.txt'));
 
+  /// The prices already on the phone; never touches the network.
+  Future<Map<String, AmfiNav>> cached() async {
+    try {
+      final f = await _file();
+      return f.existsSync() ? parseAmfiNav(await f.readAsString()) : const {};
+    } catch (_) {
+      return const {};
+    }
+  }
+
   Future<({Map<String, AmfiNav> navs, bool offline})> load({http.Client? client}) async {
     final f = await _file();
     final fresh = f.existsSync() && DateTime.now().difference(f.lastModifiedSync()) < const Duration(hours: 20);

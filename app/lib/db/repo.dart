@@ -2,7 +2,9 @@ import 'dart:convert';
 
 import 'package:drift/drift.dart';
 import 'package:hisaab_engine/hisaab_engine.dart';
+import 'package:hisaab_portfolio/hisaab_portfolio.dart';
 
+import '../portfolio/cas_store.dart';
 import 'database.dart';
 
 /// Everything the add sheet can create. Value is the current worth, in paise.
@@ -42,7 +44,10 @@ class HomeData {
 }
 
 class HisaabRepo {
-  HisaabRepo(this.db);
+  HisaabRepo(this.db, [this.cachedNavs]);
+
+  /// Fund prices already on the phone. Without them, funds count at their statement price.
+  final Future<Map<String, AmfiNav>> Function()? cachedNavs;
   final HisaabDb db;
 
   Future<int> _member() async {
@@ -125,9 +130,16 @@ class HisaabRepo {
       ),
     ])).get();
     final assets = <AssetInput>[];
+    // An imported statement lists every fund, so it stands in for typed fund amounts: adding both would count twice.
+    final cas = await CasStore(db).latest();
+    if (cas != null) {
+      final navs = await cachedNavs?.call() ?? const <String, AmfiNav>{};
+      assets.add(AssetInput(AssetClass.mf, valuePositions(cas, navs).fold(0, (a, p) => a + p.value)));
+    }
     for (final r in rows) {
       final h = r.readTable(db.holdings);
       final kind = r.readTable(db.instruments).kind;
+      if (cas != null && kind == AssetClass.mf.name) continue;
       var value = h.manualValuePaise ?? 0;
       if (h.manualValuePaise == null && h.unitsMilli != null) {
         final price =
