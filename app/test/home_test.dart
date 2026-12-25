@@ -3,10 +3,13 @@ import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hisaab/db/database.dart';
 import 'package:hisaab/db/repo.dart';
+import 'package:hisaab/portfolio/cas_store.dart';
 import 'package:hisaab/ui/home_screen.dart';
 import 'package:hisaab/plan_store.dart';
 import 'package:hisaab/ui/lock_gate.dart';
 import 'package:hisaab/ui/widgets.dart' show moneyText;
+import 'package:hisaab_portfolio/hisaab_portfolio.dart';
+import 'package:http/http.dart' as http;
 import 'package:local_auth/local_auth.dart';
 import 'package:local_auth_platform_interface/local_auth_platform_interface.dart'
     show AuthMessages;
@@ -29,6 +32,11 @@ class _FakeAuth extends LocalAuthentication {
     calls++;
     return result;
   }
+}
+
+class _NoFeed extends NavFeed {
+  @override
+  Future<({Map<String, AmfiNav> navs, bool offline})> load({http.Client? client}) async => (navs: const <String, AmfiNav>{}, offline: true);
 }
 
 void main() {
@@ -110,6 +118,26 @@ void main() {
     await t.pumpAndSettle();
     expect(moneyText(t.widget<Text>(find.byKey(const Key('netWorth')))), '₹2,00,000');
     expect(t.widget<Text>(find.byKey(const Key('owe'))).data, '− ₹50,000');
+    await t.runAsync(db.close);
+  });
+
+  testWidgets('an imported statement shows its gain on Home', (t) async {
+    final db = HisaabDb(NativeDatabase.memory());
+    final repo = HisaabRepo(db);
+    await t.runAsync(() => CasStore(db).replace(CasStatement(DateTime(2025), DateTime(2026), [
+      CasHolding(
+        folio: '1', isin: 'X', name: 'Fund', openingUnitsMilli: 0, closingUnitsMilli: 100000, statementNavE4: 120000, statementValue: 120000,
+        transactions: [CasTxn(date: DateTime(2025), type: TxnType.purchase, amount: 100000, unitsMilli: 100000, navE4: 100000)],
+      ),
+    ])));
+    await t.binding.setSurfaceSize(const Size(390, 844));
+    await t.pumpWidget(MaterialApp(home: HomeScreen(repo: repo, today: today, plans: MemoryPlanStore(), feed: _NoFeed())));
+    for (var i = 0; i < 10; i++) {
+      await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 50)));
+      await t.pump();
+    }
+    expect(moneyText(t.widget<Text>(find.byKey(const Key('own')))), '₹1,200');
+    expect(find.text('+20.0%'), findsOneWidget);
     await t.runAsync(db.close);
   });
 

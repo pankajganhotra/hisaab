@@ -5,6 +5,9 @@ import 'package:hisaab/plan_store.dart';
 import 'package:hisaab/ui/widgets.dart' show moneyText;
 
 Future<void> setField(WidgetTester t, String row, String v) async {
+  await t.binding.setSurfaceSize(const Size(390, 844));
+  addTearDown(() => t.binding.setSurfaceSize(null));
+  await t.pump();
   await t.tap(find.byKey(Key(row)));
   await t.pumpAndSettle();
   await t.enterText(find.byKey(const Key('planField')), v);

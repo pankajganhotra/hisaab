@@ -76,7 +76,9 @@ class _HomeScreenState extends State<HomeScreen> {
   Future<void> _refreshFunds() async {
     try {
       final p = await loadPortfolio(_store, widget.feed ?? NavFeed());
-      if (p == null || !mounted) return;
+      if (p == null) return;
+      await _data; // two loads at once would both write the month's snapshot
+      if (!mounted) return;
       final next = _load();
       await next;
       if (!mounted) return;
