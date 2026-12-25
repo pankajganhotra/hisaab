@@ -119,6 +119,8 @@ void main() {
     await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 300)));
     await t.pump(const Duration(milliseconds: 500));
     await t.pumpAndSettle();
+    await t.pump(const Duration(milliseconds: 500)); // the engraving appears after the first frame
+    await t.pump();
     if (after != null) await after(t);
     await expectLater(find.byType(MaterialApp), matchesGoldenFile('shots/$name.png'));
     debugDisableShadows = true;

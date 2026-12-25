@@ -217,7 +217,12 @@ class CycleRing extends StatelessWidget {
               backgroundColor: s.primary.withValues(alpha: .18),
             ),
           ),
-          Text('$left', textScaler: TextScaler.noScaling, style: Theme.of(context).textTheme.titleLarge?.copyWith(fontSize: 24)),
+          Text.rich(
+            TextSpan(text: '$left\n', children: [TextSpan(text: left == 1 ? 'day' : 'days', style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w500))]),
+            textAlign: TextAlign.center,
+            textScaler: TextScaler.noScaling,
+            style: Theme.of(context).textTheme.titleLarge?.copyWith(fontSize: 22, height: 1),
+          ),
         ]),
       ),
     );

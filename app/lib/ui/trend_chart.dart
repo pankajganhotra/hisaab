@@ -76,7 +76,7 @@ class _Line extends CustomPainter {
     final hi = pts.map((p) => p.net).reduce((a, b) => a > b ? a : b);
     final span = (hi - lo) == 0 ? 1 : (hi - lo);
     Offset at(int i) => Offset(
-      (size.width - 12) * i / (pts.length - 1),
+      size.width * i / (pts.length - 1),
       size.height - 8 - (size.height - 20) * (pts[i].net - lo) / span,
     );
     double secant(int i) => (at(i + 1).dy - at(i).dy) / (at(i + 1).dx - at(i).dx);
