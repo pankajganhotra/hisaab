@@ -16,6 +16,7 @@ Future<void> setField(WidgetTester t, String row, String v) async {
 }
 
 void main() {
+  planFormTests();
   testWidgets('allowance and safe-to-spend follow the inputs', (tester) async {
     await tester.pumpWidget(
       MaterialApp(home: PlanScreen(today: DateTime(2027, 6, 1))),
@@ -52,5 +53,28 @@ void main() {
     await setField(tester, 'edit-fixed', '43000');
     expect(find.text('Short this month'), findsOneWidget);
     expect(moneyText(tester.widget<Text>(find.byKey(const Key('safeToday')))), '₹0');
+  });
+}
+
+void planFormTests() {
+  testWidgets('plan form: empty, wrong and right', (t) async {
+    await t.binding.setSurfaceSize(const Size(390, 844));
+    addTearDown(() => t.binding.setSurfaceSize(null));
+    await t.pumpWidget(MaterialApp(home: PlanScreen(today: DateTime(2027, 6, 1))));
+    await t.tap(find.byKey(const Key('edit-payday')));
+    await t.pumpAndSettle();
+    await t.enterText(find.byKey(const Key('planField')), '');
+    await t.tap(find.byKey(const Key('planSave')));
+    await t.pumpAndSettle();
+    expect(find.text('Enter a day from 1 to 31'), findsOneWidget);
+    await t.enterText(find.byKey(const Key('planField')), '45');
+    await t.tap(find.byKey(const Key('planSave')));
+    await t.pumpAndSettle();
+    expect(find.text('Enter a day from 1 to 31'), findsOneWidget);
+    await t.enterText(find.byKey(const Key('planField')), '5');
+    await t.tap(find.byKey(const Key('planSave')));
+    await t.pumpAndSettle();
+    expect(find.text('Saved'), findsOneWidget);
+    expect(find.text('Day 5'), findsOneWidget);
   });
 }

@@ -37,6 +37,12 @@ class _AddSheetState extends State<AddSheet> {
   final _value = TextEditingController();
   final _emi = TextEditingController();
   String? _error;
+  final _valueFocus = FocusNode();
+
+  void _fail(String m) {
+    setState(() => _error = m);
+    _valueFocus.requestFocus();
+  }
 
   void _pick(AddKind? k, {bool loan = false}) => setState(() {
     _kind = k;
@@ -51,16 +57,17 @@ class _AddSheetState extends State<AddSheet> {
       v = rupeesToPaise(_value.text);
       if (_loan && _emi.text.trim().isNotEmpty) emiP = rupeesToPaise(_emi.text);
     } on FormatException {
-      setState(() => _error = 'Enter a rupee amount, like 1,50,000');
+      _fail(_value.text.trim().isEmpty ? 'Enter the amount, like 1,50,000' : 'Enter a rupee amount, like 1,50,000');
       return;
     }
     if (v <= 0) {
-      setState(() => _error = 'Amount must be more than zero');
+      _fail('Amount must be more than zero');
       return;
     }
     final name = _name.text.trim().isEmpty
         ? (_loan ? 'Loan' : _kind!.label)
         : _name.text.trim();
+    try {
     if (_loan) {
       await widget.repo.addLoan(
         name: name,
@@ -76,7 +83,15 @@ class _AddSheetState extends State<AddSheet> {
         today: widget.today,
       );
     }
-    if (mounted) Navigator.pop(context, true);
+    } catch (_) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text("Couldn't save that. Your entry is still here, try again.")));
+      }
+      return;
+    }
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Saved')));
+    Navigator.pop(context, true);
   }
 
   String get _saveLabel {
@@ -130,6 +145,7 @@ class _AddSheetState extends State<AddSheet> {
                   TextField(
                     key: const Key('value'),
                     controller: _value,
+                    focusNode: _valueFocus,
                     autofocus: true,
                     keyboardType: const TextInputType.numberWithOptions(decimal: true),
                     style: fig,

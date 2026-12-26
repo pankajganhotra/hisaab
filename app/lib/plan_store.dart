@@ -46,9 +46,8 @@ class SecurePlanStore implements PlanStore {
 
   @override
   Future<void> save(PlanInputs v) async {
-    try {
-      await const FlutterSecureStorage().write(key: _k, value: v.encode());
-    } catch (_) {}
+    // Not swallowed: the screen tells the person it was not saved.
+    await const FlutterSecureStorage().write(key: _k, value: v.encode());
   }
 }
 
