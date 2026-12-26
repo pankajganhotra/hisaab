@@ -31,19 +31,27 @@ class _PlanScreenState extends State<PlanScreen> {
 
   void _set(PlanInputs v) {
     setState(() => _in = v);
-    _store.save(v);
+    _store.save(v).then((_) {
+      if (mounted) ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Saved')));
+    }, onError: (_) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text("Couldn't save your plan on this phone. It will reset when you close the app.")));
+      }
+    });
   }
 
   String _rupees(Paise p) => p == 0 ? '' : (p % 100 == 0 ? '${p ~/ 100}' : (p / 100).toStringAsFixed(2));
 
   Future<void> _edit(String key, String title, Paise? money, int? day, void Function(String) apply) async {
     final c = TextEditingController(text: day?.toString() ?? _rupees(money ?? 0));
+    final focus = FocusNode();
+    String? error;
     await showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
       showDragHandle: true,
       shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(HisaabSize.rSheet))),
-      builder: (ctx) => Padding(
+      builder: (ctx) => StatefulBuilder(builder: (ctx, setSheet) => Padding(
         padding: EdgeInsets.fromLTRB(HisaabSize.gutter, 0, HisaabSize.gutter, 16 + MediaQuery.of(ctx).viewInsets.bottom),
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -54,15 +62,22 @@ class _PlanScreenState extends State<PlanScreen> {
             TextField(
               key: const Key('planField'),
               controller: c,
+              focusNode: focus,
               autofocus: true,
               keyboardType: TextInputType.number,
               style: Theme.of(ctx).textTheme.bodyLarge,
-              decoration: InputDecoration(labelText: day != null ? 'Day of month' : 'Amount in rupees'),
+              decoration: InputDecoration(labelText: day != null ? 'Day of month' : 'Amount in rupees', errorText: error),
             ),
             const SizedBox(height: 16),
             FilledButton(
               key: const Key('planSave'),
               onPressed: () {
+                final e = _mistake(c.text, isDay: day != null);
+                if (e != null) {
+                  setSheet(() => error = e);
+                  focus.requestFocus();
+                  return;
+                }
                 apply(c.text);
                 Navigator.pop(ctx);
               },
@@ -70,8 +85,24 @@ class _PlanScreenState extends State<PlanScreen> {
             ),
           ],
         ),
-      ),
+      )),
     );
+    focus.dispose();
+  }
+
+  /// The mistake in plain words, or null when fine. Empty money is allowed (clears it).
+  String? _mistake(String s, {required bool isDay}) {
+    final t = s.trim();
+    if (isDay) {
+      final d = int.tryParse(t);
+      return (d == null || d < 1 || d > 31) ? 'Enter a day from 1 to 31' : null;
+    }
+    if (t.isEmpty) return null;
+    try {
+      return rupeesToPaise(t) < 0 ? 'Enter an amount, like 45,000' : null;
+    } on FormatException {
+      return 'Enter an amount in rupees, like 45,000';
+    }
   }
 
   Paise _money(String s) {
